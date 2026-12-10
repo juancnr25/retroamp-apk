@@ -1,6 +1,6 @@
 {
   "name": "jcmusic",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "JcMUsiC (antes RetroAmp): música con ecualizador, radios y video de YouTube con subtítulos, doblaje y descargas (Capacitor)",
   "scripts": {

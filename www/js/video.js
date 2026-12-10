@@ -222,11 +222,35 @@ export class VideoPlayer {
 
   get s() { return this.d.settings(); }
 
+  /* ---------- Servidor interno (127.0.0.1) y respaldo por intercepción ---------- */
+  async srv() {
+    if (this._srv) return this._srv;
+    if (!this.d.native?.serverInfo) return null;
+    try {
+      const r = await this.d.native.serverInfo();
+      if (r && r.port) this._srv = { base: `http://127.0.0.1:${r.port}`, k: r.key };
+    } catch (e) { this.srvError = e.message || String(e); }
+    return this._srv || null;
+  }
+  ytUrl(f, ua, srv) {
+    if (!srv) return proxied(f, ua);
+    const enc = encodeURIComponent, mime = (f.mimeType || '').split(';')[0];
+    return `${srv.base}/yt?k=${srv.k}&u=${enc(f.url)}&ua=${enc(ua)}&mime=${enc(mime)}&clen=${f.contentLength || 0}`;
+  }
+  mediaUrl(uri, srv) {
+    return srv ? `${srv.base}/media?k=${srv.k}&uri=${encodeURIComponent(uri)}` : '/_media?uri=' + encodeURIComponent(uri);
+  }
+  mediaError(m) {
+    const codes = { 1: 'cancelado', 2: 'error de red', 3: 'no se pudo decodificar', 4: 'formato no soportado o archivo inaccesible' };
+    return m?.error ? (codes[m.error.code] || 'código ' + m.error.code) + (m.error.message ? ' (' + m.error.message + ')' : '') : 'sin respuesta';
+  }
+
   /* ---------- Apertura ---------- */
   reset(item) {
     const e = this.el;
     this.stopTimers();
     this.dubber?.stop();
+    e.spin.hidden = true;
     e.v.pause(); e.a.pause();
     e.v.removeAttribute('src'); e.a.removeAttribute('src'); e.v.load(); e.a.load();
     e.embed.hidden = true; e.embed.src = 'about:blank';
@@ -300,30 +324,50 @@ export class VideoPlayer {
     this.busy(true, 'Cargando video…');
     this.loading = true;
     clearTimeout(this.aStallT); this.aWaiting = false;
-    if (this.curV && track?.play) {
-      this.dual = true;
-      e.v.muted = true;
-      e.v.src = proxied(this.curV.f, ua);
-      e.a.src = proxied(track.play, ua);
-    } else if (f.muxed) {
-      this.dual = false;
-      e.v.muted = false;
-      e.v.src = proxied(f.muxed, ua);
-      e.a.removeAttribute('src');
-      this.el.note.textContent = 'YouTube solo entregó la versión de ' + (f.muxed.qualityLabel || '360p') + ' para este video.';
-    } else {
+    const useDual = !!(this.curV && track?.play);
+    if (!useDual && !f.muxed) {
+      this.loading = false;
       this.busy(false);
-      this.el.note.textContent = 'Este video no tiene una versión que se pueda reproducir aquí.';
+      e.note.textContent = 'Este video no tiene una versión que se pueda reproducir aquí.';
       return;
     }
-    this.applyVolume();
-    try {
-      await this.waitMeta(e.v);
-      if (at > 0) { e.v.currentTime = at; if (this.dual) e.a.currentTime = at; }
-      e.poster.hidden = true;
-      if (autoplay) await this.play();
-    } catch (err) {
-      this.el.note.textContent = 'No se pudo cargar el video: ' + (err.message || err);
+    const srv = await this.srv();
+    const routes = srv ? [srv, null] : [null];
+    const errors = [];
+    let ok = false;
+    for (const r of routes) {
+      if (useDual) {
+        this.dual = true;
+        e.v.muted = true;
+        e.v.src = this.ytUrl(this.curV.f, ua, r);
+        e.a.src = this.ytUrl(track.play, ua, r);
+      } else {
+        this.dual = false;
+        e.v.muted = false;
+        e.v.src = this.ytUrl(f.muxed, ua, r);
+        e.a.removeAttribute('src');
+        e.note.textContent = 'YouTube solo entregó la versión de ' + (f.muxed.qualityLabel || '360p') + ' para este video.';
+      }
+      this.applyVolume();
+      try {
+        await Promise.all([this.waitMeta(e.v, 15000), useDual ? this.waitMeta(e.a, 15000) : null]);
+        ok = true;
+        this.route = r ? 'servidor interno' : 'proxy del WebView';
+        break;
+      } catch (err) {
+        errors.push((r ? 'servidor' : 'proxy') + ': ' + (err.message || err));
+      }
+    }
+    if (ok) {
+      try {
+        if (at > 0) { e.v.currentTime = at; if (this.dual) e.a.currentTime = at; }
+        e.poster.hidden = true;
+        if (autoplay) await this.play();
+      } catch (err) { errors.push('reproducir: ' + (err.message || err)); }
+    }
+    if (!ok) {
+      e.v.removeAttribute('src'); e.a.removeAttribute('src');
+      e.note.textContent = 'No se pudo cargar el video. ' + errors.join(' · ');
     }
     this.loading = false;
     this.busy(false);
@@ -337,7 +381,7 @@ export class VideoPlayer {
       if (media.readyState >= 1) return res();
       const done = () => { clearTimeout(to); media.removeEventListener('loadedmetadata', ok); media.removeEventListener('error', bad); };
       const ok = () => { done(); res(); };
-      const bad = () => { done(); rej(new Error(media.error?.message || 'error de red')); };
+      const bad = () => { done(); rej(new Error(this.mediaError(media))); };
       const to = setTimeout(() => { done(); rej(new Error('tardó demasiado')); }, ms);
       media.addEventListener('loadedmetadata', ok); media.addEventListener('error', bad);
     });
@@ -376,17 +420,35 @@ export class VideoPlayer {
     const e = this.el;
     this.dual = false;
     e.v.muted = false;
-    e.v.src = '/_media?uri=' + encodeURIComponent(item.uri);
-    this.applyVolume();
+    e.a.removeAttribute('src');
+    this.busy(true, 'Abriendo video…');
+    this.loading = true;
     const stored = await this.d.lib.subsFor(item.id);
     if (stored) this.subs = { ...this.subs, ...stored };
     const foreign = this.subs.spoken && !isSpanish(this.subs.spoken);
-    try {
-      await this.waitMeta(e.v);
+    const srv = await this.srv();
+    const routes = srv ? [srv, null] : [null];
+    const errors = [];
+    let ok = false;
+    for (const r of routes) {
+      e.v.src = this.mediaUrl(item.uri, r);
+      this.applyVolume();
+      try {
+        await this.waitMeta(e.v, 12000);
+        ok = true;
+        this.route = r ? 'servidor interno' : 'proxy del WebView';
+        break;
+      } catch (err) { errors.push((r ? 'servidor' : 'proxy') + ': ' + (err.message || err)); }
+    }
+    this.loading = false;
+    this.busy(false);
+    if (ok) {
       e.poster.hidden = true;
-      await this.play();
-    } catch (err) {
-      e.note.textContent = 'No se pudo abrir el archivo. Puede que lo hayas borrado de la galería.';
+      e.note.textContent = '';
+      try { await this.play(); } catch (err) { e.note.textContent = 'Toca reproducir para empezar.'; }
+    } else {
+      e.v.removeAttribute('src');
+      e.note.textContent = 'No se pudo abrir el archivo (' + errors.join(' · ') + '). Si lo borraste de la galería, bórralo también de Videos y descárgalo otra vez.';
     }
     this.afterSubs(foreign, this.s.vSubs || 'auto');
   }
@@ -683,11 +745,11 @@ export class VideoPlayer {
     });
     e.v.addEventListener('ended', () => { this.want = false; e.a.pause(); this.dubber?.stop(); this.setPlayIcon(false); this.showUi(true); });
     e.v.addEventListener('error', () => {
-      if (!this.open || !e.v.getAttribute('src')) return;
+      if (!this.open || this.loading || !e.v.getAttribute('src')) return;
       this.busy(false);
       e.note.textContent = 'Se cortó la conexión con YouTube. Toca Calidad y elige otra, o vuelve a abrir el video.';
     });
-    e.a.addEventListener('error', () => { if (this.open && e.a.getAttribute('src')) e.note.textContent = 'Falló el audio del video. Vuelve a abrirlo.'; });
+    e.a.addEventListener('error', () => { if (this.open && !this.loading && e.a.getAttribute('src')) e.note.textContent = 'Falló el audio del video: ' + this.mediaError(e.a) + '. Vuelve a abrirlo.'; });
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.open && this.want) this.pause(); });
   }
 }

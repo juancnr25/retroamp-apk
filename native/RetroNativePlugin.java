@@ -50,6 +50,22 @@ public class RetroNativePlugin extends Plugin {
 
     private boolean askedNotifications = false;
 
+    @Override
+    public void load() {
+        super.load();
+        // Servidor interno del reproductor de video (127.0.0.1 con clave aleatoria)
+        try { LocalServer.start(getContext()); } catch (Exception ignored) {}
+    }
+
+    @PluginMethod
+    public void serverInfo(PluginCall call) {
+        try { LocalServer.start(getContext()); } catch (Exception e) { call.reject("servidor interno: " + e.getMessage()); return; }
+        JSObject ret = new JSObject();
+        ret.put("port", LocalServer.port());
+        ret.put("key", LocalServer.key());
+        call.resolve(ret);
+    }
+
     private String audioAlias() {
         return Build.VERSION.SDK_INT >= 33 ? "audio33" : "audioLegacy";
     }

@@ -8,8 +8,9 @@ import { NativeYouTube, BUILTIN_CONFIG, nativeAvailable } from './ytnative.js';
 import { Radios, radioSources } from './radio.js';
 import { icon, hydrateIcons, Slider, openSheet, closeSheet, wireSheet, drawSevenSeg, vibrate } from './ui.js';
 import { VideoPlayer, VideoLibrary, pickFormats, captionInfo, loadSubs } from './video.js';
+import { YtHome, DEFAULT_TOPICS } from './ythome.js';
 
-const VERSION = window.RETROAMP_VERSION || '2.0.0';
+const VERSION = window.RETROAMP_VERSION || '2.1.0';
 const $ = id => document.getElementById(id);
 const Cap = window.Capacitor;
 const NATIVE = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
@@ -27,6 +28,7 @@ const Native = NATIVE && typeof Cap.nativePromise === 'function' ? {
   mediaExists: o => Cap.nativePromise('RetroNative', 'mediaExists', o),
   fullscreen: o => Cap.nativePromise('RetroNative', 'fullscreen', o),
   keepAwake: o => Cap.nativePromise('RetroNative', 'keepAwake', o),
+  serverInfo: () => Cap.nativePromise('RetroNative', 'serverInfo', {}),
   on: (ev, cb) => { try { Cap.addListener('RetroNative', ev, cb); } catch (e) { console.warn('listener', ev, e); } },
 } : null;
 
@@ -39,6 +41,7 @@ const DEFAULT_SETTINGS = {
   vizMode: 0, customPresets: {}, libSort: 'added', remain: false, tab: 'lib',
   ytPreload: true, radioFavs: [], radioFilter: 'all', radioGood: {}, libView: 'music',
   vQuality: 1080, vSubs: 'auto', dubAuto: true, dubYtTrack: true, dubVoice: '', dubRate: 1, dubOrig: 15,
+  ytTopics: null, ytWeights: {}, ytSeen: [], ytHidden: [], libLift: 0,
 };
 
 let settings = structuredClone(DEFAULT_SETTINGS);
@@ -381,6 +384,7 @@ function setTab(tab) {
   $('paneVid').hidden = tab !== 'vid';
   if (tab === 'radio') loadRadios();
   if (tab === 'vid') renderVideos();
+  if (tab === 'yt' && !$('ytHome').hidden) { renderHome(); if (!home.feed && !home.loading) loadHome(); }
   $('listHead').hidden = !(tab === 'lists' && view.plId);
   if (showTracks) renderTracks(); else if (tab === 'lists') renderLists();
 }
@@ -766,7 +770,7 @@ async function playYouTube(t, token) {
       if (token !== player.token) return;
       await loadSrc(setObjUrl(v.blob), 15000);
       player.kbps = v.kbps; applyYtMeta(t, v.meta);
-      $('ytStatus').textContent = 'Sonando desde ' + v.source + (v.kbps ? ` · ${v.kbps} kbps` : '') + ' · sin conexión durante la canción';
+      ytMsg('Sonando desde ' + v.source + (v.kbps ? ` · ${v.kbps} kbps` : '') + ' · sin conexión durante la canción');
       if (!t.duration && isFinite(audio.duration)) t.duration = audio.duration;
       return;
     } catch (e) {
@@ -786,7 +790,7 @@ async function playYouTubeStream(t, token) {
       await loadSrc(c.url, c.kind === 'server' ? 30000 : 20000);
       if (c.kind === 'native') ytn.markGood(c); else yt.markGood(c);
       player.kbps = c.kbps || 0; applyYtMeta(t, c.meta);
-      $('ytStatus').textContent = 'Sonando desde ' + label + (c.kbps ? ` · ${c.kbps} kbps` : '');
+      ytMsg('Sonando desde ' + label + (c.kbps ? ` · ${c.kbps} kbps` : ''));
       if (!t.duration && isFinite(audio.duration)) t.duration = audio.duration;
       return;
     } catch (e) { tried.push(`${label}: ${e.message || e}`); }
@@ -796,7 +800,7 @@ async function playYouTubeStream(t, token) {
 function failYouTube(tried) {
   const nativeErr = ytn ? ytn.lastErrors : [];
   const detail = [...nativeErr, ...tried].slice(0, 4).join(' · ');
-  $('ytStatus').textContent = detail ? 'Falló: ' + detail : 'No hay fuentes de YouTube configuradas';
+  ytMsg(detail ? 'Falló: ' + detail : 'No hay fuentes de YouTube configuradas');
   throw new Error(NATIVE
     ? 'YouTube no entregó el audio. Toca Ajustes, Probar YouTube directo, para ver el motivo.'
     : 'Para YouTube en la versión web necesitas tu servidor yt-dlp (Ajustes, YouTube).');
@@ -1067,7 +1071,7 @@ async function playEmbed(t, token) {
   clearInterval(embedTick);
   embedTick = setInterval(() => { if (player.embed) updateTime(); }, 500);
   player.kbps = 0;
-  $('ytStatus').textContent = 'Reproductor oficial de YouTube: suena sin ecualizador. Para el modo completo usa la APK o tu servidor yt-dlp.';
+  ytMsg('Reproductor oficial de YouTube: suena sin ecualizador. Para el modo completo usa la APK o tu servidor yt-dlp.');
   // Si el navegador bloquea el inicio automático, avisa
   setTimeout(() => { if (player.embed && embedState() !== 1 && token === player.token) setMarquee('Toca el video para empezar'); }, 3000);
 }
@@ -1399,8 +1403,15 @@ function toggleFav(id) {
 
 /* ================= YouTube ================= */
 let ytItems = [];
+function ytMsg(t) { $('ytStatus').textContent = t; $('ytHomeStatus').textContent = t; }
+function showYtSearch(on) {
+  $('ytSearchView').hidden = !on;
+  $('ytHome').hidden = on;
+  if (!on) { $('ytQuery').value = ''; renderHome(); if (!home.feed) loadHome(); }
+}
 async function ytSearch(q) {
-  if (!q) return;
+  if (!q) { showYtSearch(false); return; }
+  showYtSearch(true);
   $('ytStatus').textContent = 'Buscando…';
   $('ytResults').innerHTML = '';
   const id = parseYouTubeId(q);
@@ -1492,8 +1503,73 @@ async function downloadYouTube(x) {
   toast('No se pudo descargar. Revisa Ajustes, YouTube.', 4500);
 }
 
-function ytMore(x) {
+/* ---- Inicio de YouTube ---- */
+let home;
+async function searchItems(q) {
+  if (ytn) { try { const r = await ytn.search(q); if (r.length) return r; } catch {} }
+  const r = await yt.search(q);
+  return r.items || [];
+}
+function renderHome() {
+  if (!home) return;
+  const topics = home.active();
+  $('ytChips').innerHTML = [`<button class="chip-t" data-f="all" aria-selected="${home.filter === 'all'}">Para ti</button>`]
+    .concat(topics.map(t => `<button class="chip-t" data-f="${esc(t.id)}" aria-selected="${home.filter === t.id}">${esc(t.name)}</button>`))
+    .concat([`<button class="chip-t ic" data-f="edit" aria-label="Editar temas">${icon('edit')}</button>`, `<button class="chip-t ic" data-f="refresh" aria-label="Actualizar recomendaciones">${icon('refresh')}</button>`]).join('');
+  const items = home.items || [];
+  if (!items.length) {
+    $('ytFeed').innerHTML = home.loading ? '<li class="empty"><b>Preparando tus recomendaciones…</b>Buscando videos de tus temas.</li>'
+      : `<li class="empty"><b>Sin recomendaciones todavía</b>${NATIVE ? 'Revisa tu conexión y toca actualizar.' : 'En la versión web las recomendaciones necesitan tu servidor yt-dlp o las instancias públicas.'}</li>`;
+    return;
+  }
+  $('ytFeed').innerHTML = items.map((x, i) => `
+    <li data-i="${i}" class="card">
+      <button class="thumb" data-act="watch" aria-label="Ver video">
+        <img src="${esc(x.thumb || `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+        ${x.duration ? `<span class="dur">${fmt(x.duration)}</span>` : ''}
+      </button>
+      <div class="info">
+        <div class="tt">${esc(x.title)}</div>
+        <div class="ar">${esc(x.author)}${x.topic ? ' · ' + esc(home.topicName(x.topic)) : ''}</div>
+        <div class="acts">
+          <button class="btn accent" data-act="watch">${icon('film')}Video</button>
+          <button class="btn" data-act="play">${icon('play')}Escuchar</button>
+          <button class="btn" data-act="more" aria-label="Más opciones">${icon('more')}</button>
+        </div>
+      </div>
+    </li>`).join('');
+}
+async function loadHome(force = false) {
+  if (!home) return;
+  $('ytHomeStatus').textContent = force ? 'Actualizando recomendaciones…' : '';
+  const p = home.load(force);
+  renderHome();
+  try { await p; $('ytHomeStatus').textContent = ''; }
+  catch (e) { $('ytHomeStatus').textContent = 'No se pudieron cargar las recomendaciones: ' + (e.message || e); }
+  renderHome();
+}
+function editTopics() {
+  const topics = home.topics();
+  menu('Temas del inicio', [
+    ...topics.map(t => ({ icon: t.on ? 'check' : 'close', label: (t.on ? 'Mostrar: ' : 'Oculto: ') + t.name, sel: t.on,
+      action: () => { t.on = !t.on; saveSettings(); home.filter = 'all'; loadHome(true); setTimeout(editTopics, 350); } })),
+    { icon: 'plus', label: 'Agregar un tema', action: async () => {
+      const name = await askText('Nombre del tema', 'Ej.: Fútbol, Cocina, Electrónica', '', 'Siguiente');
+      if (!name) return;
+      const words = await askText('Qué buscar para ' + name, 'Palabras separadas por coma: goles de la semana, resumen partidos', '', 'Agregar');
+      if (!words) return;
+      topics.push({ id: 'u' + Date.now().toString(36), name: name.trim().slice(0, 24), on: true, q: words.split(',').map(w => w.trim()).filter(Boolean) });
+      saveSettings(); loadHome(true);
+    } },
+    ...topics.filter(t => !DEFAULT_TOPICS.some(d => d.id === t.id)).map(t => ({ icon: 'trash', label: 'Quitar ' + t.name, danger: true,
+      action: () => { settings.ytTopics = topics.filter(x => x !== t); saveSettings(); home.filter = 'all'; loadHome(true); } })),
+    { icon: 'refresh', label: 'Reiniciar lo aprendido', action: () => { settings.ytWeights = {}; settings.ytSeen = []; settings.ytHidden = []; settings.ytTopics = structuredClone(DEFAULT_TOPICS); saveSettings(); loadHome(true); toast('Recomendaciones reiniciadas', 1800); } },
+  ]);
+}
+
+function ytMore(x, fromHome) {
   menu(x.title, [
+    fromHome ? { icon: 'close', label: 'No me interesa', action: () => { home.hide(x); renderHome(); toast('No verás más ese video', 1600); } } : null,
     { icon: 'film', label: 'Ver video sin anuncios', action: () => vp.openYouTube(x) },
     { icon: 'download', label: NATIVE ? `Descargar video (hasta ${settings.vQuality}p)` : 'Descargar video (solo en la APK)', action: () => vlib.download(x) },
     { icon: 'note', label: 'Guardar solo el audio sin conexión', action: () => downloadYouTube(x) },
@@ -1811,6 +1887,21 @@ function wireUI() {
     else if (b.dataset.act === 'watch') vp.openYouTube(x);
     else ytMore(x);
   });
+  $('ytFeed').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const x = home.items[+b.closest('li').dataset.i]; if (!x) return;
+    if (b.dataset.act === 'watch') { home.learn(x, 1); vp.openYouTube(x); }
+    else if (b.dataset.act === 'play') { home.learn(x, 1); ytPlay(x); }
+    else ytMore(x, true);
+  });
+  $('ytChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    const f = b.dataset.f;
+    if (f === 'edit') return editTopics();
+    if (f === 'refresh') return loadHome(true);
+    home.setFilter(f); renderHome(); $('ytFeed').scrollTop = 0;
+  });
+  $('ytBackHome').onclick = () => showYtSearch(false);
   $('vidList').addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const li = b.closest('li');
@@ -1845,7 +1936,61 @@ function wireUI() {
   ['sheetSound', 'sheetVolume', 'sheetMenu', 'sheetSettings'].forEach(id => wireSheet($(id)));
 }
 
+/* ================= Panel de listas arrastrable ================= */
+// Arrastra la manija hacia arriba: la lista cubre el reproductor hasta donde quieras. Se recuerda la altura.
+function liftMax() { return Math.max(0, $('deck').offsetHeight - 8); }
+function applyLift(ratio, animate) {
+  const lib = $('lib');
+  if (matchMedia('(min-width: 980px)').matches) { lib.style.removeProperty('--lift'); lib.classList.remove('lifted'); return; }
+  ratio = clamp(ratio, 0, 1);
+  lib.classList.toggle('anim', !!animate);
+  lib.style.setProperty('--lift', Math.round(ratio * liftMax()) + 'px');
+  lib.classList.toggle('lifted', ratio > 0.02);
+  $('libGrab').setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+}
+function wireLift() {
+  const g = $('libGrab');
+  let y0 = null, r0 = 0, moved = false, lastTap = 0;
+  g.addEventListener('pointerdown', e => { y0 = e.clientY; r0 = settings.libLift || 0; moved = false; g.setPointerCapture(e.pointerId); });
+  g.addEventListener('pointermove', e => {
+    if (y0 === null) return;
+    const dy = y0 - e.clientY;
+    if (Math.abs(dy) > 4) moved = true;
+    const max = liftMax() || 1;
+    settings.libLift = clamp(r0 + dy / max, 0, 1);
+    applyLift(settings.libLift, false);
+  });
+  const end = () => {
+    if (y0 === null) return;
+    y0 = null;
+    if (!moved) {
+      // Toque: alterna entre abajo y arriba del todo
+      settings.libLift = (settings.libLift || 0) > 0.5 ? 0 : 1;
+      applyLift(settings.libLift, true);
+    } else {
+      // Queda donde lo sueltas; muy cerca de los extremos se acomoda
+      if (settings.libLift < 0.06) settings.libLift = 0;
+      if (settings.libLift > 0.94) settings.libLift = 1;
+      applyLift(settings.libLift, true);
+    }
+    saveSettings();
+  };
+  g.addEventListener('pointerup', end);
+  g.addEventListener('pointercancel', end);
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); settings.libLift = clamp((settings.libLift || 0) + (e.key === 'ArrowUp' ? 0.1 : -0.1), 0, 1); applyLift(settings.libLift, true); saveSettings(); }
+  });
+  window.addEventListener('resize', () => applyLift(settings.libLift || 0, false));
+  applyLift(settings.libLift || 0, false);
+}
+
 /* ================= Inicio ================= */
+function initHome() {
+  home = new YtHome({
+    search: searchItems, settings: () => settings, save: saveSettings, kvGet, kvSet, toast,
+    artists: () => [...new Set([...tracks.values()].map(t => (t.artist || '').trim()).filter(a => a && a.length > 1 && !/desconocido|unknown|enlace pegado/i.test(a)))],
+  });
+}
 function initVideo() {
   vlib = new VideoLibrary({
     native: Native, ytn, kvGet, kvSet, settings: () => settings, toast, confirm: confirmBox, menu, fmt, esc, icon,
@@ -1877,6 +2022,8 @@ async function init() {
   applyTheme(); syncDspUI();
   await loadLibrary();
   initVideo();
+  initHome();
+  wireLift();
   await vlib.load();
   setTab(settings.tab || 'lib');
   updateDisplay();

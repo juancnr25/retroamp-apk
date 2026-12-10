@@ -1,9 +1,15 @@
-# JcMUsiC 2.0 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
+# JcMUsiC 2.1 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
 
 Música con ecualizador, radios y videos de YouTube sin anuncios, con subtítulos, doblaje al español latino y descargas.
 
 **Descarga directa de la última APK:** https://github.com/juancnr25/retroamp-apk/releases/latest/download/JcMUsiC.apk
 **PWA:** https://juancnr25.github.io/retroamp-apk/
+
+## Novedades de la 2.1
+
+- **Arreglo: los videos descargados se quedaban cargando.** El reproductor recibía el archivo por intercepción del WebView y nunca llegaba a leerlo. Ahora la app levanta un servidor interno en `127.0.0.1` protegido con clave aleatoria (`LocalServer.java`) que entrega videos guardados y video de YouTube con soporte completo de saltos. Si ese servidor falla, la app usa el método anterior sola, y si ambos fallan muestra el error exacto en pantalla.
+- **Inicio de YouTube.** La pestaña YouTube abre un feed "Para ti" con Música, Ciencia, Tecnología, IA y Terror. Música incluye artistas de tu biblioteca. El feed aprende: lo que miras o escuchas sube ese tema, y **No me interesa** (menú ⋯) lo oculta. Con el lápiz agregas temas propios, ocultas los que no quieres o reinicias lo aprendido. Las recomendaciones se renuevan cada 3 horas o al tocar actualizar.
+- **Panel arrastrable.** Arrastra la barrita sobre las pestañas hacia arriba: la lista cubre el reproductor hasta donde la sueltes y la app recuerda esa altura. Un toque la sube o la baja del todo.
 
 ## Novedades de la 2.0
 

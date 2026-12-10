@@ -83,7 +83,8 @@
     </div>
   </section>
 
-  <section class="lib" aria-label="Música">
+  <section class="lib" id="lib" aria-label="Música">
+    <div class="lib-grab" id="libGrab" role="slider" aria-label="Arrastra hacia arriba para agrandar la lista" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div>
     <nav class="tabs" role="tablist">
       <button role="tab" class="tab" data-tab="lib" aria-selected="true">Biblioteca</button>
       <button role="tab" class="tab" data-tab="lists" aria-selected="false">Listas</button>
@@ -151,8 +152,15 @@
         </label>
         <button class="btn accent" type="submit">Buscar</button>
       </form>
-      <div class="count" id="ytStatus"></div>
-      <ul class="yt" id="ytResults"></ul>
+      <div class="yt-home" id="ytHome">
+        <div class="yt-chips" id="ytChips" role="tablist" aria-label="Temas"></div>
+        <div class="count" id="ytHomeStatus"></div>
+        <ul class="yt yt-feed" id="ytFeed"></ul>
+      </div>
+      <div class="yt-search" id="ytSearchView" hidden>
+        <div class="count yt-back"><button class="btn ghost sm" type="button" id="ytBackHome"><span data-icon="back"></span>Inicio</button><span id="ytStatus"></span></div>
+        <ul class="yt" id="ytResults"></ul>
+      </div>
     </div>
 
     <div class="pane" id="paneVid" hidden>
@@ -322,7 +330,7 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.RETROAMP_VERSION = '2.0.0';</script>
+<script>window.RETROAMP_VERSION = '2.1.0';</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

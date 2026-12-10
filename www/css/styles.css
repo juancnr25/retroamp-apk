@@ -504,3 +504,35 @@ html.vp-open, html.vp-open body { overflow: hidden; }
 .vids .bar i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
 .vids li.missing { opacity: .55; }
 .vids .ar b { color: var(--warn); font-weight: 600; }
+
+/* ================= JcMUsiC 2.1 · Panel arrastrable e Inicio de YouTube ================= */
+.deck { z-index: 1; }
+.lib { position: relative; z-index: 5; margin-top: calc(4px - var(--lift, 0px)); background: transparent; border-radius: 18px 18px 0 0; }
+.lib.anim { transition: margin-top .28s cubic-bezier(.3,.7,.2,1); }
+.lib.lifted { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%); box-shadow: 0 -10px 24px rgba(0,0,0,.28); margin-left: -14px; margin-right: -14px; padding: 0 14px; }
+.lib-grab { height: 22px; display: grid; place-items: center; cursor: grab; touch-action: none; flex: none; }
+.lib-grab i { width: 44px; height: 5px; border-radius: 99px; background: var(--line2); transition: background .2s, width .2s; }
+.lib-grab:active i, .lib.lifted .lib-grab i { background: var(--accent); width: 56px; }
+@media (min-width: 980px) { .lib-grab { display: none; } .lib { margin-top: 10px; } }
+
+.yt-home, .yt-search { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.yt-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; flex: none; }
+.yt-chips::-webkit-scrollbar { display: none; }
+.chip-t { flex: none; height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line2); background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; white-space: nowrap; display: inline-flex; align-items: center; }
+.chip-t[aria-selected="true"] { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.chip-t.ic { padding: 0 9px; color: var(--muted); }
+.chip-t .ic { width: 19px; height: 19px; }
+.yt-back { display: flex; align-items: center; gap: 8px; }
+.btn.sm { height: 30px; padding: 0 10px 0 6px; font-size: 13.5px; gap: 2px; }
+.btn.sm .ic { width: 18px; height: 18px; }
+
+.yt-feed .card { display: block; padding: 12px 0 14px; }
+.yt-feed .thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 12px; overflow: hidden; }
+.yt-feed .thumb img { border-radius: 12px; }
+.yt-feed .dur { position: absolute; right: 7px; bottom: 7px; padding: 1px 6px; border-radius: 5px; background: rgba(0,0,0,.8); color: #fff; font: 600 12px 'Barlow SC', sans-serif; }
+.yt-feed .info { padding-top: 8px; }
+.yt-feed .tt { font-size: 15.5px; }
+@media (min-width: 560px) and (max-width: 979px), (min-width: 1200px) {
+  .yt-feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-content: start; }
+  .yt-feed .empty { grid-column: span 2; }
+}

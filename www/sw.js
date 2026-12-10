@@ -1,8 +1,8 @@
 // JcMUsiC · Service Worker (offline-first). Sube VERSION en cada despliegue.
-const VERSION = 'retroamp-v2.0.0';
+const VERSION = 'retroamp-v2.1.0';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
-  'js/app.js', 'js/db.js', 'js/engine.js', 'js/meta.js', 'js/decoder.js', 'js/youtube.js', 'js/ytnative.js', 'js/ui.js', 'js/radio.js', 'js/video.js',
+  'js/app.js', 'js/db.js', 'js/engine.js', 'js/meta.js', 'js/decoder.js', 'js/youtube.js', 'js/ytnative.js', 'js/ui.js', 'js/radio.js', 'js/video.js', 'js/ythome.js',
   'vendor/ffmpeg/index.js', 'vendor/ffmpeg/classes.js', 'vendor/ffmpeg/const.js', 'vendor/ffmpeg/errors.js',
   'vendor/ffmpeg/types.js', 'vendor/ffmpeg/utils.js', 'vendor/ffmpeg/worker.js',
   'vendor/hls/hls.light.min.js',
