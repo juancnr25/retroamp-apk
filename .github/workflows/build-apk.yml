@@ -1,9 +1,12 @@
-name: Compilar APK de RetroAmp
+name: Compilar APK de JcMUsiC
 
 on:
   push:
     branches: [main, master]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -31,7 +34,7 @@ jobs:
           rm -rf android
           npx cap add android
 
-      - name: Aplicar código nativo de RetroAmp
+      - name: Aplicar código nativo de JcMUsiC
         env:
           VERSION_CODE: ${{ github.run_number }}0
         run: bash scripts/patch-android.sh
@@ -51,10 +54,24 @@ jobs:
           ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk RetroAmp.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk JcMUsiC.apk
 
       - name: Publicar APK como artefacto
         uses: actions/upload-artifact@v4
         with:
-          name: RetroAmp-APK
-          path: RetroAmp.apk
+          name: JcMUsiC-APK
+          path: JcMUsiC.apk
+
+      # Release con enlace directo que no vence: releases/latest/download/JcMUsiC.apk
+      - name: Publicar Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          TAG="v$V"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" JcMUsiC.apk --clobber
+          else
+            gh release create "$TAG" JcMUsiC.apk --title "JcMUsiC $V" --notes "APK compilada por GitHub Actions (run ${{ github.run_number }}). Se instala encima de RetroAmp y conserva tu biblioteca." --latest
+          fi

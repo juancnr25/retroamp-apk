@@ -89,7 +89,7 @@ public final class YtProxy {
         }
     }
 
-    private static long totalSize(String target, String ua, long hint) throws IOException {
+    static long totalSize(String target, String ua, long hint) throws IOException {
         if (hint > 0) return hint;
         synchronized (SIZES) {
             Long cached = SIZES.get(target);

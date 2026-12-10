@@ -27,7 +27,7 @@ public class PlaybackService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String title = intent != null ? intent.getStringExtra("title") : null;
-        if (title == null || title.isEmpty()) title = "RetroAmp";
+        if (title == null || title.isEmpty()) title = "JcMUsiC";
         createChannel();
 
         Intent open = new Intent(this, MainActivity.class);
@@ -35,7 +35,7 @@ public class PlaybackService extends Service {
         PendingIntent pi = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
 
         Notification n = new NotificationCompat.Builder(this, CHANNEL)
-            .setContentTitle("RetroAmp")
+            .setContentTitle("JcMUsiC")
             .setContentText(title)
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setContentIntent(pi)
@@ -56,7 +56,7 @@ public class PlaybackService extends Service {
         if (wakeLock == null) {
             PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
             if (pm != null) {
-                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RetroAmp::playback");
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "JcMUsiC::playback");
                 wakeLock.setReferenceCounted(false);
                 wakeLock.acquire(6 * 60 * 60 * 1000L);
             }

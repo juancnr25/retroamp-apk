@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Inyecta el código nativo de RetroAmp en el proyecto Android que genera "npx cap add android"
+# Inyecta el código nativo de JcMUsiC en el proyecto Android que genera "npx cap add android"
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

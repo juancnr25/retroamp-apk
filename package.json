@@ -1,8 +1,8 @@
 {
-  "name": "retroamp",
-  "version": "1.3.0",
+  "name": "jcmusic",
+  "version": "2.0.0",
   "private": true,
-  "description": "RetroAmp: reproductor de audio retro con ecualizador, DSP y YouTube (Capacitor)",
+  "description": "JcMUsiC (antes RetroAmp): música con ecualizador, radios y video de YouTube con subtítulos, doblaje y descargas (Capacitor)",
   "scripts": {
     "android:add": "cap add android && bash scripts/patch-android.sh && cap sync android",
     "android:sync": "bash scripts/patch-android.sh && cap sync android"

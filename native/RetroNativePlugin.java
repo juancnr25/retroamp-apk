@@ -1,6 +1,20 @@
 package com.jc.retroamp;
 
 import android.Manifest;
+import android.app.Activity;
+import android.content.pm.ActivityInfo;
+import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
+import android.view.Window;
+import android.view.WindowManager;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
@@ -20,8 +34,9 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
 /**
- * RetroAmp: lectura de la biblioteca de música del teléfono (MediaStore)
- * y servicio en primer plano para que el audio siga sonando con la pantalla apagada.
+ * JcMUsiC: lectura de la biblioteca de música del teléfono (MediaStore),
+ * servicio en primer plano para que el audio siga sonando con la pantalla apagada,
+ * voz de doblaje (TextToSpeech), descargas de video y pantalla completa.
  */
 @CapacitorPlugin(
     name = "RetroNative",
@@ -53,7 +68,7 @@ public class RetroNativePlugin extends Plugin {
         if (getPermissionState(audioAlias()) == PermissionState.GRANTED) {
             doScan(call);
         } else {
-            call.reject("Permiso de música denegado. Actívalo en Ajustes > Apps > RetroAmp > Permisos.");
+            call.reject("Permiso de música denegado. Actívalo en Ajustes > Apps > JcMUsiC > Permisos.");
         }
     }
 
@@ -132,7 +147,7 @@ public class RetroNativePlugin extends Plugin {
     }
 
     private void doStartService(PluginCall call) {
-        String title = call.getString("title", "RetroAmp");
+        String title = call.getString("title", "JcMUsiC");
         Context ctx = getContext();
         Intent i = new Intent(ctx, PlaybackService.class);
         i.putExtra("title", title);
@@ -161,5 +176,255 @@ public class RetroNativePlugin extends Plugin {
         Context ctx = getContext();
         ctx.stopService(new Intent(ctx, PlaybackService.class));
         call.resolve();
+    }
+
+    /* ================= Voz de doblaje (TextToSpeech de Android) ================= */
+
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
+    private final List<PluginCall> ttsWaiting = new ArrayList<>();
+
+    @PluginMethod
+    public void ttsInit(PluginCall call) {
+        if (ttsReady) {
+            call.resolve(voicesResult());
+            return;
+        }
+        synchronized (ttsWaiting) {
+            ttsWaiting.add(call);
+        }
+        if (tts != null) return;
+        tts = new TextToSpeech(getContext(), status -> {
+            ttsReady = status == TextToSpeech.SUCCESS;
+            if (ttsReady) {
+                pickSpanish(null);
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override
+                    public void onStart(String id) { ttsEvent("start", id); }
+                    @Override
+                    public void onDone(String id) { ttsEvent("done", id); }
+                    @Override
+                    public void onError(String id) { ttsEvent("error", id); }
+                    @Override
+                    public void onStop(String id, boolean interrupted) { ttsEvent("stop", id); }
+                });
+            }
+            List<PluginCall> list;
+            synchronized (ttsWaiting) {
+                list = new ArrayList<>(ttsWaiting);
+                ttsWaiting.clear();
+            }
+            for (PluginCall c : list) {
+                if (ttsReady) c.resolve(voicesResult());
+                else c.reject("El teléfono no tiene un motor de voz. Instala 'Servicios de voz de Google' desde Play Store.");
+            }
+            if (!ttsReady) {
+                try { tts.shutdown(); } catch (Exception ignored) {}
+                tts = null;
+            }
+        });
+    }
+
+    private void ttsEvent(String ev, String id) {
+        JSObject o = new JSObject();
+        o.put("ev", ev);
+        o.put("id", id);
+        notifyListeners("tts", o);
+    }
+
+    /** Elige la voz: la pedida por nombre o, si no, español latino (EE. UU./México/Latinoamérica). */
+    private String pickSpanish(String name) {
+        if (tts == null) return null;
+        Voice chosen = null;
+        try {
+            if (tts.getVoices() != null) {
+                if (name != null && !name.isEmpty()) {
+                    for (Voice v : tts.getVoices()) if (v.getName().equals(name)) chosen = v;
+                }
+                if (chosen == null) {
+                    String[] prefs = { "US", "MX", "419", "CO", "AR", "CL", "PE" };
+                    for (String c : prefs) {
+                        for (Voice v : tts.getVoices()) {
+                            Locale l = v.getLocale();
+                            boolean installed = v.getFeatures() == null || !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED);
+                            if ("es".equals(l.getLanguage()) && c.equalsIgnoreCase(l.getCountry()) && installed && !v.isNetworkConnectionRequired()) {
+                                if (chosen == null || v.getQuality() > chosen.getQuality()) chosen = v;
+                            }
+                        }
+                        if (chosen != null) break;
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        if (chosen != null) {
+            tts.setVoice(chosen);
+            return chosen.getName();
+        }
+        int r = tts.setLanguage(new Locale("es", "US"));
+        if (r < 0) r = tts.setLanguage(new Locale("es", "MX"));
+        if (r < 0) tts.setLanguage(new Locale("es"));
+        return null;
+    }
+
+    private JSObject voicesResult() {
+        JSObject ret = new JSObject();
+        JSArray arr = new JSArray();
+        try {
+            if (tts != null && tts.getVoices() != null) {
+                for (Voice v : tts.getVoices()) {
+                    Locale l = v.getLocale();
+                    if (!"es".equals(l.getLanguage())) continue;
+                    boolean installed = v.getFeatures() == null || !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED);
+                    JSObject o = new JSObject();
+                    o.put("name", v.getName());
+                    o.put("lang", l.toLanguageTag());
+                    o.put("quality", v.getQuality());
+                    o.put("network", v.isNetworkConnectionRequired());
+                    o.put("installed", installed);
+                    arr.put(o);
+                }
+            }
+        } catch (Exception ignored) {}
+        ret.put("voices", arr);
+        Voice cur = null;
+        try { cur = tts != null ? tts.getVoice() : null; } catch (Exception ignored) {}
+        ret.put("current", cur != null ? cur.getName() : "");
+        return ret;
+    }
+
+    @PluginMethod
+    public void ttsSetVoice(PluginCall call) {
+        if (!ttsReady) { call.reject("voz no iniciada"); return; }
+        String used = pickSpanish(call.getString("name", ""));
+        JSObject ret = new JSObject();
+        ret.put("current", used == null ? "" : used);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void ttsSpeak(PluginCall call) {
+        if (!ttsReady || tts == null) { call.reject("voz no iniciada"); return; }
+        String text = call.getString("text", "");
+        String id = call.getString("id", String.valueOf(System.nanoTime()));
+        float rate = call.getFloat("rate", 1f);
+        float pitch = call.getFloat("pitch", 1f);
+        boolean flush = Boolean.TRUE.equals(call.getBoolean("flush", false));
+        tts.setSpeechRate(Math.max(0.5f, Math.min(2.5f, rate)));
+        tts.setPitch(Math.max(0.5f, Math.min(2f, pitch)));
+        Bundle params = new Bundle();
+        params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, call.getFloat("volume", 1f));
+        int r = tts.speak(text, flush ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, params, id);
+        if (r == TextToSpeech.ERROR) call.reject("no se pudo hablar");
+        else call.resolve();
+    }
+
+    @PluginMethod
+    public void ttsStop(PluginCall call) {
+        if (tts != null) tts.stop();
+        call.resolve();
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        if (tts != null) {
+            try { tts.shutdown(); } catch (Exception ignored) {}
+            tts = null;
+            ttsReady = false;
+        }
+        super.handleOnDestroy();
+    }
+
+    /* ================= Descargas de video ================= */
+
+    @PluginMethod
+    public void dlStart(PluginCall call) {
+        String job = call.getString("job");
+        String vUrl = call.getString("vUrl");
+        if (job == null || vUrl == null) { call.reject("faltan datos de la descarga"); return; }
+        String aUrl = call.getString("aUrl", "");
+        long vLen = parseLen(call.getString("vLen", "0"));
+        long aLen = parseLen(call.getString("aLen", "0"));
+        VideoDownloader.start(getContext(), job, call.getString("title", "video"), vUrl, vLen, aUrl, aLen,
+            call.getString("ua", "Mozilla/5.0"), new VideoDownloader.Listener() {
+                @Override
+                public void progress(String j, String phase, long got, long total) {
+                    JSObject o = new JSObject();
+                    o.put("job", j); o.put("phase", phase); o.put("got", got); o.put("total", total);
+                    notifyListeners("dl", o);
+                }
+                @Override
+                public void done(String j, String uri, long size) {
+                    JSObject o = new JSObject();
+                    o.put("job", j); o.put("phase", "done"); o.put("uri", uri); o.put("size", size);
+                    notifyListeners("dl", o, true);
+                }
+                @Override
+                public void error(String j, String message) {
+                    JSObject o = new JSObject();
+                    o.put("job", j); o.put("phase", "error"); o.put("message", message);
+                    notifyListeners("dl", o, true);
+                }
+            });
+        JSObject ret = new JSObject();
+        ret.put("job", job);
+        call.resolve(ret);
+    }
+
+    private static long parseLen(String s) {
+        try { return Long.parseLong(s); } catch (Exception e) { return 0; }
+    }
+
+    @PluginMethod
+    public void dlCancel(PluginCall call) {
+        String job = call.getString("job");
+        if (job != null) VideoDownloader.cancel(job);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void mediaDelete(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("ok", VideoDownloader.delete(getContext(), call.getString("uri", "")));
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void mediaExists(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("ok", VideoDownloader.exists(getContext(), call.getString("uri", "")));
+        call.resolve(ret);
+    }
+
+    /* ================= Pantalla completa y pantalla encendida ================= */
+
+    @PluginMethod
+    public void fullscreen(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        final Activity act = getActivity();
+        if (act == null) { call.resolve(); return; }
+        act.runOnUiThread(() -> {
+            act.setRequestedOrientation(on ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+            Window w = act.getWindow();
+            WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, w.getDecorView());
+            if (on) {
+                c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(WindowInsetsCompat.Type.systemBars());
+            } else {
+                c.show(WindowInsetsCompat.Type.systemBars());
+            }
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void keepAwake(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        final Activity act = getActivity();
+        if (act == null) { call.resolve(); return; }
+        act.runOnUiThread(() -> {
+            if (on) act.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            else act.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            call.resolve();
+        });
     }
 }

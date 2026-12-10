@@ -1,4 +1,4 @@
-// RetroAmp 1.1 · Aplicación principal
+// JcMUsiC 2.0 · Aplicación principal (antes RetroAmp)
 import { Tracks, Blobs, Playlists, kvGet, kvSet, storageInfo, requestPersist } from './db.js';
 import { AudioEngine, EQ_FREQS, EQ_LABELS, PRESETS, DEFAULT_DSP } from './engine.js';
 import { readTags, probeDuration } from './meta.js';
@@ -7,8 +7,9 @@ import { YouTube, DEFAULT_PIPED, DEFAULT_INVIDIOUS, parseYouTubeId } from './you
 import { NativeYouTube, BUILTIN_CONFIG, nativeAvailable } from './ytnative.js';
 import { Radios, radioSources } from './radio.js';
 import { icon, hydrateIcons, Slider, openSheet, closeSheet, wireSheet, drawSevenSeg, vibrate } from './ui.js';
+import { VideoPlayer, VideoLibrary, pickFormats, captionInfo, loadSubs } from './video.js';
 
-const VERSION = window.RETROAMP_VERSION || '1.2.0';
+const VERSION = window.RETROAMP_VERSION || '2.0.0';
 const $ = id => document.getElementById(id);
 const Cap = window.Capacitor;
 const NATIVE = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
@@ -16,6 +17,17 @@ const Native = NATIVE && typeof Cap.nativePromise === 'function' ? {
   scan: () => Cap.nativePromise('RetroNative', 'scan', {}),
   startService: o => Cap.nativePromise('RetroNative', 'startService', o || {}),
   stopService: () => Cap.nativePromise('RetroNative', 'stopService', {}),
+  ttsInit: () => Cap.nativePromise('RetroNative', 'ttsInit', {}),
+  ttsSetVoice: o => Cap.nativePromise('RetroNative', 'ttsSetVoice', o),
+  ttsSpeak: o => Cap.nativePromise('RetroNative', 'ttsSpeak', o),
+  ttsStop: () => Cap.nativePromise('RetroNative', 'ttsStop', {}),
+  dlStart: o => Cap.nativePromise('RetroNative', 'dlStart', o),
+  dlCancel: o => Cap.nativePromise('RetroNative', 'dlCancel', o),
+  mediaDelete: o => Cap.nativePromise('RetroNative', 'mediaDelete', o),
+  mediaExists: o => Cap.nativePromise('RetroNative', 'mediaExists', o),
+  fullscreen: o => Cap.nativePromise('RetroNative', 'fullscreen', o),
+  keepAwake: o => Cap.nativePromise('RetroNative', 'keepAwake', o),
+  on: (ev, cb) => { try { Cap.addListener('RetroNative', ev, cb); } catch (e) { console.warn('listener', ev, e); } },
 } : null;
 
 const DEFAULT_SETTINGS = {
@@ -26,6 +38,7 @@ const DEFAULT_SETTINGS = {
   ytClients: null, ytClientsAt: 0, visitor: null, visitorAt: 0,
   vizMode: 0, customPresets: {}, libSort: 'added', remain: false, tab: 'lib',
   ytPreload: true, radioFavs: [], radioFilter: 'all', radioGood: {}, libView: 'music',
+  vQuality: 1080, vSubs: 'auto', dubAuto: true, dubYtTrack: true, dubVoice: '', dubRate: 1, dubOrig: 15,
 };
 
 let settings = structuredClone(DEFAULT_SETTINGS);
@@ -357,7 +370,7 @@ function currentIds() {
 
 function setTab(tab) {
   view.tab = tab; settings.tab = tab; saveSettings();
-  const idx = ['lib', 'lists', 'radio', 'yt'].indexOf(tab);
+  const idx = ['lib', 'lists', 'radio', 'yt', 'vid'].indexOf(tab);
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   $('tabInk').style.transform = `translateX(${idx * 100}%)`;
   const showTracks = tab === 'lib' || (tab === 'lists' && view.plId);
@@ -365,7 +378,9 @@ function setTab(tab) {
   $('paneLists').hidden = !(tab === 'lists' && !view.plId);
   $('paneYt').hidden = tab !== 'yt';
   $('paneRadio').hidden = tab !== 'radio';
+  $('paneVid').hidden = tab !== 'vid';
   if (tab === 'radio') loadRadios();
+  if (tab === 'vid') renderVideos();
   $('listHead').hidden = !(tab === 'lists' && view.plId);
   if (showTracks) renderTracks(); else if (tab === 'lists') renderLists();
 }
@@ -432,7 +447,7 @@ function renderLists() {
     return `<li data-pl="${esc(p.id)}"><span class="cover">${icon('playlist')}</span><div><div class="tt">${esc(p.name)}</div><div class="ar">${p.trackIds.length} pistas · ${fmt(dur)}</div></div><span></span><button class="m ibtn" data-plmenu aria-label="Opciones">${icon('more')}</button></li>`;
   }).join('');
 }
-function refreshLists() { if (view.tab === 'lists' && !view.plId) renderLists(); else if (view.tab !== 'yt' && view.tab !== 'radio') renderTracks(); }
+function refreshLists() { if (view.tab === 'lists' && !view.plId) renderLists(); else if (view.tab !== 'yt' && view.tab !== 'radio' && view.tab !== 'vid') renderTracks(); }
 
 async function addFiles(fileList) {
   const files = [...fileList];
@@ -516,8 +531,8 @@ function trackMenu(id) {
     { icon: 'info', label: 'Información', action: () => showInfo(t) },
     t.kind !== 'yt' ? { icon: 'trash', label: 'Quitar de la biblioteca', danger: true, action: async () => {
       const ok = await confirmBox('Quitar de la biblioteca', t.kind === 'device'
-        ? 'RetroAmp deja de mostrarla. El archivo sigue en tu teléfono.'
-        : 'Se borra la copia guardada en RetroAmp. No se puede deshacer.', 'Quitar');
+        ? 'JcMUsiC deja de mostrarla. El archivo sigue en tu teléfono.'
+        : 'Se borra la copia guardada en JcMUsiC. No se puede deshacer.', 'Quitar');
       if (!ok) return;
       await Tracks.del(id); await Blobs.del(id); await Blobs.del('conv:' + id);
       tracks.delete(id);
@@ -1138,7 +1153,7 @@ function nativeService(on) {
 }
 function callService(on) {
   try {
-    const p = on ? Native.startService({ title: player.cur ? ((player.cur.artist ? player.cur.artist + ' · ' : '') + player.cur.title) : 'RetroAmp' }) : Native.stopService();
+    const p = on ? Native.startService({ title: player.cur ? ((player.cur.artist ? player.cur.artist + ' · ' : '') + player.cur.title) : 'JcMUsiC' }) : Native.stopService();
     p && p.catch && p.catch(() => {});
   } catch {}
 }
@@ -1238,7 +1253,7 @@ async function updateMediaSession() {
   if (!art.length) art = [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }];
   navigator.mediaSession.metadata = t.kind === 'radio'
     ? new MediaMetadata({ title: t.now || t.title, artist: t.now ? t.title : 'En vivo', album: 'Radio', artwork: art })
-    : new MediaMetadata({ title: t.title || t.name || 'RetroAmp', artist: t.artist || '', album: t.album || 'RetroAmp', artwork: art });
+    : new MediaMetadata({ title: t.title || t.name || 'JcMUsiC', artist: t.artist || '', album: t.album || 'JcMUsiC', artwork: art });
 }
 if ('mediaSession' in navigator) {
   const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
@@ -1420,8 +1435,8 @@ function renderYt() {
         <div class="ar">${esc(x.author)}${x.duration ? ' · ' + fmt(x.duration) : ''}</div>
         <div class="acts">
           <button class="btn accent" data-act="play">${icon('play')}Escuchar</button>
-          <button class="btn" data-act="list" aria-label="Agregar a una lista">${icon('listadd')}</button>
-          <button class="btn" data-act="save" aria-label="Guardar sin conexión">${icon('download')}</button>
+          <button class="btn" data-act="watch">${icon('film')}Video</button>
+          <button class="btn" data-act="more" aria-label="Más opciones">${icon('more')}</button>
         </div>
       </div>
     </li>`).join('');
@@ -1477,9 +1492,65 @@ async function downloadYouTube(x) {
   toast('No se pudo descargar. Revisa Ajustes, YouTube.', 4500);
 }
 
+function ytMore(x) {
+  menu(x.title, [
+    { icon: 'film', label: 'Ver video sin anuncios', action: () => vp.openYouTube(x) },
+    { icon: 'download', label: NATIVE ? `Descargar video (hasta ${settings.vQuality}p)` : 'Descargar video (solo en la APK)', action: () => vlib.download(x) },
+    { icon: 'note', label: 'Guardar solo el audio sin conexión', action: () => downloadYouTube(x) },
+    { icon: 'listadd', label: 'Agregar a una lista', action: () => ytAddToList(x) },
+  ]);
+}
+
+/* ================= Videos ================= */
+let vp, vlib, vidRenderT = 0;
+function renderVideos(fromProgress) {
+  if (view.tab !== 'vid' || !vlib) return;
+  // El progreso llega varias veces por segundo: se redibuja como máximo cada 700 ms
+  const now = Date.now();
+  if (fromProgress && now - vidRenderT < 700) return;
+  vidRenderT = now;
+  vlib.render($('vidList'), $('vidStatus'));
+}
+let voiceInfo = null;
+async function ensureVoice() {
+  if (!Native) return false;
+  try {
+    voiceInfo = await Native.ttsInit();
+    const es = (voiceInfo.voices || []).filter(v => v.installed);
+    if (!es.length) toast('Tu teléfono no tiene voz en español instalada. Ve a Ajustes de Android, Texto a voz, Motor de Google, Instalar datos de voz.', 7000);
+    if (settings.dubVoice) await Native.ttsSetVoice({ name: settings.dubVoice });
+    return true;
+  } catch (e) {
+    toast(e.message || 'No se pudo iniciar la voz del teléfono.', 6000);
+    return false;
+  }
+}
+async function fillVoices() {
+  const sel = $('sDubVoice');
+  if (!Native) { sel.innerHTML = '<option value="">Solo en la APK</option>'; sel.disabled = true; return; }
+  sel.innerHTML = '<option value="">Cargando voces…</option>';
+  try {
+    if (!voiceInfo) voiceInfo = await Native.ttsInit();
+    const region = { US: 'EE. UU.', MX: 'México', 419: 'Latinoamérica', ES: 'España', AR: 'Argentina', CO: 'Colombia', CL: 'Chile', PE: 'Perú' };
+    const vs = (voiceInfo.voices || []).filter(v => v.installed || v.network)
+      .sort((a, b) => (/-ES$/.test(a.lang) - /-ES$/.test(b.lang)) || a.network - b.network || b.quality - a.quality);
+    let n = 0;
+    sel.innerHTML = '<option value="">Automática (español latino)</option>' + vs.map(v => {
+      const reg = v.lang.split('-')[1] || '';
+      n++;
+      return `<option value="${esc(v.name)}">${esc((region[reg] || reg || 'Español') + ' · voz ' + n + (v.network ? ' · en línea' : '') + (v.quality >= 400 ? ' · alta calidad' : ''))}</option>`;
+    }).join('');
+    sel.value = settings.dubVoice || '';
+    sel.disabled = false;
+  } catch (e) { sel.innerHTML = `<option value="">${esc(e.message || 'Sin motor de voz')}</option>`; }
+}
+
 /* ================= Ajustes ================= */
 async function openSettings() {
+  fillVoices();
   $('sHaptics').checked = settings.haptics; $('sResume').checked = settings.resume;
+  $('sQuality').value = String(settings.vQuality); $('sSubs').value = settings.vSubs; $('sDubAuto').checked = settings.dubAuto;
+  $('sDubYt').checked = settings.dubYtTrack; $('sDubRate').value = String(settings.dubRate); $('sDubOrig').value = String(settings.dubOrig);
   $('sServer').value = settings.ytServer; $('sFormat').value = settings.ytFormat;
   $('sPiped').value = settings.pipedList.join('\n'); $('sInv').value = settings.invList.join('\n');
   $('sUsePublic').checked = settings.usePublic; $('sClientsUrl').value = settings.clientsUrl; $('sYtPreload').checked = settings.ytPreload;
@@ -1540,7 +1611,31 @@ function wireSettings() {
       }
       ytn.lastErrors.forEach(e => log('  ' + e));
       log(ok ? 'Resultado: YouTube directo funciona.' : 'Resultado: ningún cliente entregó audio. Toca Actualizar clientes o configura tu servidor yt-dlp.');
+      log('Probando video y subtítulos…');
+      try {
+        const { client, data } = await ytn.playerResponse(vid, { needVideo: true });
+        const f = pickFormats(data, 1080);
+        log(`Cliente ${client.id}: video ${f.videos.map(v => v.label).join(', ') || 'ninguno'}${f.muxed ? ' · combinado ' + (f.muxed.qualityLabel || '') : ''}`);
+        log(`Audio: ${f.audioTracks.map(t => t.name + (t.isDefault ? ' (original)' : '')).join(', ')} · descarga MP4 ${f.dlVideo ? 'sí, ' + (f.dlVideo.qualityLabel || '') : 'no'}`);
+        const info = captionInfo(data);
+        log(`Subtítulos: ${info.tracks.length} pistas (${info.tracks.map(t => t.lang + (t.asr ? ' auto' : '')).join(', ') || 'ninguna'})`);
+        if (info.tracks.length) {
+          const subs = await loadSubs(data, client.ua);
+          log(`  Original: ${subs.orig ? subs.orig.length + ' líneas' : 'falló ' + (subs.origError || '')} · Español: ${subs.es ? subs.es.length + ' líneas (' + subs.esSource + ')' : 'falló ' + (subs.esError || '')}`);
+        }
+      } catch (e) { log('Video: ' + (e.message || e) + ' ' + (e.tried || []).join(' · ')); }
     } catch (e) { log('Error: ' + (e.message || e)); }
+  };
+  $('sQuality').onchange = e => { settings.vQuality = +e.target.value; saveSettings(); };
+  $('sSubs').onchange = e => { settings.vSubs = e.target.value; saveSettings(); };
+  $('sDubAuto').onchange = e => { settings.dubAuto = e.target.checked; saveSettings(); };
+  $('sDubYt').onchange = e => { settings.dubYtTrack = e.target.checked; saveSettings(); };
+  $('sDubRate').onchange = e => { settings.dubRate = +e.target.value; saveSettings(); };
+  $('sDubOrig').onchange = e => { settings.dubOrig = +e.target.value; saveSettings(); };
+  $('sDubVoice').onchange = async e => { settings.dubVoice = e.target.value; saveSettings(); if (Native) { try { await Native.ttsSetVoice({ name: settings.dubVoice }); } catch {} } };
+  $('sDubTest').onclick = async () => {
+    if (!(await ensureVoice())) return;
+    Native.ttsSpeak({ text: 'Hola JC, así suena el doblaje en español latino de tus videos.', rate: settings.dubRate || 1, flush: true, id: 'test' }).catch(e => toast(e.message || 'Error de voz'));
   };
   $('sUpdateClients').onclick = async () => {
     log('Descargando configuración de clientes…', true);
@@ -1576,7 +1671,7 @@ function wireSettings() {
   $('sPersist').onclick = async () => { const ok = await requestPersist(); toast(ok ? 'Biblioteca protegida' : 'El sistema no concedió la protección. Instalar la app ayuda.'); closeSheet($('sheetSettings')); };
   $('sWipe').onclick = async () => {
     closeSheet($('sheetSettings'));
-    if (!(await confirmBox('Borrar biblioteca', 'Se borran las pistas importadas, las listas y las descargas de RetroAmp. Los archivos de tu teléfono no se tocan. No se puede deshacer.', 'Borrar todo'))) return;
+    if (!(await confirmBox('Borrar biblioteca', 'Se borran las pistas importadas, las listas y las descargas de JcMUsiC. Los archivos de tu teléfono no se tocan. No se puede deshacer.', 'Borrar todo'))) return;
     audio.pause(); audio.removeAttribute('src');
     for (const t of [...tracks.values()]) { await Tracks.del(t.id); await Blobs.del(t.id); await Blobs.del('conv:' + t.id); }
     for (const p of playlists) await Playlists.del(p.id);
@@ -1713,8 +1808,20 @@ function wireUI() {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const x = ytItems[+b.closest('li').dataset.i]; if (!x) return;
     if (b.dataset.act === 'play') ytPlay(x);
-    else if (b.dataset.act === 'list') ytAddToList(x);
-    else downloadYouTube(x);
+    else if (b.dataset.act === 'watch') vp.openYouTube(x);
+    else ytMore(x);
+  });
+  $('vidList').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const li = b.closest('li');
+    if (li.dataset.job) { vlib.cancel(li.dataset.job); return; }
+    const it = vlib.items[+li.dataset.v]; if (!it) return;
+    if (b.dataset.act === 'watch') vp.openLocal(it);
+    else menu(it.title, [
+      { icon: 'play', label: 'Ver', action: () => vp.openLocal(it) },
+      { icon: 'info', label: [it.quality, it.size ? (it.size / 1048576).toFixed(0) + ' MB' : '', 'Películas/JcMUsiC'].filter(Boolean).join(' · '), action: () => {} },
+      { icon: 'trash', label: 'Borrar del teléfono', danger: true, action: () => vlib.remove(it) },
+    ]);
   });
 
   document.addEventListener('pointerdown', e => { if (e.target.closest('button, .sl, .switch, li[data-id]')) buzz(8); }, { passive: true });
@@ -1739,6 +1846,23 @@ function wireUI() {
 }
 
 /* ================= Inicio ================= */
+function initVideo() {
+  vlib = new VideoLibrary({
+    native: Native, ytn, kvGet, kvSet, settings: () => settings, toast, confirm: confirmBox, menu, fmt, esc, icon,
+    onChange: fromProgress => renderVideos(fromProgress),
+  });
+  vp = new VideoPlayer({
+    native: Native, ytn, settings: () => settings, save: saveSettings, toast, menu, fmt, esc, icon, hydrate: hydrateIcons, lib: vlib, ensureVoice,
+    pauseMusic: () => { try { if ((audio.src && !audio.paused) || (player.embed && embedState() === 1)) togglePlay(); } catch {} },
+  });
+  if (Native) Native.on('tts', ev => vp.dubber?.ttsEvent(ev));
+  // Botón Atrás de Android: cierra primero el menú abierto, luego el video
+  window.__jcBack = () => {
+    if (document.documentElement.classList.contains('sheet-open')) { closeSheet(null); return true; }
+    return vp.back();
+  };
+}
+
 async function init() {
   document.documentElement.classList.toggle('is-native', NATIVE);
   hydrateIcons();
@@ -1752,6 +1876,8 @@ async function init() {
   await document.fonts?.ready?.catch?.(() => {});
   applyTheme(); syncDspUI();
   await loadLibrary();
+  initVideo();
+  await vlib.load();
   setTab(settings.tab || 'lib');
   updateDisplay();
 

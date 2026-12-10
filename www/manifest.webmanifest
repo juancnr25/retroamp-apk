@@ -1,7 +1,7 @@
 {
-  "name": "RetroAmp · Reproductor retro",
-  "short_name": "RetroAmp",
-  "description": "Reproductor de audio retro con ecualizador de 10 bandas, efectos DSP y YouTube",
+  "name": "JcMUsiC · Música y video",
+  "short_name": "JcMUsiC",
+  "description": "Música con ecualizador de 10 bandas y efectos, radios, y videos de YouTube con subtítulos y doblaje al español",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

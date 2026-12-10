@@ -1,4 +1,4 @@
-// RetroAmp · YouTube nativo (solo APK).
+// JcMUsiC · YouTube nativo (solo APK).
 // Habla directo con la API interna de YouTube desde el teléfono (sin CORS, vía CapacitorHttp)
 // y reproduce el audio a través del proxy nativo /_ytproxy (soporta Range y User-Agent del cliente).
 // La lista de clientes se puede actualizar sin recompilar con un JSON alojado en tu GitHub.
@@ -142,31 +142,60 @@ export class NativeYouTube {
     return this.getVisitor();
   }
 
-  // Pide el stream a cada cliente hasta que uno devuelva audio sin cifrar
-  async *candidates(id, preferOpus = true) {
-    const conf = this.cfg();
+  async _player(c, id, visitor) {
+    const r = await http({
+      url: `${API}/player?prettyPrint=false`, method: 'POST',
+      headers: this.headersFor(c, visitor),
+      data: {
+        context: this.context(c, visitor), videoId: id,
+        playbackContext: { contentPlaybackContext: { html5Preference: 'HTML5_PREF_WANTS' } },
+        contentCheckOk: true, racyCheckOk: true,
+      },
+    });
+    const data = r.data;
+    if (r.status !== 200 || !data || typeof data !== 'object') throw new Error('HTTP ' + r.status);
+    const ps = data.playabilityStatus || {};
+    if (ps.status !== 'OK') throw new Error(`${ps.status || '?'} ${ps.reason || ''}`.trim());
+    return data;
+  }
+
+  _order() {
+    const order = [...this.cfg().clients];
+    if (this.lastClient) order.sort((a, b) => (b.id === this.lastClient) - (a.id === this.lastClient));
+    return order;
+  }
+
+  // Respuesta completa del reproductor (video, audio y subtítulos) del primer cliente que entregue enlaces directos
+  async playerResponse(id, { needVideo = false } = {}) {
     const visitor = await this.ensureVisitor();
     this.lastErrors = [];
-    const order = [...conf.clients];
-    if (this.lastClient) order.sort((a, b) => (b.id === this.lastClient) - (a.id === this.lastClient));
-    for (const c of order) {
+    for (const c of this._order()) {
       let data;
-      try {
-        const r = await http({
-          url: `${API}/player?prettyPrint=false`, method: 'POST',
-          headers: this.headersFor(c, visitor),
-          data: {
-            context: this.context(c, visitor), videoId: id,
-            playbackContext: { contentPlaybackContext: { html5Preference: 'HTML5_PREF_WANTS' } },
-            contentCheckOk: true, racyCheckOk: true,
-          },
-        });
-        data = r.data;
-        if (r.status !== 200 || !data || typeof data !== 'object') throw new Error('HTTP ' + r.status);
-      } catch (e) { this.lastErrors.push(`${c.id}: ${e.message || e}`); continue; }
-      const ps = data.playabilityStatus || {};
-      if (ps.status !== 'OK') { this.lastErrors.push(`${c.id}: ${ps.status || '?'} ${ps.reason || ''}`.trim()); continue; }
-      const fmts = (data.streamingData?.adaptiveFormats || []).filter(f => (f.mimeType || '').startsWith('audio/') && f.url);
+      try { data = await this._player(c, id, visitor); }
+      catch (e) { this.lastErrors.push(`${c.id}: ${e.message || e}`); continue; }
+      const sd = data.streamingData || {};
+      const ad = (sd.adaptiveFormats || []).filter(f => f.url);
+      const hasA = ad.some(f => (f.mimeType || '').startsWith('audio/'));
+      const hasV = ad.some(f => (f.mimeType || '').startsWith('video/')) || (sd.formats || []).some(f => f.url);
+      if (!hasA && !(needVideo && hasV)) { this.lastErrors.push(`${c.id}: sin enlaces directos`); continue; }
+      if (needVideo && !hasV) { this.lastErrors.push(`${c.id}: sin video directo`); continue; }
+      this.lastClient = c.id;
+      return { client: c, data };
+    }
+    const err = new Error('YouTube no entregó el video');
+    err.tried = this.lastErrors.slice();
+    throw err;
+  }
+
+  // Pide el stream a cada cliente hasta que uno devuelva audio sin cifrar
+  async *candidates(id, preferOpus = true) {
+    const visitor = await this.ensureVisitor();
+    this.lastErrors = [];
+    for (const c of this._order()) {
+      let data;
+      try { data = await this._player(c, id, visitor); }
+      catch (e) { this.lastErrors.push(`${c.id}: ${e.message || e}`); continue; }
+      const fmts = (data.streamingData?.adaptiveFormats || []).filter(f => (f.mimeType || '').startsWith('audio/') && f.url && (!f.audioTrack || f.audioTrack.audioIsDefault !== false));
       if (!fmts.length) { this.lastErrors.push(`${c.id}: sin audio directo`); continue; }
       const a = document.createElement('audio');
       const playable = fmts.filter(f => a.canPlayType(f.mimeType));
@@ -176,10 +205,8 @@ export class NativeYouTube {
       });
       const vd = data.videoDetails || {};
       for (const f of playable.slice(0, 2)) {
-        const mime = f.mimeType.split(';')[0];
-        const url = `/_ytproxy?u=${encodeURIComponent(f.url)}&ua=${encodeURIComponent(c.ua)}&mime=${encodeURIComponent(mime)}&clen=${f.contentLength || 0}`;
         yield {
-          url, source: 'YouTube directo (' + c.id + ')', kind: 'native', client: c.id,
+          url: proxied(f, c.ua), source: 'YouTube directo (' + c.id + ')', kind: 'native', client: c.id,
           kbps: Math.round((f.averageBitrate || f.bitrate || 0) / 1000),
           meta: { title: vd.title, author: vd.author, duration: +vd.lengthSeconds || 0 },
         };
@@ -195,4 +222,61 @@ export class NativeYouTube {
     if (status !== 200 || !data || !Array.isArray(data.clients) || !data.web) throw new Error('configuración inválida (HTTP ' + status + ')');
     return data;
   }
+}
+
+/* ================= Utilidades para video, subtítulos y descargas ================= */
+
+// URL del proxy nativo para un formato de YouTube (soporta Range y usa el User-Agent del cliente)
+export function proxied(f, ua) {
+  const mime = (f.mimeType || '').split(';')[0];
+  return `/_ytproxy?u=${encodeURIComponent(f.url)}&ua=${encodeURIComponent(ua)}&mime=${encodeURIComponent(mime)}&clen=${f.contentLength || 0}`;
+}
+
+// Subtítulos de una pista de YouTube; tlang pide la traducción automática de YouTube
+export async function fetchCaptions(baseUrl, ua, tlang) {
+  const u = new URL(baseUrl, 'https://www.youtube.com');
+  u.searchParams.set('fmt', 'json3');
+  if (tlang) u.searchParams.set('tlang', tlang); else u.searchParams.delete('tlang');
+  const { status, data } = await http({ url: u.toString(), headers: { 'User-Agent': ua || BUILTIN_CONFIG.web.ua, Referer: 'https://www.youtube.com/' } });
+  if (status !== 200) throw new Error('subtítulos HTTP ' + status);
+  if (data && typeof data === 'object') return parseJson3(data);
+  const txt = String(data || '');
+  if (!txt.trim()) throw new Error('YouTube entregó los subtítulos vacíos');
+  if (/^WEBVTT/.test(txt.trim())) return parseVtt(txt);
+  throw new Error('formato de subtítulos desconocido');
+}
+
+export function parseJson3(j) {
+  const out = [];
+  for (const ev of (j.events || [])) {
+    if (!ev.segs || ev.tStartMs == null) continue;
+    const text = ev.segs.map(x => x.utf8 || '').join('').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const s = ev.tStartMs / 1000;
+    const e = (ev.tStartMs + (ev.dDurationMs || 2500)) / 1000;
+    out.push({ s, e, text });
+  }
+  out.sort((a, b) => a.s - b.s);
+  return out;
+}
+
+export function parseVtt(txt) {
+  const out = [];
+  const t = v => { const p = v.trim().split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
+  for (const block of txt.replace(/\r/g, '').split(/\n\n+/)) {
+    const lines = block.split('\n');
+    const i = lines.findIndex(l => l.includes('-->'));
+    if (i < 0) continue;
+    const [a, b] = lines[i].split('-->');
+    const text = lines.slice(i + 1).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (text) out.push({ s: t(a), e: t(b.trim().split(/\s/)[0]), text });
+  }
+  return out;
+}
+
+// Imagen como data: URL (sirve sin conexión en la pestaña Videos)
+export async function fetchDataUrl(url) {
+  const res = await Cap().nativePromise('CapacitorHttp', 'request', { url, method: 'GET', responseType: 'blob', connectTimeout: 10000, readTimeout: 15000 });
+  if (res.status !== 200 || typeof res.data !== 'string' || res.data.length < 200) throw new Error('miniatura HTTP ' + res.status);
+  return 'data:image/jpeg;base64,' + res.data;
 }

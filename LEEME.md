@@ -1,11 +1,43 @@
-# RetroAmp 1.1 · APK con Capacitor (compilada en GitHub Actions)
+# JcMUsiC 2.0 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
 
-Misma app que la PWA, más funciones nativas:
+Música con ecualizador, radios y videos de YouTube sin anuncios, con subtítulos, doblaje al español latino y descargas.
 
-- **YouTube directo**: la app pide el audio a YouTube desde tu teléfono, sin servidores intermedios. Un proxy interno (`YtProxy.java`) entrega el audio con soporte de adelantar y retroceder.
+**Descarga directa de la última APK:** https://github.com/juancnr25/retroamp-apk/releases/latest/download/JcMUsiC.apk
+**PWA:** https://juancnr25.github.io/retroamp-apk/
+
+## Novedades de la 2.0
+
+- **Nuevo nombre: JcMUsiC.** El identificador interno sigue siendo `com.jc.retroamp`, así que la APK se instala encima de RetroAmp y conservas biblioteca, listas y descargas.
+- **Video de YouTube sin anuncios hasta 1080p.** En la pestaña YouTube toca **Video**. La app pide la imagen (H.264) y el sonido por separado, como los entrega YouTube en alta calidad, y los reproduce sincronizados. Toca **Calidad** para cambiar entre 1080p, 720p, 480p y 360p sin perder el punto donde vas.
+- **Subtítulos.** Toma las pistas del video y, si el video está en otro idioma, pide a YouTube la traducción al español (`es-419` cuando existe).
+- **Doblaje al español latino.** Si el video está en otro idioma:
+  1. Si YouTube ya trae doblaje oficial en español, la app usa esa pista.
+  2. Si no, une los subtítulos traducidos en frases y los lee con la voz de Google del teléfono, sincronizados con el video. La voz original queda de fondo al 15 % (lo cambias en **Voz original**).
+  Sin subtítulos no hay doblaje: YouTube no entrega texto para traducir.
+- **Descargas de video.** Botón **Descargar** en el video o menú ⋯ de un resultado. La app baja imagen y sonido por tramos, los une con el códec nativo de Android (sin recomprimir) y guarda un MP4 en **Películas/JcMUsiC**. Los subtítulos y la miniatura quedan guardados, así que el video se mira sin internet con subtítulos y doblaje.
+- **Pestaña Videos** con lo descargado, el progreso de las descargas en curso y la opción de borrar.
+- **Pantalla completa horizontal**, doble toque a los lados para ±10 s y pantalla siempre encendida mientras ves un video.
+- **Botón Atrás de Android**: cierra el menú o el video abierto. Si no hay nada abierto, manda la app al fondo sin cortar la música (antes la cerraba).
+- La música de YouTube ya no toma por error una pista doblada cuando el video trae varios idiomas.
+
+### Ajustes, sección Video
+
+Calidad máxima, subtítulos, doblaje automático, preferir doblaje oficial de YouTube, voz del doblaje (EE. UU., México y otras que tenga tu teléfono), velocidad de la voz y volumen de la voz original. **Probar voz** te deja escucharla.
+
+Si la voz suena en inglés o no suena: Ajustes de Android → Sistema → Idioma → Texto a voz → Motor de Google → Instalar datos de voz → Español (Estados Unidos).
+
+### Diagnóstico
+
+**Ajustes → Probar YouTube directo** ahora revisa también el video: calidades disponibles, pistas de audio, pistas de subtítulos y si la traducción al español responde.
+
+## Funciones nativas
+
+- **YouTube directo**: la app habla con YouTube desde tu teléfono. `YtProxy.java` entrega audio y video con soporte de adelantar y retroceder.
+- **Videos descargados**: `VideoDownloader.java` (descarga por tramos + MediaMuxer) y `MediaProxy.java` (los reproduce dentro de la app con soporte de Range).
+- **Voz de doblaje**: TextToSpeech de Android en `RetroNativePlugin.java`.
 - **Escanear música**: lee toda la música del teléfono (MediaStore) sin copiarla.
 - **Servicio en primer plano**: la música sigue sonando con la pantalla apagada.
-- **Firma fija** (`signing/debug.keystore`): cada APK nueva se instala encima de la anterior y conservas tu biblioteca.
+- **Firma fija** (`signing/debug.keystore`): cada APK nueva se instala encima de la anterior.
 
 ## Cambios de la 1.2.2
 

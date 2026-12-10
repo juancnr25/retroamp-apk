@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RetroAmp</title>
+<title>JcMUsiC</title>
 <meta name="description" content="Reproductor de audio con ecualizador de 10 bandas, efectos y YouTube">
 <meta name="theme-color" content="#1a1d23">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="RetroAmp">
+<meta name="apple-mobile-web-app-title" content="JcMUsiC">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -24,7 +24,7 @@
   <header class="top">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="3" height="8" rx="1"/><rect x="8" y="7" width="3" height="13" rx="1"/><rect x="13" y="4" width="3" height="16" rx="1"/><rect x="18" y="9" width="3" height="11" rx="1"/></svg>
-      <span>RetroAmp</span>
+      <span>Jc<b>MUsiC</b></span>
     </div>
     <div class="top-actions">
       <button class="ibtn" id="btnLock" data-icon="lock" aria-label="Bloquear controles" title="Bloquear controles"></button>
@@ -89,6 +89,7 @@
       <button role="tab" class="tab" data-tab="lists" aria-selected="false">Listas</button>
       <button role="tab" class="tab" data-tab="radio" aria-selected="false">Radio</button>
       <button role="tab" class="tab" data-tab="yt" aria-selected="false">YouTube</button>
+      <button role="tab" class="tab" data-tab="vid" aria-selected="false">Videos</button>
       <span class="tab-ink" id="tabInk"></span>
     </nav>
 
@@ -152,6 +153,11 @@
       </form>
       <div class="count" id="ytStatus"></div>
       <ul class="yt" id="ytResults"></ul>
+    </div>
+
+    <div class="pane" id="paneVid" hidden>
+      <div class="count" id="vidStatus"></div>
+      <ul class="yt vids" id="vidList"></ul>
     </div>
   </section>
 </div>
@@ -270,6 +276,31 @@
       </section>
 
       <section>
+        <h4>Video</h4>
+        <label class="field-block">Calidad máxima
+          <select id="sQuality" class="input"><option value="1080">1080p (Full HD)</option><option value="720">720p (HD)</option><option value="480">480p</option><option value="360">360p (ahorra datos)</option></select>
+        </label>
+        <label class="field-block">Subtítulos
+          <select id="sSubs" class="input"><option value="auto">En español cuando el video está en otro idioma</option><option value="es">Siempre en español</option><option value="orig">En el idioma original</option><option value="off">Desactivados</option></select>
+        </label>
+        <label class="switch row"><input type="checkbox" id="sDubAuto"><i></i>Doblar al español los videos en otro idioma <small>usa los subtítulos traducidos y la voz del teléfono</small></label>
+        <label class="switch row"><input type="checkbox" id="sDubYt"><i></i>Preferir el doblaje oficial de YouTube <small>cuando el video ya trae audio en español</small></label>
+        <label class="field-block">Voz del doblaje
+          <select id="sDubVoice" class="input"><option value="">Automática (español latino)</option></select>
+        </label>
+        <div class="row2">
+          <label class="field-block">Velocidad de la voz
+            <select id="sDubRate" class="input"><option value="0.9">Pausada</option><option value="1">Normal</option><option value="1.1">Ágil</option><option value="1.2">Rápida</option></select>
+          </label>
+          <label class="field-block">Voz original de fondo
+            <select id="sDubOrig" class="input"><option value="0">Silenciada</option><option value="10">10 %</option><option value="15">15 %</option><option value="25">25 %</option><option value="40">40 %</option></select>
+          </label>
+        </div>
+        <div class="row-actions"><button class="btn" id="sDubTest">Probar voz</button></div>
+        <p class="hint">Los videos se reproducen sin anuncios en la APK. Las descargas quedan en Películas/JcMUsiC con sus subtítulos guardados.</p>
+      </section>
+
+      <section>
         <h4>Formatos raros</h4>
         <p class="hint">WMA, APE, ALAC, AIFF, AC3, DTS y otros usan un decodificador de 31 MB. Se descarga una vez y queda disponible sin conexión.</p>
         <div class="row-actions"><button class="btn" id="sDecoder">Descargar decodificador</button><span class="hint" id="sDecoderState"></span></div>
@@ -284,14 +315,14 @@
         </div>
       </section>
 
-      <p class="about">RetroAmp <span id="verLbl"></span>. Procesamiento en coma flotante de 32 bits. Atajos: espacio reproduce o pausa, flechas adelantan y cambian el volumen.</p>
+      <p class="about">JcMUsiC <span id="verLbl"></span>. Procesamiento en coma flotante de 32 bits. Atajos: espacio reproduce o pausa, flechas adelantan y cambian el volumen.</p>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.RETROAMP_VERSION = '1.3.0';</script>
+<script>window.RETROAMP_VERSION = '2.0.0';</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

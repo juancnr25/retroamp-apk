@@ -7,11 +7,14 @@ import android.webkit.WebView;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeWebViewClient;
 
-/** Intercepta /_ytproxy para servir el audio de YouTube desde el mismo origen de la app. */
+/** Intercepta /_ytproxy (YouTube), /_media (videos descargados) y /_radio desde el mismo origen de la app. */
 public class RetroWebViewClient extends BridgeWebViewClient {
+
+    private final Bridge appBridge;
 
     public RetroWebViewClient(Bridge bridge) {
         super(bridge);
+        this.appBridge = bridge;
     }
 
     @Override
@@ -20,6 +23,9 @@ public class RetroWebViewClient extends BridgeWebViewClient {
         String path = u.getPath();
         if (path != null && path.startsWith("/_ytproxy")) {
             return YtProxy.handle(request);
+        }
+        if (path != null && path.startsWith("/_media")) {
+            return MediaProxy.handle(appBridge.getContext(), request);
         }
         if (path != null && path.startsWith("/_radio")) {
             return RadioProxy.handle(request);
