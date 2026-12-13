@@ -35,6 +35,20 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('package.json') }}
           restore-keys: gradle-${{ runner.os }}-
 
+      - name: Espejo de Maven Central (evita el límite 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/espejo-maven.gradle <<'GRADLE'
+          def espejo = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          allprojects {
+              buildscript { repositories { maven { url espejo } } }
+              repositories { maven { url espejo } }
+          }
+          settingsEvaluated { s ->
+              s.pluginManagement.repositories { maven { url espejo } }
+          }
+          GRADLE
+
       - name: Instalar dependencias
         run: npm install
 
