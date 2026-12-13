@@ -1,6 +1,6 @@
 // JcMUsiC · Video de YouTube sin anuncios, subtítulos, doblaje en español latino y videos descargados.
 // El video y el audio llegan por separado (así YouTube entrega 720p y 1080p) y se reproducen sincronizados.
-import { proxied, fetchCaptions, fetchDataUrl } from './ytnative.js';
+import { proxied, fetchCaptions, fetchDataUrl, YTDLP_CLIENTS } from './ytnative.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const LANGS = {
@@ -235,7 +235,7 @@ export class VideoPlayer {
   ytUrl(f, ua, srv) {
     if (!srv) return proxied(f, ua);
     const enc = encodeURIComponent, mime = (f.mimeType || '').split(';')[0];
-    return `${srv.base}/yt?k=${srv.k}&u=${enc(f.url)}&ua=${enc(ua)}&mime=${enc(mime)}&clen=${f.contentLength || 0}`;
+    return `${srv.base}/yt?k=${srv.k}&u=${enc(f.url)}&ua=${enc(f._ua || ua)}&mime=${enc(mime)}&clen=${f.contentLength || 0}`;
   }
   mediaUrl(uri, srv) {
     return srv ? `${srv.base}/media?k=${srv.k}&uri=${encodeURIComponent(uri)}` : '/_media?uri=' + encodeURIComponent(uri);
@@ -256,7 +256,7 @@ export class VideoPlayer {
     e.embed.hidden = true; e.embed.src = 'about:blank';
     e.v.hidden = false;
     this.item = item;
-    this.mode = null; this.fmts = null; this.client = null; this.data = null;
+    this.mode = null; this.fmts = null; this.client = null; this.data = null; this.ytAttempt = 0;
     this.subs = { orig: null, es: null, spoken: '', origLang: '' };
     this.subMode = 'off'; this.dubOn = false; this.audioId = null; this.curV = null; this.dual = false;
     this.want = false; this.speaking = false; this.loading = false; this.selfV = false; this.aWaiting = false; this.needDubReset = true;
@@ -366,6 +366,10 @@ export class VideoPlayer {
       } catch (err) { errors.push('reproducir: ' + (err.message || err)); }
     }
     if (!ok) {
+      const why = await this.whyFailed(useDual ? this.curV.f : f.muxed, ua);
+      if (why) errors.push(why);
+      // Otro juego de clientes de YouTube con yt-dlp antes de rendirse
+      if (await this.retryYtdlp(at, autoplay, errors)) return;
       e.v.removeAttribute('src'); e.a.removeAttribute('src');
       e.note.textContent = 'No se pudo cargar el video. ' + errors.join(' · ');
     }
@@ -374,6 +378,38 @@ export class VideoPlayer {
     this.needDubReset = true;
     if (this.dubOn) this.dubber?.reset(e.v.currentTime);
     this.renderChips();
+  }
+
+  // Pide 2 bytes al proxy para leer el motivo real del fallo (p. ej. HTTP 403 de YouTube)
+  async whyFailed(fm, ua) {
+    if (!fm) return '';
+    try {
+      const r = await fetch(this.ytUrl(fm, ua, null), { headers: { Range: 'bytes=0-1' } });
+      if (r.ok) return '';
+      return 'detalle: ' + (await r.text()).slice(0, 180);
+    } catch { return ''; }
+  }
+
+  async retryYtdlp(at, autoplay, errors) {
+    const ytn = this.d.ytn;
+    if (this.mode !== 'yt' || !ytn?.ytdlp || !String(this.client?.id || '').startsWith('yt-dlp')) return false;
+    while (this.ytAttempt < YTDLP_CLIENTS.length - 1) {
+      this.ytAttempt++;
+      if (!this.open) return true;
+      this.busy(true, 'Probando otro cliente de YouTube…');
+      let pr;
+      try { pr = await ytn.playerResponse(this.item.id, { needVideo: true, attempt: this.ytAttempt }); }
+      catch (err) { errors.push('reintento ' + this.ytAttempt + ': ' + (err.message || err)); continue; }
+      if (!String(pr.client.id).startsWith('yt-dlp')) continue;
+      const h = this.curV?.h, aid = this.audioId;
+      this.client = pr.client; this.data = pr.data;
+      this.fmts = pickFormats(pr.data, 1080);
+      this.curV = this.fmts.videos.find(v => v.h === h) || this.fmts.videos.find(v => v.h <= (h || 1080)) || this.fmts.videos[this.fmts.videos.length - 1] || null;
+      if (!this.fmts.audioTracks.some(t => t.id === aid)) this.audioId = this.fmts.original?.id;
+      await this.loadStreams(at, autoplay);
+      return true;
+    }
+    return false;
   }
 
   waitMeta(media, ms = 25000) {
@@ -815,7 +851,7 @@ export class VideoLibrary {
       j.phase = 'download';
       D.onChange();
       await D.native.dlStart({
-        job, title, ua: client.ua,
+        job, title, ua: vf._ua || client.ua, aUa: af?._ua || '',
         vUrl: vf.url, vLen: String(vf.contentLength || 0),
         aUrl: af ? af.url : '', aLen: String(af?.contentLength || 0),
       });

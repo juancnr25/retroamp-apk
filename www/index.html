@@ -251,6 +251,11 @@
         <h4>YouTube</h4>
         <p class="hint" id="ytModeHint"></p>
         <div class="native-only">
+          <p class="hint" id="sYtdlpState">Motor yt-dlp: consultando…</p>
+          <div class="row-actions">
+            <button class="btn" id="sYtdlpUpdate">Actualizar motor yt-dlp</button>
+          </div>
+          <label class="switch row"><input type="checkbox" id="sYtdlpNightly"><i></i>Canal nightly <small>la versión más reciente; úsala si YouTube vuelve a fallar</small></label>
           <div class="row-actions">
             <button class="btn" id="sTestNative">Probar YouTube directo</button>
             <button class="btn ghost" id="sUpdateClients">Actualizar clientes</button>
@@ -330,7 +335,7 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.RETROAMP_VERSION = '2.1.0';</script>
+<script>window.RETROAMP_VERSION = '2.2.0';</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

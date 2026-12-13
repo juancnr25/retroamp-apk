@@ -4,13 +4,13 @@ import { AudioEngine, EQ_FREQS, EQ_LABELS, PRESETS, DEFAULT_DSP } from './engine
 import { readTags, probeDuration } from './meta.js';
 import { transcode, loadFFmpeg, isCached, isLoaded, RARE_EXT } from './decoder.js';
 import { YouTube, DEFAULT_PIPED, DEFAULT_INVIDIOUS, parseYouTubeId } from './youtube.js';
-import { NativeYouTube, BUILTIN_CONFIG, nativeAvailable } from './ytnative.js';
+import { NativeYouTube, BUILTIN_CONFIG, nativeAvailable, proxied } from './ytnative.js';
 import { Radios, radioSources } from './radio.js';
 import { icon, hydrateIcons, Slider, openSheet, closeSheet, wireSheet, drawSevenSeg, vibrate } from './ui.js';
 import { VideoPlayer, VideoLibrary, pickFormats, captionInfo, loadSubs } from './video.js';
 import { YtHome, DEFAULT_TOPICS } from './ythome.js';
 
-const VERSION = window.RETROAMP_VERSION || '2.1.0';
+const VERSION = window.RETROAMP_VERSION || '2.2.0';
 const $ = id => document.getElementById(id);
 const Cap = window.Capacitor;
 const NATIVE = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
@@ -29,6 +29,9 @@ const Native = NATIVE && typeof Cap.nativePromise === 'function' ? {
   fullscreen: o => Cap.nativePromise('RetroNative', 'fullscreen', o),
   keepAwake: o => Cap.nativePromise('RetroNative', 'keepAwake', o),
   serverInfo: () => Cap.nativePromise('RetroNative', 'serverInfo', {}),
+  ytdlpInfo: o => Cap.nativePromise('RetroNative', 'ytdlpInfo', o),
+  ytdlpStatus: () => Cap.nativePromise('RetroNative', 'ytdlpStatus', {}),
+  ytdlpUpdate: o => Cap.nativePromise('RetroNative', 'ytdlpUpdate', o || {}),
   on: (ev, cb) => { try { Cap.addListener('RetroNative', ev, cb); } catch (e) { console.warn('listener', ev, e); } },
 } : null;
 
@@ -52,6 +55,8 @@ const ytn = nativeAvailable() ? new NativeYouTube(
   () => (settings.ytClients && Array.isArray(settings.ytClients.clients)) ? settings.ytClients : BUILTIN_CONFIG,
   v => { settings.visitor = v; settings.visitorAt = Date.now(); saveSettings(); },
   () => (settings.visitor && Date.now() - settings.visitorAt < 6 * 3600e3) ? settings.visitor : null,
+  // Motor principal: yt-dlp + QuickJS dentro de la APK
+  Native ? async (id, clients) => JSON.parse((await Native.ytdlpInfo({ id, clients: clients || '' })).json) : null,
 ) : null;
 
 const radios = new Radios();
@@ -1669,6 +1674,10 @@ function wireSettings() {
     if (!ytn) return;
     log('Probando YouTube directo…', true);
     try {
+      const st = await Native.ytdlpStatus();
+      log(`Motor yt-dlp ${st.version || '(preparando…)'} · QuickJS ${st.quickjs ? 'sí' : 'NO'}${st.error ? ' · error: ' + st.error : ''}${st.lastUpdate ? ' · actualización: ' + st.lastUpdate : ''}`);
+    } catch (e) { log('Motor yt-dlp: ' + (e.message || e)); }
+    try {
       const t0 = performance.now();
       const items = await ytn.search('lofi');
       log(`Búsqueda: ${items.length} resultados en ${Math.round(performance.now() - t0)} ms`);
@@ -1689,8 +1698,18 @@ function wireSettings() {
       log(ok ? 'Resultado: YouTube directo funciona.' : 'Resultado: ningún cliente entregó audio. Toca Actualizar clientes o configura tu servidor yt-dlp.');
       log('Probando video y subtítulos…');
       try {
+        const t1 = performance.now();
         const { client, data } = await ytn.playerResponse(vid, { needVideo: true });
+        log(`Extracción con ${client.id} en ${((performance.now() - t1) / 1000).toFixed(1)} s`);
+        (ytn.lastWarnings || []).forEach(w => log('  aviso: ' + w));
         const f = pickFormats(data, 1080);
+        if (f.videos[0]) {
+          try {
+            const r = await fetch(proxied(f.videos[f.videos.length > 1 ? 1 : 0].f, client.ua), { headers: { Range: 'bytes=0-65535' } });
+            const n = (await r.arrayBuffer()).byteLength;
+            log(`Video ${f.videos[f.videos.length > 1 ? 1 : 0].label}: HTTP ${r.status}, ${n} bytes`);
+          } catch (e) { log('Video: ' + (e.message || e)); }
+        }
         log(`Cliente ${client.id}: video ${f.videos.map(v => v.label).join(', ') || 'ninguno'}${f.muxed ? ' · combinado ' + (f.muxed.qualityLabel || '') : ''}`);
         log(`Audio: ${f.audioTracks.map(t => t.name + (t.isDefault ? ' (original)' : '')).join(', ')} · descarga MP4 ${f.dlVideo ? 'sí, ' + (f.dlVideo.qualityLabel || '') : 'no'}`);
         const info = captionInfo(data);
@@ -1713,6 +1732,27 @@ function wireSettings() {
     if (!(await ensureVoice())) return;
     Native.ttsSpeak({ text: 'Hola JC, así suena el doblaje en español latino de tus videos.', rate: settings.dubRate || 1, flush: true, id: 'test' }).catch(e => toast(e.message || 'Error de voz'));
   };
+  const ytdlpRefresh = async () => {
+    if (!Native || !$('sYtdlpState')) return;
+    try {
+      const st = await Native.ytdlpStatus();
+      $('sYtdlpState').textContent = st.error ? 'Error: ' + st.error
+        : st.version ? `yt-dlp ${st.version} · QuickJS ${st.quickjs ? 'listo' : 'falta'}`
+        : 'Preparando el motor (la primera vez tarda unos segundos)…';
+    } catch (e) { $('sYtdlpState').textContent = 'Motor no disponible: ' + (e.message || e); }
+  };
+  ytdlpRefresh();
+  setTimeout(ytdlpRefresh, 8000);
+  if ($('sYtdlpUpdate')) $('sYtdlpUpdate').onclick = async () => {
+    const nightly = $('sYtdlpNightly').checked;
+    $('sYtdlpState').textContent = 'Actualizando yt-dlp' + (nightly ? ' (nightly)' : '') + '…';
+    try {
+      const r = await Native.ytdlpUpdate({ nightly });
+      ytn?.cache.clear();
+      $('sYtdlpState').textContent = (r.status === 'ALREADY_UP_TO_DATE' ? 'Ya estaba al día: ' : 'Actualizado: ') + 'yt-dlp ' + (r.version || '?');
+    } catch (e) { $('sYtdlpState').textContent = 'No se pudo actualizar: ' + (e.message || e); }
+  };
+
   $('sUpdateClients').onclick = async () => {
     log('Descargando configuración de clientes…', true);
     try {

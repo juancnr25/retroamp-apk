@@ -90,7 +90,6 @@ public final class YtProxy {
     }
 
     static long totalSize(String target, String ua, long hint) throws IOException {
-        if (hint > 0) return hint;
         synchronized (SIZES) {
             Long cached = SIZES.get(target);
             if (cached != null) return cached;
@@ -98,11 +97,14 @@ public final class YtProxy {
         HttpURLConnection c = open(target, ua, 0, 0);
         try {
             int code = c.getResponseCode();
-            if (code != 206 && code != 200) throw new IOException("HTTP " + code);
+            if (code != 206 && code != 200) {
+                throw new IOException("HTTP " + code + (code == 403 ? " (YouTube rechazó el enlace; actualiza el motor yt-dlp en Ajustes)" : ""));
+            }
             String cr = c.getHeaderField("Content-Range");
             long total = 0;
             if (cr != null && cr.contains("/")) total = parseLong(cr.substring(cr.lastIndexOf('/') + 1).trim());
             if (total <= 0 && code == 200) total = c.getContentLengthLong();
+            if (total <= 0) total = hint;
             if (total > 0) {
                 synchronized (SIZES) {
                     SIZES.put(target, total);

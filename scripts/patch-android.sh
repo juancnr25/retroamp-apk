@@ -10,6 +10,13 @@ MANIFEST=android/app/src/main/AndroidManifest.xml
 mkdir -p "$PKG_DIR"
 cp native/*.java "$PKG_DIR/"
 
+# QuickJS para ARM64: motor JavaScript que yt-dlp necesita para los desafíos de YouTube
+mkdir -p android/app/src/main/jniLibs/arm64-v8a
+cp native/jniLibs/arm64-v8a/libqjs.so android/app/src/main/jniLibs/arm64-v8a/
+
+# youtubedl-android pide minSdk 24 (Android 7)
+sed -i -E "s/minSdkVersion = [0-9]+/minSdkVersion = 24/" android/variables.gradle
+
 # Íconos y splash propios (se quita el ícono adaptativo por defecto de Capacitor)
 rm -rf "$RES/mipmap-anydpi-v26"
 for d in android-res/*/; do d="${d%/}"
@@ -67,5 +74,27 @@ block = """android {
 s = s.replace("android {\n", block, 1)
 open(p, 'w', encoding='utf-8').write(s)
 PY2
+fi
+# Motor yt-dlp (Python 3.12 + yt-dlp) solo para ARM64 y empaquetado para ejecutarse desde nativeLibraryDir
+if ! grep -q "jcmusic-ytdlp" android/app/build.gradle; then
+cat >> android/app/build.gradle <<'GRADLE'
+
+// jcmusic-ytdlp
+android {
+    defaultConfig {
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+            pickFirsts += ['**/libqjs.so']
+        }
+    }
+}
+dependencies {
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.24')
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+}
+GRADLE
 fi
 echo "Parche nativo aplicado"

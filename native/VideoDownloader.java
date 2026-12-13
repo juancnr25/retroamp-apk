@@ -51,7 +51,7 @@ public final class VideoDownloader {
 
     public static void start(final Context ctx, final String job, final String title,
                              final String vUrl, final long vLen, final String aUrl, final long aLen,
-                             final String ua, final Listener l) {
+                             final String ua, final String aUa, final Listener l) {
         Thread t = new Thread(() -> {
             PowerManager.WakeLock wl = null;
             File dir = new File(ctx.getCacheDir(), "dl");
@@ -66,10 +66,11 @@ public final class VideoDownloader {
                     wl.acquire(3 * 60 * 60 * 1000L);
                 }
                 long vt = YtProxy.totalSize(vUrl, ua, vLen);
-                long at = (aUrl != null && !aUrl.isEmpty()) ? YtProxy.totalSize(aUrl, ua, aLen) : 0;
+                final String ua2 = (aUa == null || aUa.isEmpty()) ? ua : aUa;
+                long at = (aUrl != null && !aUrl.isEmpty()) ? YtProxy.totalSize(aUrl, ua2, aLen) : 0;
                 long total = vt + at;
                 long base = fetch(job, vUrl, ua, vt, vf, l, 0, total);
-                if (at > 0) fetch(job, aUrl, ua, at, af, l, base, total);
+                if (at > 0) fetch(job, aUrl, ua2, at, af, l, base, total);
                 if (cancelled(job)) throw new InterruptedException();
 
                 File finalFile;

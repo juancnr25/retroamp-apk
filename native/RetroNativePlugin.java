@@ -55,6 +55,47 @@ public class RetroNativePlugin extends Plugin {
         super.load();
         // Servidor interno del reproductor de video (127.0.0.1 con clave aleatoria)
         try { LocalServer.start(getContext()); } catch (Exception ignored) {}
+        // Motor yt-dlp + QuickJS: se prepara en segundo plano al abrir la app
+        try { YtDlp.start(getContext()); } catch (Throwable ignored) {}
+    }
+
+    /* ================= Motor yt-dlp ================= */
+
+    @PluginMethod
+    public void ytdlpInfo(final PluginCall call) {
+        final String id = call.getString("id", "");
+        if (id == null || !id.matches("[A-Za-z0-9_-]{6,20}")) { call.reject("id de video inválido"); return; }
+        final String clients = call.getString("clients", "");
+        new Thread(() -> {
+            try {
+                JSObject o = new JSObject();
+                o.put("json", YtDlp.info(getContext(), id, clients));
+                call.resolve(o);
+            } catch (Exception e) {
+                call.reject(e.getMessage() == null ? "yt-dlp falló" : e.getMessage());
+            }
+        }, "ytdlp-info").start();
+    }
+
+    @PluginMethod
+    public void ytdlpStatus(PluginCall call) {
+        try {
+            call.resolve(new JSObject(YtDlp.status(getContext()).toString()));
+        } catch (Exception e) {
+            call.reject(e.getMessage());
+        }
+    }
+
+    @PluginMethod
+    public void ytdlpUpdate(final PluginCall call) {
+        final boolean nightly = Boolean.TRUE.equals(call.getBoolean("nightly", false));
+        new Thread(() -> {
+            try {
+                call.resolve(new JSObject(YtDlp.update(getContext(), nightly).toString()));
+            } catch (Exception e) {
+                call.reject(YtDlp.cleanError(e.getMessage()));
+            }
+        }, "ytdlp-update").start();
     }
 
     @PluginMethod
@@ -360,8 +401,9 @@ public class RetroNativePlugin extends Plugin {
         String aUrl = call.getString("aUrl", "");
         long vLen = parseLen(call.getString("vLen", "0"));
         long aLen = parseLen(call.getString("aLen", "0"));
+        String ua = call.getString("ua", "Mozilla/5.0");
         VideoDownloader.start(getContext(), job, call.getString("title", "video"), vUrl, vLen, aUrl, aLen,
-            call.getString("ua", "Mozilla/5.0"), new VideoDownloader.Listener() {
+            ua, call.getString("aUa", ua), new VideoDownloader.Listener() {
                 @Override
                 public void progress(String j, String phase, long got, long total) {
                     JSObject o = new JSObject();
