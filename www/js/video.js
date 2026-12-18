@@ -815,6 +815,7 @@ export class VideoLibrary {
 
   async download(x, ready) {
     const D = this.d;
+    if (!D.native && D.ashell) { D.ashell(x, 'video'); return; }
     if (!D.native) { D.toast('Las descargas de video funcionan en la APK.', 3500); return; }
     if (this.busy(x.id)) { D.toast('Ese video ya se está descargando. Míralo en la pestaña Videos.', 3000); return; }
     if (this.items.some(i => i.id === x.id && !i.missing)) { D.toast('Ese video ya está en la pestaña Videos.', 3000); return; }

@@ -250,6 +250,13 @@
       <section>
         <h4>YouTube</h4>
         <p class="hint" id="ytModeHint"></p>
+        <div id="sAshellBox" class="hidden">
+          <p class="hint"><b>iPhone / iPad: descargas con a-Shell.</b> En el menú ⋯ de un resultado de YouTube elige <b>Descargar MP3 con a-Shell</b>. El atajo baja la canción sin anuncios; al volver, toca <b>Importar</b> y queda en tu biblioteca con ecualizador y sin internet.</p>
+          <label class="field-block">Nombre del atajo
+            <input id="sAshellName" class="input" autocapitalize="off" spellcheck="false" placeholder="YT_DOWNLOADER">
+          </label>
+          <div class="row-actions"><a class="btn" href="https://juancnr25.github.io/Curso.Prep.Henry/ytdownloader/" target="_blank" rel="noopener">Instalar a-Shell y el atajo</a></div>
+        </div>
         <div class="native-only">
           <p class="hint" id="sYtdlpState">Motor yt-dlp: consultando…</p>
           <div class="row-actions">
@@ -335,7 +342,7 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.RETROAMP_VERSION = '2.2.0';</script>
+<script>window.RETROAMP_VERSION = '2.3.0';</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

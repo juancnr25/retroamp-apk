@@ -10,7 +10,7 @@ import { icon, hydrateIcons, Slider, openSheet, closeSheet, wireSheet, drawSeven
 import { VideoPlayer, VideoLibrary, pickFormats, captionInfo, loadSubs } from './video.js';
 import { YtHome, DEFAULT_TOPICS } from './ythome.js';
 
-const VERSION = window.RETROAMP_VERSION || '2.2.0';
+const VERSION = window.RETROAMP_VERSION || '2.3.0';
 const $ = id => document.getElementById(id);
 const Cap = window.Capacitor;
 const NATIVE = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
@@ -43,6 +43,7 @@ const DEFAULT_SETTINGS = {
   ytClients: null, ytClientsAt: 0, visitor: null, visitorAt: 0,
   vizMode: 0, customPresets: {}, libSort: 'added', remain: false, tab: 'lib',
   ytPreload: true, radioFavs: [], radioFilter: 'all', radioGood: {}, libView: 'music',
+  ashellShortcut: 'YT_DOWNLOADER', ashellAudio: 'mp3',
   vQuality: 1080, vSubs: 'auto', dubAuto: true, dubYtTrack: true, dubVoice: '', dubRate: 1, dubOrig: 15,
   ytTopics: null, ytWeights: {}, ytSeen: [], ytHidden: [], libLift: 0,
 };
@@ -479,6 +480,7 @@ async function addFiles(fileList) {
       tracks.set(id, t); added.push(id);
     } catch (e) { console.warn(e); toast('No se pudo importar ' + f.name); }
   }
+  if (added.length && ashellPending) { ashellPending = null; document.getElementById('ashellBanner')?.remove(); }
   const pl = curPlaylist();
   if (pl) { pl.trackIds.push(...added); await Playlists.put(pl); }
   else if (view.tab === 'lib') settings.libView = 'music';
@@ -1469,7 +1471,43 @@ function ytPlay(x) {
   playTrack(t.id);
 }
 async function ytAddToList(x) { const t = ytTrack(x); tracks.set(t.id, t); await Tracks.put(t); addToPlaylist([t.id]); }
+/* ================= iPhone / iPad: descargas con a-Shell ================= */
+// La PWA copia "LINK CALIDAD" al portapapeles y abre el atajo YT_DOWNLOADER;
+// ytdl.py (a-Shell) lo lee de ahí y guarda el archivo en Archivos → a-Shell → YT_DOWNLOADER.
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let ashellPending = null;
+function ashellDownload(x, kind) {
+  const q = kind === 'audio' ? 'mp3' : String(Math.min(1080, settings.vQuality || 720));
+  const pedido = `https://youtu.be/${x.id} ${q}`;
+  const name = (settings.ashellShortcut || 'YT_DOWNLOADER').trim();
+  ashellPending = { kind, title: x.title || '', t: Date.now() };
+  const abrir = () => { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(name) + '&input=text&text=' + encodeURIComponent(pedido); };
+  (navigator.clipboard?.writeText(pedido) || Promise.reject()).then(abrir, abrir);
+}
+// Al volver de a-Shell, ofrece importar el MP3 a la biblioteca
+function ashellReturnBanner() {
+  if (!ashellPending || Date.now() - ashellPending.t > 30 * 60e3) return;
+  let b = document.getElementById('ashellBanner');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'ashellBanner';
+    b.className = 'ashell-banner';
+    b.innerHTML = '<div><b></b><small></small></div><button class="btn accent" data-imp>Importar</button><button class="ibtn" data-x aria-label="Cerrar">✕</button>';
+    document.body.appendChild(b);
+    b.querySelector('[data-x]').onclick = () => { b.remove(); ashellPending = null; };
+    b.querySelector('[data-imp]').onclick = () => { $('fileInput').click(); };
+  }
+  const audio = ashellPending.kind === 'audio';
+  b.querySelector('b').textContent = audio ? '¿Terminó la descarga?' : 'Video descargado con a-Shell';
+  b.querySelector('small').textContent = audio
+    ? 'Toca Importar y elige el MP3 en a-Shell → YT_DOWNLOADER.'
+    : 'Está en Archivos → a-Shell → YT_DOWNLOADER (o en Fotos).';
+  b.querySelector('[data-imp]').classList.toggle('hidden', !audio);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(ashellReturnBanner, 400); });
+
 async function downloadYouTube(x) {
+  if (!NATIVE && !settings.ytServer && IS_IOS) { ashellDownload(x, 'audio'); return; }
   if (!NATIVE && !settings.ytServer) { toast('Para guardar canciones de YouTube sin conexión necesitas la APK o tu servidor yt-dlp.', 5000); return; }
   toast('Descargando audio…', 60000);
   for await (const c of ytCandidates(x.id)) {
@@ -1576,8 +1614,9 @@ function ytMore(x, fromHome) {
   menu(x.title, [
     fromHome ? { icon: 'close', label: 'No me interesa', action: () => { home.hide(x); renderHome(); toast('No verás más ese video', 1600); } } : null,
     { icon: 'film', label: 'Ver video sin anuncios', action: () => vp.openYouTube(x) },
-    { icon: 'download', label: NATIVE ? `Descargar video (hasta ${settings.vQuality}p)` : 'Descargar video (solo en la APK)', action: () => vlib.download(x) },
-    { icon: 'note', label: 'Guardar solo el audio sin conexión', action: () => downloadYouTube(x) },
+    { icon: 'download', label: NATIVE ? `Descargar video (hasta ${settings.vQuality}p)` : IS_IOS ? `Descargar video con a-Shell (${Math.min(1080, settings.vQuality)}p)` : 'Descargar video (solo en la APK)',
+      action: () => (!NATIVE && IS_IOS ? ashellDownload(x, 'video') : vlib.download(x)) },
+    { icon: 'note', label: !NATIVE && IS_IOS && !settings.ytServer ? 'Descargar MP3 con a-Shell (sin anuncios y con EQ)' : 'Guardar solo el audio sin conexión', action: () => downloadYouTube(x) },
     { icon: 'listadd', label: 'Agregar a una lista', action: () => ytAddToList(x) },
   ]);
 }
@@ -1732,6 +1771,11 @@ function wireSettings() {
     if (!(await ensureVoice())) return;
     Native.ttsSpeak({ text: 'Hola JC, así suena el doblaje en español latino de tus videos.', rate: settings.dubRate || 1, flush: true, id: 'test' }).catch(e => toast(e.message || 'Error de voz'));
   };
+  if (!NATIVE && IS_IOS && $('sAshellBox')) {
+    $('sAshellBox').classList.remove('hidden');
+    $('sAshellName').value = settings.ashellShortcut || 'YT_DOWNLOADER';
+    $('sAshellName').onchange = () => { settings.ashellShortcut = $('sAshellName').value.trim() || 'YT_DOWNLOADER'; saveSettings(); };
+  }
   const ytdlpRefresh = async () => {
     if (!Native || !$('sYtdlpState')) return;
     try {
@@ -2033,11 +2077,11 @@ function initHome() {
 }
 function initVideo() {
   vlib = new VideoLibrary({
-    native: Native, ytn, kvGet, kvSet, settings: () => settings, toast, confirm: confirmBox, menu, fmt, esc, icon,
+    native: Native, ytn, kvGet, kvSet, settings: () => settings, toast, confirm: confirmBox, menu, fmt, esc, icon, ashell: IS_IOS && !NATIVE ? ashellDownload : null,
     onChange: fromProgress => renderVideos(fromProgress),
   });
   vp = new VideoPlayer({
-    native: Native, ytn, settings: () => settings, save: saveSettings, toast, menu, fmt, esc, icon, hydrate: hydrateIcons, lib: vlib, ensureVoice,
+    native: Native, ytn, settings: () => settings, save: saveSettings, toast, menu, fmt, esc, icon, hydrate: hydrateIcons, lib: vlib, ensureVoice, ashell: IS_IOS && !NATIVE ? ashellDownload : null,
     pauseMusic: () => { try { if ((audio.src && !audio.paused) || (player.embed && embedState() === 1)) togglePlay(); } catch {} },
   });
   if (Native) Native.on('tts', ev => vp.dubber?.ttsEvent(ev));
@@ -2091,4 +2135,4 @@ async function init() {
 }
 
 init();
-window.__retroamp = { engine, player, tracks, yt, ytn, settings: () => settings, setLocked };
+window.__retroamp = { engine, player, tracks, yt, ytn, settings: () => settings, setLocked, ashell: ashellDownload };
