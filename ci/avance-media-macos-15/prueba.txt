@@ -2,3 +2,12 @@ sistemas {'iOS-18-5': 15, 'iOS-18-6': 15, 'iOS-26-0': 21, 'iOS-26-1': 21, 'iOS-2
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-2
 Appium listo 278 s
 OK    abre en Safari 
+página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios ready', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1', True, True]
+cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
+cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
+toque 200,420 llega a [200, 358]
+OK    importa 
+## primera []
+FALLA primera: anterior y siguiente 
+OK    primera: sigue al encender la pantalla {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 35.1, 'mae': True, 'pk': 0.506, 'pos': 0, 'act': 0, 'els': 's34.3 p0.0', 'tema': 'Tema 4'}
+FALLA primera: toque en siguiente (0, {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 40.4, 'mae': True, 'pk': 0.404, 'pos': 0, 'act': 0, 'els': 's39.6 p0.0', 'tema': 'Tema 4'})
