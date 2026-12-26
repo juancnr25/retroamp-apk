@@ -1,13 +1,27 @@
 OK    3.0.0 lista "3.0.0"
 OK    3.0.0 lee la música 
-  3.0.0 {"t":3.54,"paused":false,"pos":0,"q":4,"cur":"Tema 1","ar":"Prueba 1","loading":false,"status":"","src":"http://127.0.0.1:41647/media?k=56d9294f95395398bbe47fa288e19","active":0}
+  3.0.0 {"t":3.63,"paused":false,"pos":0,"q":4,"cur":"Tema 1","ar":"Prueba 1","loading":false,"status":"","src":"http://127.0.0.1:44367/media?k=abe58ed2a2a9262a1dc461ef31620","active":0}
 2 bien 0 mal
 Performing Streamed Install
 Success
-ERROR Error: la app no está en marcha
-    at connect (file:///home/runner/work/retroamp-apk/retroamp-apk/ci/prueba.mjs:12:19)
-    at file:///home/runner/work/retroamp-apk/retroamp-apk/ci/prueba.mjs:25:20
-    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
-    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
-    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
-0 bien 1 mal
+OK    3.1.0 instalada encima "3.1.0"
+OK    arranca 
+OK    conserva canciones y ajustes [4,4,0.7,true,1]
+OK    detecta el parlante del celular [{"name":"Parlante del celular","type":2},"celular",1]
+  nativo {"name":"sdk_gphone64_x86_64","type":2}
+OK    suena con la etapa nueva {"ctx":"running","mae":true,"pk":0.532,"pos":0,"t":2.9,"paused":false,"sr":48000,"lat":0.2}
+  perfil [{"hp":35,"mono":1,"enh":0,"power":0.55,"ceiling":-1},{"Parlante del celular":{"p":"lg","w":1}}]
+OK    12 s sin atraso del motor {"reloj":0.044,"silencios":0}
+  pantalla mWakefulness=Asleep
+OK    pantalla apagada: sigue y pasa de canción [{"ctx":"running","mae":true,"pk":0.468,"pos":0,"t":30.8,"paused":false,"sr":48000,"lat":0.224},{"ctx":"running","mae":true,"pk":0.261,"pos":1,"t":25,"paused":false,"sr":48000,"lat":0.208}]
+OK    botón siguiente con pantalla apagada {"ctx":"running","mae":true,"pk":0.388,"pos":2,"t":2.5,"paused":false,"sr":48000,"lat":0.216}
+OK    botón pausa {"ctx":"running","mae":true,"pk":0,"pos":2,"t":2.5,"paused":true,"sr":48000,"lat":0.216}
+OK    botón reproducir {"ctx":"running","mae":true,"pk":0.82,"pos":2,"t":3.9,"paused":false,"sr":48000,"lat":0.216}
+OK    notificación "android.title=String (Tema 3)\n                android.text=String (Prueba 3)"
+OK    radios principales al instante [["Cargando más radios del Perú…",13],["Cargando más radios del Perú…",13]]
+OK    radio Romántica ["5.1 s",{"ctx":"running","mae":true,"pk":0.518,"pos":0,"t":1.2,"paused":false,"sr":48000,"lat":0.216}]
+OK    radio Moda 97 ["2.9 s",{"ctx":"running","mae":true,"pk":0.811,"pos":1,"t":0.6,"paused":false,"sr":48000,"lat":0.208}]
+OK    radio Radio Oxígeno ["4.9 s",{"ctx":"running","mae":true,"pk":0.648,"pos":2,"t":1,"paused":false,"sr":48000,"lat":0.224}]
+OK    radio Radio Planeta ["3.3 s",{"ctx":"running","mae":true,"pk":0.304,"pos":6,"t":0.6,"paused":false,"sr":48000,"lat":0.2}]
+OK    abre los ajustes de Bluetooth "topResumedActivity=ActivityRecord{4c9b3d5 u0 com.android.settings/.Settings$ConnectedDeviceDashboardActivity t10}"
+17 bien 0 mal
