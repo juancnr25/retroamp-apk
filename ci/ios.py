@@ -112,7 +112,7 @@ def musica(ph, sa, tag):
     ph.ex('mobile: unlock'); time.sleep(3); s = js(S, sa); t(tag + ' al desbloquear sigue sonando', s['pk'] > .005 and s['ctx'] == 'running', s); ph.shot(tag + '-vuelta')
 RD = CT + "return {ruta:m.audioRoute(),t:+m.curTime().toFixed(1),raw:[m.rawAudio.paused,+m.rawAudio.currentTime.toFixed(1),m.rawAudio.readyState,m.rawAudio.error?.code],deck:[__jc.engine.el.paused,+__jc.engine.el.currentTime.toFixed(1),__jc.engine.el.readyState],mudo:__jc.engine.silent(),st:__jc.player.status,carga:__jc.player.loading}"
 def radio(ph, sa, tag, names=('Romántica', 'Moda', 'Planeta', 'RPP', 'Exitosa')):
-    js("history.back(); await new Promise(r=>setTimeout(r,700)); __jc.goPage('radio')", sa); time.sleep(7); ph.shot(tag + '-radio')
+    js("history.back(); await new Promise(r=>setTimeout(r,700)); __jc.goPage('radio')", sa); time.sleep(1); est = "return [document.querySelector('#radioStatus').textContent,document.querySelectorAll('#radios li[data-rid]').length,document.querySelector('#barTitle').textContent]"; print('   lista de radios a 1 s', js(est, sa)); time.sleep(7); print('   a 8 s', js(est, sa)); ph.shot(tag + '-radio')
     for name in names:
         r = js("const li=[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes(%s)); if(!li) return null; li.scrollIntoView({block:'center'}); await new Promise(r=>setTimeout(r,300)); const b=(li.querySelector('.hit')||li.querySelector('.meta')).getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]" % json.dumps(name), sa)
         if not r: print('  sin', name); continue
@@ -136,6 +136,12 @@ def main():
     ph = Phone(ph17); print('Appium listo', round(time.time() - T0), 's', flush=True)
     sh(f'xcrun simctl openurl {ph17} http://127.0.0.1:8200/'); t('abre en Safari', wait_sa(0, 90)); time.sleep(2); ph.shot('1-safari-inicio')
     e = ph.find("type == 'XCUIElementTypeWebView'"); r = ph.rect(e[0]) if e else {'x': 0, 'y': 0}; print('página en', r, js('return [innerWidth,innerHeight,document.documentElement.className,navigator.userAgent,!!navigator.audioSession,isSecureContext]'))
+    for k in range(4):
+        e = ph.find("type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}")
+        if not e: break
+        r2 = ph.rect(e[-1]); print('cierro aviso de Safari', r2); ph.tapxy(r2['x'] + r2['width'] / 2, r2['y'] + r2['height'] / 2); time.sleep(1.2)
+    else: ph.tapxy(365, 620)
+    open(f'{OUT}/arbol-safari.xml', 'w').write(ph.w('GET', '/source')); ph.shot('1-safari-sin-aviso')
     y = js("return visualViewport.offsetTop"); ph.off = (r['x'], r['y'] if r['height'] < 700 else 0); 
     # calibra el desfase con un toque
     js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})"); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp'); print('toque 200,420 llega a', tp); 

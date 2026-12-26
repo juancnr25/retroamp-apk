@@ -46,7 +46,7 @@ try {
     sh('adb shell cmd media_session dispatch pause'); await wait(1500); c = await ev(P); t('botón pausa', c.paused, c); sh('adb shell cmd media_session dispatch play'); await wait(1500); c = await ev(P); t('botón reproducir', !c.paused && c.pk > .005, c);
     const n = sh('adb shell dumpsys notification --noredact | grep -A60 com.jc.retroamp | grep -iE "android.title=|android.text=" | head -3'); t('notificación', /Tema/.test(n), n.trim());
     sh('adb shell input keyevent 224'); sh('adb shell wm dismiss-keyguard'); await wait(2500);
-    await ev("__jc.goPage('radio')"); await wait(8000);
+    await ev("__jc.goPage('radio')"); await wait(1000); const est = "[document.querySelector('#radioStatus').textContent,document.querySelectorAll('#radios li[data-rid]').length]"; const r1 = await ev(est); await wait(7000); t('radios principales al instante', r1[1] >= 13, [r1, await ev(est)]);
     for (const name of ['Romántica', 'Moda 97', 'Radio Oxígeno', 'Radio Planeta']) {
       await ev(`(()=>{const li=[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('${name}'));(li.querySelector('.hit')||li.querySelector('.meta')).click()})()`);
       const t0 = Date.now(); let r = {}; while (Date.now() - t0 < 25000) { await wait(300); r = await ev(P); if (r.t > .5 && r.pk > .002) break; } t('radio ' + name, r.pk > .002, [((Date.now() - t0) / 1000).toFixed(1) + ' s', r]); await wait(1200);
