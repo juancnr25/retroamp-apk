@@ -1,0 +1,26 @@
+OK    3.0.0 lista "3.0.0"
+OK    3.0.0 lee la música 
+  3.0.0 {"t":3.27,"paused":false,"pos":0,"q":4,"cur":"Tema 1","ar":"Prueba 1","loading":false,"status":"","src":"http://127.0.0.1:34549/media?k=fb45fe67ee4cce42ce022505447f6","active":0}
+2 bien 0 mal
+Performing Streamed Install
+Success
+OK    3.1.0 instalada encima "3.1.0"
+OK    arranca 
+OK    conserva canciones y ajustes [4,4,0.7,true,1]
+OK    detecta el parlante del celular [{"name":"Parlante del celular","type":2},"celular",1]
+  nativo {"name":"sdk_gphone64_x86_64","type":2}
+OK    suena con la etapa nueva {"ctx":"running","mae":true,"pk":0.468,"pos":0,"t":3,"paused":false,"sr":48000,"lat":0.144}
+  perfil [{"hp":35,"mono":1,"enh":0,"power":0.55,"ceiling":-1},{"Parlante del celular":{"p":"lg","w":1}}]
+OK    12 s sin atraso del motor {"reloj":0.023,"silencios":1}
+  pantalla mWakefulness=Asleep
+FALLA pantalla apagada: sigue y pasa de canción [{"ctx":"running","mae":true,"pk":0.259,"pos":1,"t":5.9,"paused":false,"sr":48000,"lat":0.16},{"ctx":"running","mae":true,"pk":0,"pos":3,"t":0,"paused":false,"sr":48000,"lat":0.152}]
+FALLA botón siguiente con pantalla apagada {"ctx":"running","mae":true,"pk":0.29,"pos":3,"t":2.5,"paused":false,"sr":48000,"lat":0.152}
+OK    botón pausa {"ctx":"running","mae":true,"pk":0,"pos":3,"t":2.5,"paused":true,"sr":48000,"lat":0.152}
+OK    botón reproducir {"ctx":"running","mae":true,"pk":0.45,"pos":3,"t":3.9,"paused":false,"sr":48000,"lat":0.136}
+OK    notificación "android.title=String (Tema 4)\n                android.text=String (Prueba 4)"
+OK    radio Romántica ["3.3 s",{"ctx":"running","mae":true,"pk":0.074,"pos":0,"t":1.2,"paused":false,"sr":48000,"lat":0.152}]
+OK    radio Moda 97 ["4.2 s",{"ctx":"running","mae":true,"pk":0.342,"pos":1,"t":0.7,"paused":false,"sr":48000,"lat":0.104}]
+OK    radio Radio Oxígeno ["3.9 s",{"ctx":"running","mae":true,"pk":0.545,"pos":2,"t":0.9,"paused":false,"sr":48000,"lat":0.136}]
+OK    radio Radio Planeta ["4.6 s",{"ctx":"running","mae":true,"pk":0.116,"pos":6,"t":0.8,"paused":false,"sr":48000,"lat":0.136}]
+OK    abre los ajustes de Bluetooth "topResumedActivity=ActivityRecord{283e5fe u0 com.android.settings/.Settings$ConnectedDeviceDashboardActivity t10}"
+14 bien 2 mal
