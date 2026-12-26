@@ -60,3 +60,13 @@ OK    safari bloqueado: pasa de canción sola (2, 3)
 FALLA safari bloqueado: botón siguiente no aparece
   no encontré safari-pausa
 OK    safari al desbloquear sigue sonando {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 318, 'mae': True, 'pk': 0.537, 'pos': 1, 'act': 1, 'els': 'p0.0 s4.5', 'tema': 'Tema 3'}
+errores ['warn carátula Error: HTTP 503', 'warn carátula Error: HTTP 503', 'warn carátula Error: HTTP 503']
+   lista de radios a 1 s ['Cargando más radios del Perú…', 13, 'Radio']
+   a 8 s ['390 radios del Perú', 390, 'Radio']
+      0.2 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': False, 'st': 'Sintonizando Ritmo Romántica 93.1 (1 de 6)…', 'carga': True}
+      1.0 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando Ritmo Romántica 93.1 (1 de 6)…', 'carga': True}
+      1.9 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      4.1 {'ruta': 'ecualizador', 't': 0.2, 'raw': [True, 0, 0, None], 'deck': [False, 0.2, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.9 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      11.0 {'ruta': 'simple', 't': 0.4, 'raw': [False, 0.4, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio Romántica 11.8 s, simple
