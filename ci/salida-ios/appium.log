@@ -1,471 +1,95 @@
-2026-12-26 17:07:49:095 [Appium] Welcome to Appium v4.1.0
-2026-12-26 17:07:49:095 [Appium] Non-default server args:
-2026-12-26 17:07:49:096 [Appium] { relaxedSecurityEnabled: true }
-2026-12-26 17:07:49:096 [Appium] Enabling relaxed security. All insecure features will be enabled unless explicitly disabled by --deny-insecure
-2026-12-26 17:07:49:097 [Appium] Attempting to load driver xcuitest...
-2026-12-26 17:07:49:386 [HTTP] Appium REST http interface listener started on http://0.0.0.0:4723
-2026-12-26 17:07:49:386 [HTTP] You can provide the following URLs in your client code to connect to this server:
+2026-12-26 17:44:33:277 [Appium] Welcome to Appium v4.1.0
+2026-12-26 17:44:33:278 [Appium] Non-default server args:
+2026-12-26 17:44:33:278 [Appium] { relaxedSecurityEnabled: true }
+2026-12-26 17:44:33:279 [Appium] Enabling relaxed security. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 17:44:33:279 [Appium] Attempting to load driver xcuitest...
+2026-12-26 17:44:33:518 [HTTP] Appium REST http interface listener started on http://0.0.0.0:4723
+2026-12-26 17:44:33:518 [HTTP] You can provide the following URLs in your client code to connect to this server:
 	http://127.0.0.1:4723/ (only accessible from the same host)
 	http://192.168.64.13:4723/
-2026-12-26 17:07:49:386 [Appium] You have enabled CORS requests from any host. Be careful not to visit sites which could maliciously try to start Appium sessions on your machine
-2026-12-26 17:07:49:387 [Appium] Available drivers:
-2026-12-26 17:07:49:387 [Appium]   - xcuitest@13.15.0 (automationName 'XCUITest')
-2026-12-26 17:07:49:387 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
-2026-12-26 17:07:56:464 [HTTP] --> GET /status 
-2026-12-26 17:07:56:472 [HTTP] <-- GET /status 200 7 ms - 110
-2026-12-26 17:10:28:107 [HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"platformName":"iOS","appium:automationName":"XCUITest","appium:udid":"8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F","appium:noReset":true,"appium:newCommandTimeout":900,"appium:wdaLaunchTimeout":600000,"appium:wdaConnectionTimeout":600000,"appium:waitForIdleTimeout":0,"appium:shouldTerminateApp":false}}}
-2026-12-26 17:10:28:314 [Appium] Attempting to find matching driver for automationName 'XCUITest' and platformName 'iOS'
-2026-12-26 17:10:28:314 [Appium] The 'xcuitest' driver was installed and matched caps.
-2026-12-26 17:10:28:314 [Appium] Will require it at /Users/runner/.appium/node_modules/appium-xcuitest-driver
-2026-12-26 17:10:28:399 [AppiumDriver@11b7] Appium v4.1.0 creating new XCUITestDriver (v13.15.0) session
-2026-12-26 17:10:28:399 [AppiumDriver@11b7] Checking BaseDriver versions for Appium and XCUITestDriver
-2026-12-26 17:10:28:400 [AppiumDriver@11b7] Appium's BaseDriver version is 11.0.3
-2026-12-26 17:10:28:400 [AppiumDriver@11b7] XCUITestDriver's BaseDriver version is 11.0.3
-2026-12-26 17:10:28:426 [AppiumDriver@11b7] Enabling relaxed security for this session as per the server configuration. All insecure features will be enabled unless explicitly disabled by --deny-insecure
-2026-12-26 17:10:28:514 [XCUITestDriver@fd4b] The desired capabilities include neither an app nor a bundleId. WebDriverAgent will be started without the default app
-2026-12-26 17:10:28:514 [XCUITestDriver@fd4b] 'platformVersion' capability ('undefined') is not a valid version number. Consider fixing it or be ready to experience an inconsistent driver behavior.
-2026-12-26 17:10:28:515 [bfa57066][XCUITestDriver@fd4b] Session created with session id: bfa57066-46a2-49ba-8d29-88e17a22a4e7
-2026-12-26 17:10:32:183 [bfa57066][XCUITestDriver@fd4b] Constructing iOS simulator for Xcode version 26.6 with udid '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F'
-2026-12-26 17:10:32:200 [bfa57066][XCUITestDriver@fd4b] No platformVersion specified. Using device version: '26.5'
-2026-12-26 17:10:32:200 [bfa57066][XCUITestDriver@fd4b] Determining device to run tests on: udid: '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F', real device: false
-2026-12-26 17:10:32:201 [bfa57066][BaseDriver] Subscribing fd4b7ccd-5d23-4741-b6a0-d0657f7addfb to topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 17:10:32:202 [bfa57066][BaseDriver] Subscribing fd4b7ccd-5d23-4741-b6a0-d0657f7addfb to topic 'xcuitest:sessionUdidContended'
-2026-12-26 17:10:32:202 [bfa57066][BaseDriver] Subscribing fd4b7ccd-5d23-4741-b6a0-d0657f7addfb to topic 'xcuitest:sessionUdidReleased'
-2026-12-26 17:10:32:310 [bfa57066][BaseDriver] Unsubscribing fd4b7ccd-5d23-4741-b6a0-d0657f7addfb from topic 'xcuitest:sessionUdidContended'
-2026-12-26 17:10:32:312 [bfa57066][BaseDriver] Unsubscribing fd4b7ccd-5d23-4741-b6a0-d0657f7addfb from topic 'xcuitest:sessionUdidReleased'
-2026-12-26 17:10:32:316 [bfa57066][XCUITestDriver@fd4b] Using WDA path: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent'
-2026-12-26 17:10:32:317 [bfa57066][XCUITestDriver@fd4b] Using WDA agent: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj'
-2026-12-26 17:11:07:377 [bfa57066][XCUITestDriver@fd4b] Setting up simulator
-2026-12-26 17:11:09:404 [bfa57066][XCUITestDriver@fd4b] Both Simulator with UDID '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F' and the UI client are currently running
-2026-12-26 17:11:09:865 [bfa57066][XCUITestDriver@fd4b] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 8100
-2026-12-26 17:11:09:865 [bfa57066][XCUITestDriver@fd4b] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:8100
-2026-12-26 17:11:09:960 [bfa57066][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:09:965 [bfa57066][XCUITestDriver@fd4b] Selected 'simulator' WebDriverAgent startup strategy
-2026-12-26 17:11:09:965 [bfa57066][XCUITestDriver@fd4b] Launching WebDriverAgent on the device
-2026-12-26 17:11:09:983 [bfa57066][XCUITestDriver@fd4b] There is no need to perform the project cleanup. A fresh install has been detected
-2026-12-26 17:11:28:573 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:29:576 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:30:579 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:31:598 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:32:684 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:33:802 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:35:209 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:36:521 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:37:613 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:39:012 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:42:102 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:43:630 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:44:898 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:46:058 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:48:440 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:50:386 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:54:106 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:58:205 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:11:59:450 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:00:473 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:02:161 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:03:779 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:04:804 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:05:992 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:08:468 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:10:303 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:11:511 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:14:955 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:18:296 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:19:850 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:21:987 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:24:770 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:31:798 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:33:029 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:34:856 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:36:801 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:49:049 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:50:688 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:53:847 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:55:032 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:58:526 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:12:59:694 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:01:667 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:02:715 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:06:497 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:07:501 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:08:536 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:09:614 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:10:677 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:11:746 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:13:047 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:14:544 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:15:554 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:16:633 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:17:639 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:18:653 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:19:810 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:20:819 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:21:826 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:22:836 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:23:903 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:25:084 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:26:695 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:27:822 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:29:256 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:30:424 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:31:517 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:32:647 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:33:817 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:34:840 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:35:868 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:36:897 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:37:906 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:38:921 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:39:929 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:40:937 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:41:959 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:42:963 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:43:976 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:44:980 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:46:004 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:47:006 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:48:026 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:49:052 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:50:055 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:51:057 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:52:068 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:53:076 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:54:081 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:55:089 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:56:103 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:57:142 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:58:165 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:13:59:169 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:00:213 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:01:216 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:02:220 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:03:224 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:04:227 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:05:231 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:06:235 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:07:239 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:08:250 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:09:281 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:10:286 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:11:289 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:12:291 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:13:640 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:14:656 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:15:715 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:16:731 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:17:779 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:18:782 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:19:796 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:20:813 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:21:896 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:22:904 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:24:032 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:25:158 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:26:163 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:27:447 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:28:454 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:29:479 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:30:491 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:31:516 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:32:626 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:33:629 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:34:644 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:35:718 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:36:732 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:37:791 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:39:082 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:40:162 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:41:297 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:42:318 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:43:423 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:44:435 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:45:446 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:46:448 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:47:461 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:48:659 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:49:684 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:50:691 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:52:026 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:53:045 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:54:120 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:55:145 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:56:150 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:57:153 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:58:165 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:14:59:203 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:00:328 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:01:337 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:02:342 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:03:351 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:04:357 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:05:358 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:06:404 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:07:442 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:08:503 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:09:516 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:10:522 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:11:549 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:12:552 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:13:558 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:14:588 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:15:615 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:16:619 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:17:624 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:18:628 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:19:630 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:20:632 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:21:637 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:22:638 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:23:640 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:24:663 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:25:664 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:26:672 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:27:685 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:28:695 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:29:700 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:30:703 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:31:711 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:32:714 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:33:714 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:34:728 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:35:732 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:36:746 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:37:749 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:38:751 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:39:764 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:40:780 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:41:784 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:42:791 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:43:797 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:44:803 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:45:808 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:46:811 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:47:815 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:48:819 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:49:824 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:50:828 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:51:839 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:52:841 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:53:845 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:54:854 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:55:859 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:56:862 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:57:872 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:58:879 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:15:59:883 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:00:908 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:01:912 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:02:916 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:03:921 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:04:925 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:05:930 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:06:937 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:07:939 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:08:942 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:09:944 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:10:947 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:11:952 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:12:969 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:13:975 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:14:978 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:15:981 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:16:993 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:17:996 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:19:010 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:20:020 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:21:030 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:22:033 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:23:040 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:24:040 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:25:060 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:26:062 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:27:065 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:28:067 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:29:091 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:30:135 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:31:139 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:32:244 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:33:252 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:34:259 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:35:281 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:36:305 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:37:312 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:38:313 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:39:321 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:40:324 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:41:328 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:42:346 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:43:350 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:44:363 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:45:369 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:46:373 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:47:375 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:48:400 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:49:401 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:50:409 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:51:415 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:52:426 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:53:428 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:54:432 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:55:446 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:56:448 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:57:451 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:58:462 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:16:59:466 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:00:470 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:01:473 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:02:478 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:03:482 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:04:484 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:05:521 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:06:527 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:07:547 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:08:566 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:09:572 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:10:587 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:11:590 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:12:660 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:13:666 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:14:695 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:15:750 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:16:756 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:17:788 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:18:795 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:19:799 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:20:824 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:21:828 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:22:858 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:23:885 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:25:102 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:29:246 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:30:694 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:32:126 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:33:231 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:34:239 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:35:306 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:36:974 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:38:205 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:39:842 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:41:081 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:42:495 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:44:165 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:45:212 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:46:467 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:47:532 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:48:542 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:50:326 [bfa57066][XCUITestDriver@fd4b] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 17:17:52:325 [bfa57066][XCUITestDriver@fd4b] WDA session startup took 839ms
-2026-12-26 17:17:52:326 [bfa57066][XCUITestDriver@fd4b] WebDriverAgent version: '17.7.1'
-2026-12-26 17:17:52:341 [bfa57066][XCUITestDriver@fd4b] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 9100, device port 9100
-2026-12-26 17:17:52:342 [bfa57066][XCUITestDriver@fd4b] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:9100
-2026-12-26 17:17:52:343 [bfa57066][BaseDriver] Unsubscribing fd4b7ccd-5d23-4741-b6a0-d0657f7addfb from topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 17:17:52:345 [bfa57066][BaseDriver] Subscribing fd4b7ccd-5d23-4741-b6a0-d0657f7addfb to topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 17:17:52:352 [bfa57066][AppiumDriver@11b7] New XCUITestDriver session created successfully, session bfa57066-46a2-49ba-8d29-88e17a22a4e7 added to master session list
-2026-12-26 17:17:52:432 [HTTP] <-- POST /session 200 444313 ms - 540
-2026-12-26 17:19:54:124 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeWebView'"}
-2026-12-26 17:19:55:234 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 1118 ms - 395
-2026-12-26 17:19:55:238 [bfa57066][HTTP] --> GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/element/46000000-0000-0000-3240-000000000000/rect 
-2026-12-26 17:19:55:241 [bfa57066][XCUITestDriver@fd4b] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 17:19:55:526 [HTTP] <-- GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/element/46000000-0000-0000-3240-000000000000/rect 200 243 ms - 48
-2026-12-26 17:19:56:210 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":420}]}
-2026-12-26 17:19:56:220 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:19:57:490 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 998 ms - 14
-2026-12-26 17:19:59:826 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":150.75,"y":748}]}
-2026-12-26 17:19:59:830 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:20:00:615 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 788 ms - 14
-2026-12-26 17:20:02:246 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":186.5625,"y":288}]}
-2026-12-26 17:20:02:246 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:20:03:466 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 1142 ms - 14
-2026-12-26 17:20:44:441 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":201,"y":96}]}
-2026-12-26 17:20:44:460 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:20:47:189 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 2742 ms - 14
-2026-12-26 17:20:48:779 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":106.5,"y":391}]}
-2026-12-26 17:20:48:782 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:20:50:897 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 2117 ms - 14
-2026-12-26 17:21:49:044 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 17:21:56:058 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 6852 ms - 14
-2026-12-26 17:22:23:030 [bfa57066][HTTP] --> GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/source 
-2026-12-26 17:22:31:472 [HTTP] <-- GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/source 200 8421 ms - 65343
-2026-12-26 17:23:11:989 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"name CONTAINS[c] 'next' OR label CONTAINS[c] 'next track' OR name CONTAINS[c] 'forward'"}
-2026-12-26 17:23:12:732 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 741 ms - 139
-2026-12-26 17:23:12:758 [bfa57066][HTTP] --> GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/element/15000000-0000-0000-C941-000000000000/rect 
-2026-12-26 17:23:12:758 [bfa57066][XCUITestDriver@fd4b] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 17:23:12:914 [HTTP] <-- GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/element/15000000-0000-0000-C941-000000000000/rect 200 156 ms - 49
-2026-12-26 17:23:12:921 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":262.5,"y":107.5}]}
-2026-12-26 17:23:12:934 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:23:13:799 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 880 ms - 14
-2026-12-26 17:23:21:260 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 17:23:25:729 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 4467 ms - 14
-2026-12-26 17:24:02:762 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":173.953125,"y":284}]}
-2026-12-26 17:24:02:849 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:24:17:332 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 14429 ms - 14
-2026-12-26 17:24:45:208 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":173.953125,"y":348}]}
-2026-12-26 17:24:45:472 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:24:58:359 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 13222 ms - 14
-2026-12-26 17:25:26:957 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":173.953125,"y":386}]}
-2026-12-26 17:25:26:978 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:25:39:318 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 12323 ms - 14
-2026-12-26 17:26:06:625 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":173.953125,"y":386}]}
-2026-12-26 17:26:06:679 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:26:16:613 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 9990 ms - 14
-2026-12-26 17:26:43:895 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":173.953125,"y":386}]}
-2026-12-26 17:26:43:930 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:26:53:781 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 9886 ms - 14
-2026-12-26 17:27:24:124 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Share' OR name == 'ShareButton'"}
-2026-12-26 17:27:29:717 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5588 ms - 12
-2026-12-26 17:27:29:724 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label IN {'More','Page Menu','MoreMenuButton'} OR name IN {'MoreMenuButton','PageFormatMenuButton'}"}
-2026-12-26 17:27:34:911 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5185 ms - 267
-2026-12-26 17:27:34:914 [bfa57066][HTTP] --> GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/element/56000000-0000-0000-3240-000000000000/rect 
-2026-12-26 17:27:34:916 [bfa57066][XCUITestDriver@fd4b] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 17:27:40:110 [HTTP] <-- GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/element/56000000-0000-0000-3240-000000000000/rect 200 5160 ms - 50
-2026-12-26 17:27:40:113 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: tap","args":[{"x":145.5,"y":816}]}
-2026-12-26 17:27:40:125 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 17:27:57:254 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 17141 ms - 14
-2026-12-26 17:28:02:698 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Share' OR name == 'ShareButton'"}
-2026-12-26 17:28:08:116 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5406 ms - 12
-2026-12-26 17:28:09:086 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Share' OR name == 'ShareButton'"}
-2026-12-26 17:28:14:235 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5148 ms - 12
-2026-12-26 17:28:15:079 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Share' OR name == 'ShareButton'"}
-2026-12-26 17:28:20:461 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5380 ms - 12
-2026-12-26 17:28:21:348 [bfa57066][HTTP] --> GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/source 
-2026-12-26 17:28:33:727 [HTTP] <-- GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/source 200 12329 ms - 29836
-2026-12-26 17:28:45:277 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 17:28:50:471 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5195 ms - 12
-2026-12-26 17:28:50:475 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 17:28:55:579 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5103 ms - 12
-2026-12-26 17:28:55:590 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: dragFromToForDuration","args":[{"duration":0.3,"fromX":200,"fromY":700,"toX":200,"toY":350}]}
-2026-12-26 17:28:55:634 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/dragfromtoforduration
-2026-12-26 17:29:15:340 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 19742 ms - 14
-2026-12-26 17:29:16:612 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 17:29:21:758 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5146 ms - 12
-2026-12-26 17:29:21:800 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 17:29:26:889 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5088 ms - 12
-2026-12-26 17:29:26:893 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: dragFromToForDuration","args":[{"duration":0.3,"fromX":200,"fromY":700,"toX":200,"toY":350}]}
-2026-12-26 17:29:26:895 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/dragfromtoforduration
-2026-12-26 17:29:49:888 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 22990 ms - 14
-2026-12-26 17:29:51:252 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 17:29:56:438 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5185 ms - 12
-2026-12-26 17:29:56:445 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 17:30:01:553 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5109 ms - 12
-2026-12-26 17:30:01:556 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: dragFromToForDuration","args":[{"duration":0.3,"fromX":200,"fromY":700,"toX":200,"toY":350}]}
-2026-12-26 17:30:01:557 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/dragfromtoforduration
-2026-12-26 17:30:26:207 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 24646 ms - 14
-2026-12-26 17:30:27:544 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 17:30:32:808 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5245 ms - 12
-2026-12-26 17:30:32:816 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 17:30:37:986 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5168 ms - 12
-2026-12-26 17:30:38:002 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync {"script":"mobile: dragFromToForDuration","args":[{"duration":0.3,"fromX":200,"fromY":700,"toX":200,"toY":350}]}
-2026-12-26 17:30:38:009 [bfa57066][XCUITestDriver@fd4b] Proxying to WDA with an unknown route: POST /wda/dragfromtoforduration
-2026-12-26 17:31:08:721 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/execute/sync 200 30732 ms - 14
-2026-12-26 17:31:10:083 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 17:31:15:393 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5308 ms - 12
-2026-12-26 17:31:16:175 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 17:31:21:274 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5098 ms - 12
-2026-12-26 17:31:22:122 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 17:31:27:274 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5153 ms - 12
-2026-12-26 17:31:28:138 [bfa57066][HTTP] --> GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/source 
-2026-12-26 17:31:36:807 [HTTP] <-- GET /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/source 200 8665 ms - 29840
-2026-12-26 17:31:46:036 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add' AND type == 'XCUIElementTypeButton'"}
-2026-12-26 17:31:51:188 [HTTP] <-- POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements 200 5146 ms - 12
-2026-12-26 17:31:52:085 [bfa57066][HTTP] --> POST /session/bfa57066-46a2-49ba-8d29-88e17a22a4e7/elements {"using":"-ios predicate string","value":"label == 'Add' AND type == 'XCUIElementTypeButton'"}
+2026-12-26 17:44:33:518 [Appium] You have enabled CORS requests from any host. Be careful not to visit sites which could maliciously try to start Appium sessions on your machine
+2026-12-26 17:44:33:519 [Appium] Available drivers:
+2026-12-26 17:44:33:519 [Appium]   - xcuitest@13.15.0 (automationName 'XCUITest')
+2026-12-26 17:44:33:519 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
+2026-12-26 17:44:40:897 [HTTP] --> GET /status 
+2026-12-26 17:44:40:903 [HTTP] <-- GET /status 200 5 ms - 110
+2026-12-26 17:47:46:262 [HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"platformName":"iOS","appium:automationName":"XCUITest","appium:udid":"8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F","appium:noReset":true,"appium:newCommandTimeout":900,"appium:wdaLaunchTimeout":600000,"appium:wdaConnectionTimeout":600000,"appium:waitForIdleTimeout":0,"appium:shouldTerminateApp":false,"appium:usePreinstalledWDA":true,"appium:prebuiltWDAPath":"/tmp/wda/WebDriverAgentRunner-Runner.app"}}}
+2026-12-26 17:47:53:715 [Appium] Attempting to find matching driver for automationName 'XCUITest' and platformName 'iOS'
+2026-12-26 17:47:53:716 [Appium] The 'xcuitest' driver was installed and matched caps.
+2026-12-26 17:47:53:877 [Appium] Will require it at /Users/runner/.appium/node_modules/appium-xcuitest-driver
+2026-12-26 17:47:55:973 [AppiumDriver@536b] Appium v4.1.0 creating new XCUITestDriver (v13.15.0) session
+2026-12-26 17:47:55:973 [AppiumDriver@536b] Checking BaseDriver versions for Appium and XCUITestDriver
+2026-12-26 17:47:55:973 [AppiumDriver@536b] Appium's BaseDriver version is 11.0.3
+2026-12-26 17:47:55:973 [AppiumDriver@536b] XCUITestDriver's BaseDriver version is 11.0.3
+2026-12-26 17:47:56:269 [AppiumDriver@536b] Enabling relaxed security for this session as per the server configuration. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 17:47:56:314 [XCUITestDriver@9983] The desired capabilities include neither an app nor a bundleId. WebDriverAgent will be started without the default app
+2026-12-26 17:47:56:328 [XCUITestDriver@9983] 'platformVersion' capability ('undefined') is not a valid version number. Consider fixing it or be ready to experience an inconsistent driver behavior.
+2026-12-26 17:47:56:330 [76b9f976][XCUITestDriver@9983] Session created with session id: 76b9f976-ef50-479b-8426-8cdc267fe914
+2026-12-26 17:48:03:966 [76b9f976][XCUITestDriver@9983] Constructing iOS simulator for Xcode version 26.6 with udid '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F'
+2026-12-26 17:48:04:016 [76b9f976][XCUITestDriver@9983] No platformVersion specified. Using device version: '26.5'
+2026-12-26 17:48:04:016 [76b9f976][XCUITestDriver@9983] Determining device to run tests on: udid: '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F', real device: false
+2026-12-26 17:48:04:024 [76b9f976][BaseDriver] Subscribing 99839459-80e2-41fb-ad7c-6e95c35ccb0b to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 17:48:04:025 [76b9f976][BaseDriver] Subscribing 99839459-80e2-41fb-ad7c-6e95c35ccb0b to topic 'xcuitest:sessionUdidContended'
+2026-12-26 17:48:04:025 [76b9f976][BaseDriver] Subscribing 99839459-80e2-41fb-ad7c-6e95c35ccb0b to topic 'xcuitest:sessionUdidReleased'
+2026-12-26 17:48:04:046 [76b9f976][BaseDriver] Unsubscribing 99839459-80e2-41fb-ad7c-6e95c35ccb0b from topic 'xcuitest:sessionUdidContended'
+2026-12-26 17:48:04:046 [76b9f976][BaseDriver] Unsubscribing 99839459-80e2-41fb-ad7c-6e95c35ccb0b from topic 'xcuitest:sessionUdidReleased'
+2026-12-26 17:48:04:048 [76b9f976][XCUITestDriver@9983] Using WDA path: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent'
+2026-12-26 17:48:04:048 [76b9f976][XCUITestDriver@9983] Using WDA agent: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj'
+2026-12-26 17:48:07:027 [76b9f976][XCUITestDriver@9983] Setting up simulator
+2026-12-26 17:48:07:911 [76b9f976][XCUITestDriver@9983] Both Simulator with UDID '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F' and the UI client are currently running
+2026-12-26 17:48:08:092 [76b9f976][XCUITestDriver@9983] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 8100
+2026-12-26 17:48:08:095 [76b9f976][XCUITestDriver@9983] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:8100
+2026-12-26 17:48:08:124 [76b9f976][XCUITestDriver@9983] Installing prebuilt WDA at '/tmp/wda/WebDriverAgentRunner-Runner.app'. Bundle identifier: com.facebook.WebDriverAgentRunner.xctrunner.
+2026-12-26 17:48:26:948 [76b9f976][XCUITestDriver@9983] The app has been successfully installed in 15308ms
+2026-12-26 17:48:27:113 [76b9f976][XCUITestDriver@9983] Selected 'simulator' WebDriverAgent startup strategy
+2026-12-26 17:48:27:192 [76b9f976][XCUITestDriver@9983] Launching WebDriverAgent on the device without xcodebuild
+2026-12-26 17:48:32:528 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:33:881 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:34:383 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:35:476 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:36:126 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:36:618 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:37:190 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:37:526 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:37:943 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:39:378 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:40:015 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:40:684 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:41:810 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:42:157 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:42:516 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:42:832 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:43:197 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:43:765 [76b9f976][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 17:48:44:365 [76b9f976][XCUITestDriver@9983] WDA session startup took 158ms
+2026-12-26 17:48:44:366 [76b9f976][XCUITestDriver@9983] WebDriverAgent version: '17.7.1'
+2026-12-26 17:48:44:367 [76b9f976][XCUITestDriver@9983] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 9100, device port 9100
+2026-12-26 17:48:44:367 [76b9f976][XCUITestDriver@9983] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:9100
+2026-12-26 17:48:44:368 [76b9f976][BaseDriver] Unsubscribing 99839459-80e2-41fb-ad7c-6e95c35ccb0b from topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 17:48:44:368 [76b9f976][BaseDriver] Subscribing 99839459-80e2-41fb-ad7c-6e95c35ccb0b to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 17:48:44:368 [76b9f976][AppiumDriver@536b] New XCUITestDriver session created successfully, session 76b9f976-ef50-479b-8426-8cdc267fe914 added to master session list
+2026-12-26 17:48:44:373 [HTTP] <-- POST /session 200 59374 ms - 627
+2026-12-26 17:50:59:265 [76b9f976][HTTP] --> POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeWebView'"}
+2026-12-26 17:51:00:671 [HTTP] <-- POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements 200 1415 ms - 395
+2026-12-26 17:51:00:675 [76b9f976][HTTP] --> GET /session/76b9f976-ef50-479b-8426-8cdc267fe914/element/46000000-0000-0000-1012-000000000000/rect 
+2026-12-26 17:51:00:679 [76b9f976][XCUITestDriver@9983] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 17:51:00:923 [HTTP] <-- GET /session/76b9f976-ef50-479b-8426-8cdc267fe914/element/46000000-0000-0000-1012-000000000000/rect 200 238 ms - 48
+2026-12-26 17:51:01:624 [76b9f976][HTTP] --> POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":420}]}
+2026-12-26 17:51:01:721 [76b9f976][XCUITestDriver@9983] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 17:51:02:641 [HTTP] <-- POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/execute/sync 200 1016 ms - 14
+2026-12-26 17:51:05:071 [76b9f976][HTTP] --> POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/execute/sync {"script":"mobile: tap","args":[{"x":150.75,"y":748}]}
+2026-12-26 17:51:05:080 [76b9f976][XCUITestDriver@9983] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 17:51:05:772 [HTTP] <-- POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/execute/sync 200 701 ms - 14
+2026-12-26 17:52:23:052 [76b9f976][HTTP] --> POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements {"using":"-ios predicate string","value":"name IN {'MoreMenuButton','MoreMenuItem'} OR (type == 'XCUIElementTypeButton' AND label == 'More')"}
+2026-12-26 17:52:28:849 [HTTP] <-- POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements 200 5868 ms - 139
+2026-12-26 17:52:28:869 [76b9f976][HTTP] --> GET /session/76b9f976-ef50-479b-8426-8cdc267fe914/element/4B000000-0000-0000-1012-000000000000/rect 
+2026-12-26 17:52:28:881 [76b9f976][XCUITestDriver@9983] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 17:52:34:005 [HTTP] <-- GET /session/76b9f976-ef50-479b-8426-8cdc267fe914/element/4B000000-0000-0000-1012-000000000000/rect 200 5123 ms - 50
+2026-12-26 17:52:34:010 [76b9f976][HTTP] --> POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/execute/sync {"script":"mobile: tap","args":[{"x":344,"y":816}]}
+2026-12-26 17:52:34:011 [76b9f976][XCUITestDriver@9983] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 17:53:17:541 [HTTP] <-- POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/execute/sync 200 43529 ms - 14
+2026-12-26 17:53:31:280 [76b9f976][HTTP] --> POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements {"using":"-ios predicate string","value":"label == 'Share' OR name == 'ShareButton' OR name == 'Share'"}
+2026-12-26 17:53:40:277 [HTTP] <-- POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements 200 8991 ms - 12
+2026-12-26 17:53:41:124 [76b9f976][HTTP] --> POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements {"using":"-ios predicate string","value":"label == 'Share' OR name == 'ShareButton' OR name == 'Share'"}
+2026-12-26 17:53:46:469 [HTTP] <-- POST /session/76b9f976-ef50-479b-8426-8cdc267fe914/elements 200 5346 ms - 12
+2026-12-26 17:53:47:330 [76b9f976][HTTP] --> GET /session/76b9f976-ef50-479b-8426-8cdc267fe914/source 
