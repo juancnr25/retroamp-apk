@@ -1,7 +1,7 @@
 # Prueba temporal en el simulador de Apple. No se fusiona.
 import base64, json, os, queue, subprocess, sys, threading, time, traceback, urllib.request, mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-ROOT = 'www'; OUT = 'ci/salida-ios'; os.makedirs(OUT, exist_ok=True); T0 = time.time()
+ROOT = 'www'; MODO = os.environ.get('MODO', 'app'); OUT = 'ci/salida-ios-' + MODO; os.makedirs(OUT, exist_ok=True); T0 = time.time()
 TL = []; CMD = {0: queue.Queue(), 1: queue.Queue()}; RES = {}; SEEN = {0: 0, 1: 0}; ncmd = [0]
 class H(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
@@ -80,6 +80,37 @@ def wait_sa(sa, tmo=60):
     return False
 
 CT = "const m=await import('./js/player.js');"
+def controles(ph, n):
+    ph.ex('mobile: pressButton', name='home'); time.sleep(1.5); ph.shot(n)
+    import re
+    x = ph.w('GET', '/source'); open(f'{OUT}/arbol-{n}.xml', 'w').write(x); r = []
+    for m in re.finditer(r'<(XCUIElementType\w+) ([^>]*)', x):
+        a = dict(re.findall(r'(\w+)="([^"]*)"', m[2])); k = (a.get('label') or '') + '|' + (a.get('name') or '')
+        if re.search(r'playing|paused|rewind|forward|next|previous|^play|^pause|seconds', k, re.I) and 'Capsule' not in k: r.append(k.split('|')[0])
+    return r
+MEDIA = [
+ ('actual', ''),
+ ('de nuevo', "const g=(a,f)=>navigator.mediaSession.setActionHandler(a,f); g('play',()=>m.togglePlay()); g('pause',()=>m.togglePlay()); g('previoustrack',()=>m.go(-1)); g('nexttrack',()=>m.go(1)); g('seekto',d=>m.seekTo(d.seekTime));"),
+ ('sin seekto', "navigator.mediaSession.setActionHandler('seekto',null);"),
+ ('sin stop', "navigator.mediaSession.setActionHandler('stop',null);"),
+ ('sin setPositionState', "navigator.mediaSession.setPositionState();"),
+ ('playbackState none', "navigator.mediaSession.playbackState='none';"),
+ ('otras platinas vacías', "for(const e of [...__jc.engine.els,m.rawAudio]) if(e!==__jc.engine.el&&e.getAttribute('src')){e.removeAttribute('src');e.load()}"),
+ ('sesión auto', "navigator.audioSession.type='auto';"),
+ ('sesión playback otra vez', "navigator.audioSession.type='playback';"),
+ ('pausa y sigue', "__jc.engine.el.pause(); await new Promise(r=>setTimeout(r,500)); await __jc.engine.el.play();"),
+ ('control: etiqueta audio simple sin motor', "const e=__jc.engine.el,u=e.currentSrc,c=e.currentTime; m.rawAudio.src=u; await m.rawAudio.play(); m.rawAudio.currentTime=c; e.pause();"),
+ ('simple + sin motor', "await __jc.engine.ctx.suspend();"),
+]
+def media(ph):
+    t('importa', js(IMP, 0, 40) == 4); ph.web('[data-nav=lib]'); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta'); time.sleep(3); js('__jc.player.repeat=1')
+    for i, (n, c) in enumerate(MEDIA):
+        try:
+            js("const m=await import('./js/player.js'); if(!m.player.loading&&__jc.engine.el.duration-__jc.engine.el.currentTime<40&&!__jc.engine.el.paused) m.seekTo(1); " + c, 0, 15); time.sleep(1.5); s = js(S)
+            ph.ex('mobile: lock'); time.sleep(2.5); r = controles(ph, f'm{i}'); print(f'## {n}:', r, '| estado', s['els'], s['ctx'], 'pk', s['pk'], js("return [navigator.mediaSession.playbackState,navigator.audioSession.type,__jc.engine.ctx.state]", 0, 10), flush=True)
+        except Exception as e: print(f'## {n}: ERROR', str(e)[:300], flush=True)
+        try: ph.ex('mobile: unlock'); time.sleep(1.5)
+        except Exception as e: print('unlock', str(e)[:200])
 def musica(ph, sa, tag):
     t(tag + ' importa 4 canciones', js(IMP, sa, 40) == 4)
     ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
@@ -96,7 +127,7 @@ def musica(ph, sa, tag):
     son = [x for x in lat if x['pk'] > .01 or 's' in x['els'].split(' ')[-1]]
     t(tag + ' bloqueado: la música sigue 45 s', len(lat) > 20 and len(son) > .9 * len(lat) and s.get('pk', 0) > .005, (len(son), len(lat), s))
     t(tag + ' bloqueado: pasa de canción sola', s.get('pos', -1) != a['pos'], (a['pos'], s.get('pos')))
-    p0 = s.get('pos'); open(f'{OUT}/arbol-{tag}-bloqueo.xml', 'w').write(ph.w('GET', '/source'))
+    p0 = s.get('pos'); print('   controles', controles(ph, tag + '-bloqueado-encendido'))
     if ph.tapel("type == 'XCUIElementTypeButton' AND (name CONTAINS[c] 'next' OR label CONTAINS[c] 'next')", tag + '-siguiente', 6):
         time.sleep(3)
         try: s = js(S, sa, 12); t(tag + ' bloqueado: botón siguiente', s['pos'] != p0 and s['pk'] > .005, (p0, s))
@@ -146,23 +177,17 @@ def main():
     # calibra el desfase con un toque
     js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})"); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp'); print('toque 200,420 llega a', tp); 
     if tp: ph.off = (200 - tp[0], 420 - tp[1])
-    try: musica(ph, 0, 'safari')
-    except Exception: bad.append('safari'); traceback.print_exc(); ph.shot('error-safari')
-    print('errores', js('return __errs.slice(-12)'))
-    try: radio(ph, 0, 'safari')
-    except Exception: traceback.print_exc()
-    try: print('MSE', json.dumps(js(MMS.replace('__URLS', json.dumps(['https://mdstrm.com/audio/6839e2376607bdf6b2fcde27/icecast.audio', 'https://mdstrm.com/audio/6839e1c82cc4c480fcd318dd/icecast.audio'])), 0, 60)), flush=True)
-    except Exception: traceback.print_exc()
+    if MODO == 'media': return media(ph)
     # Instalar en la pantalla de inicio
     try:
-        js('const m=await import("./js/player.js"); if(m.isPlaying()) m.togglePlay()'); ph.shot('2-antes-instalar')
+        ph.shot('2-antes-instalar')
         if not ph.tapel("name IN {'MoreMenuButton','MoreMenuItem'} OR (type == 'XCUIElementTypeButton' AND label == 'More')", 'menu', 6): ph.tapxy(367, 824)
-        time.sleep(1.5); ph.shot('2-menu'); ph.tapel("label == 'Share' OR name == 'ShareButton' OR name == 'Share'", 'compartir'); time.sleep(2.5); ph.shot('2-compartir')
+        time.sleep(1.5); ph.shot('2-menu'); ph.tapxy(215, 541); time.sleep(5); ph.shot('2-compartir'); open(f'{OUT}/arbol-compartir.xml', 'w').write(ph.w('GET', '/source'))
         for k in range(4):
             if ph.find("label == 'Add to Home Screen'"): break
             if ph.find("label == 'View More'"): ph.tapel("label == 'View More'", 'mas')
-            else: ph.ex('mobile: dragFromToForDuration', duration=.3, fromX=200, fromY=700, toX=200, toY=350)
-            time.sleep(1.2)
+            else: ph.ex('mobile: dragFromToForDuration', duration=.3, fromX=200, fromY=760, toX=200, toY=420)
+            time.sleep(1.2); ph.shot('2-hoja')
         ph.tapel("label == 'Add to Home Screen'", 'agregar'); time.sleep(2.5); ph.shot('2-agregar'); ph.tapel("label == 'Add' AND type == 'XCUIElementTypeButton'", 'confirmar'); time.sleep(4); ph.shot('2-inicio')
         ph.ex('mobile: pressButton', name='home'); time.sleep(2)
         for k in range(4):
