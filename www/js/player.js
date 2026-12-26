@@ -499,8 +499,10 @@ function pathWrapper(base) {
 function radioRoutes(url) {
   const enc = encodeURIComponent;
   const r = [];
-  if (NATIVE) r.push({ label: 'app', wrap: u => '/_radio?u=' + enc(u), hlsWrap: () => pathWrapper('/_radio') });
+  // El servidor interno entrega la señal con ecualizador y con el título de lo que suena
+  if (server) r.push({ label: 'app', meta: true, wrap: u => `${server.base}/radio?k=${server.k}&u=${enc(u)}`, hlsWrap: () => pathWrapper('/_radio') });
   if (url.startsWith('https://')) r.push({ label: 'directo', wrap: null, hlsWrap: () => null });
+  if (NATIVE) r.push({ label: 'puente', meta: true, streamOnly: !!server, wrap: u => '/_radio?u=' + enc(u), hlsWrap: () => pathWrapper('/_radio') });
   if (!NATIVE && settings.ytServer) r.push({ label: 'tu servidor', wrap: u => settings.ytServer + '/radio?u=' + enc(u), hlsWrap: () => pathWrapper(settings.ytServer + '/radio') });
   return r;
 }
@@ -540,7 +542,7 @@ async function playRadio(t, token) {
   const good = (settings.radioGood || {})[t.uuid];
   if (good) srcs = [...srcs.filter(s => s.url === good.url && s.type === good.type), ...srcs.filter(s => !(s.url === good.url && s.type === good.type))];
   const plan = [];
-  for (const s of srcs) for (const r of radioRoutes(s.url)) plan.push({ s, r });
+  for (const s of srcs) for (const r of radioRoutes(s.url)) if (s.type !== 'hls' || !r.streamOnly) plan.push({ s, r });
   const tried = [];
   for (let i = 0; i < plan.length; i++) {
     const { s, r } = plan[i];
@@ -551,7 +553,7 @@ async function playRadio(t, token) {
       if (s.type === 'hls') { const w = r.hlsWrap(); await loadHls(w ? w(s.url) : s.url, w, 15000); }
       else { destroyHls(); await loadSrc(target, 10000); }
       if (token !== player.token) return;
-      return radioOk(t, s);
+      return radioOk(t, s, r.meta && s.type !== 'hls');
     } catch (e) {
       destroyHls();
       let why = e.message || String(e);
@@ -577,18 +579,19 @@ async function playRadio(t, token) {
   if (settings.radioGood?.[t.uuid]) { delete settings.radioGood[t.uuid]; saveSettings(); }
   throw new Error(`${t.title} no responde en este momento. En la pestaña Radio ves el detalle del error.`);
 }
-function radioOk(t, s) {
+function radioOk(t, s, meta = false) {
   player.kbps = t.bitrate || 0;
   radioTries = 0;
   settings.radioGood = { ...(settings.radioGood || {}), [t.uuid]: { url: s.url, type: s.type } };
   saveSettings();
   radios.click(t.uuid);
-  startRadioMeta(t);
+  startRadioMeta(t, meta);
 }
-function startRadioMeta(t) {
+function startRadioMeta(t, meta) {
   clearInterval(metaT);
   t.now = '';
-  if (!Native) return;
+  // Solo la señal que pasa por la app trae el título; por otra vía quedaría uno viejo
+  if (!Native || !meta) return;
   const poll = async () => {
     if (player.cur !== t) { clearInterval(metaT); return; }
     try {
