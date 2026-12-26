@@ -1,32 +1,24 @@
 sistemas {'iOS-18-5': 15, 'iOS-18-6': 15, 'iOS-26-0': 21, 'iOS-26-1': 21, 'iOS-26-2': 21}
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-2
-Appium listo 190 s
+Appium listo 278 s
 OK    abre en Safari 
 página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios ready', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1', True, True]
 cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
+cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
 toque 200,420 llega a [200, 358]
 OK    importa 
-## platina A, primera canción: ['Not Playing, Prueba 4, Tema 4', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado s34.6 p0.0 running pk 0.379
-     tras encender la pantalla p0.0 s1.4 running pk 0.195
-## pasó sola a B (A recién terminada): ['Not Playing, Prueba 2, Tema 2', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado s22.6 p0.0 running pk 0.466
-## en B, con A ya cargada con la próxima: ['Not Playing, Prueba 1, Tema 1', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado p0.0 s24.1 running pk 0.324
-## en B, A vacía: ['Not Playing, Prueba 1, Tema 1', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado p0.0 s23.5 running pk 0.342
-     tras encender la pantalla s0.0 p0.0 running pk 0
-     la reanudé
-## A vacía, sin seekto: ['Not Playing, Prueba 4, Tema 4', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
-     la reanudé
-## A vacía, manejadores puestos de nuevo: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
-     la reanudé
-## A vacía, sin stop: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
-     la reanudé
-## A vacía, seekbackward y seekforward en null: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
-     la reanudé
-## A vacía, sin setPositionState: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
-     la reanudé
-## etiqueta simple, motor sin platinas: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s13.5 p0.0 running pk 0.748
-     tras encender la pantalla s47.5 p0.0 running pk 0.139
-## etiqueta simple, motor suspendido: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p1.0 p0.0 running pk 0
-     la reanudé
-## etiqueta simple, motor suspendido, sin seekto: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p1.0 p0.0 running pk 0
-     la reanudé
-2 bien 0 mal []
+## primera []
+FALLA primera: anterior y siguiente 
+OK    primera: sigue al encender la pantalla {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 35.1, 'mae': True, 'pk': 0.506, 'pos': 0, 'act': 0, 'els': 's34.3 p0.0', 'tema': 'Tema 4'}
+FALLA primera: toque en siguiente (0, {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 40.4, 'mae': True, 'pk': 0.404, 'pos': 0, 'act': 0, 'els': 's39.6 p0.0', 'tema': 'Tema 4'})
+   toque en pausa s48.9 p0.0 0.364
+FALLA primera: pausa y sigue ('s48.9 p0.0', 's53.0 p0.0', 0.418)
+## sola []
+FALLA sola: anterior y siguiente 
+OK    sola: sigue al encender la pantalla {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 92.2, 'mae': True, 'pk': 0.4, 'pos': 2, 'act': 0, 'els': 's27.7 p0.0', 'tema': 'Tema 2'}
+FALLA sola: toque en siguiente (2, {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 96.8, 'mae': True, 'pk': 0.259, 'pos': 2, 'act': 0, 'els': 's32.3 p0.0', 'tema': 'Tema 2'})
+   toque en pausa s42.2 p0.0 0.497
+FALLA sola: pausa y sigue ('s42.2 p0.0', 's46.4 p0.0', 0.167)
+   página simple {'listo': 1, 't': 0, 'paused': True}
+## página simple, una etiqueta audio sin motor: [] {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 158.8, 'mae': True, 'pk': 0.351, 'pos': 3, 'act': 1, 'els': 'p0.0 s33.8', 'tema': 'Tema 1'}
+4 bien 6 mal ['primera: anterior y siguiente', 'primera: toque en siguiente', 'primera: pausa y sigue', 'sola: anterior y siguiente', 'sola: toque en siguiente', 'sola: pausa y sigue']
