@@ -52,3 +52,5 @@ página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios read
 cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
 toque 200,420 llega a [200, 358]
 OK    importa 
+## primera ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Pause', 'Next Track', 'Playback Destination']
+OK    primera: anterior y siguiente 
