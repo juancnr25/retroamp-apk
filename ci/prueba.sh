@@ -4,8 +4,10 @@ set -x
 OUT=$PWD/ci/salida; mkdir -p $OUT
 A=com.jc.retroamp
 adb shell getprop ro.product.cpu.abilist | tee $OUT/abi.txt
-adb shell mkdir -p /sdcard/Music
+adb root; sleep 6; adb wait-for-device
+for k in $(seq 1 30); do adb shell mkdir -p /sdcard/Music && adb push ci/media/cancion1.mp3 /sdcard/Music/ >/dev/null 2>&1 && break; sleep 4; done
 for f in ci/media/*.mp3; do adb push "$f" /sdcard/Music/; done
+adb shell ls -la /sdcard/Music | tee $OUT/musica.txt
 adb shell content call --uri content://media --method scan_volume --arg external_primary
 adb install -r -g JcMUsiC.apk 2>&1 | tee $OUT/install.txt
 adb logcat -c

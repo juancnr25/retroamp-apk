@@ -40,8 +40,9 @@ try {
   let p0 = (await ev(S)).pos; s = await key(87); t('botón siguiente', s.pos === p0 + 1 && !s.paused, s);
   s = await key(127); t('botón pausa', s.paused, s); s = await key(126); t('botón reproducir', !s.paused, s);
   s = await key(85); t('botón de audífono (pausa)', s.paused, s); s = await key(85); t('botón de audífono (sigue)', !s.paused, s);
-  await ev('__jc.engine.el.currentTime=1'); p0 = (await ev(S)).pos; s = await key(88); t('botón anterior', s.pos === p0 - 1, s);
-  sh('adb shell am broadcast -a android.media.AUDIO_BECOMING_NOISY -p com.jc.retroamp');
+  await ev('__jc.engine.el.currentTime=1'); await wait(400); p0 = (await ev(S)).pos; s = await key(88); t('botón anterior', s.pos === p0 - 1, s);
+  if ((await ev(S)).paused) await key(126);
+  sh('adb shell am broadcast -a android.media.AUDIO_BECOMING_NOISY'); await wait(1500); s = await ev(S); t('desconectar audífonos pausa', s.paused, s); await key(126);
   // pantalla apagada: sigue sonando y pasa sola a la próxima
   p0 = (await ev(S)).pos; if ((await ev(S)).paused) await key(126);
   sh('adb shell input keyevent 26'); await wait(3000);
@@ -57,6 +58,21 @@ try {
   // cerrar y reabrir
   s = await ev(S); await ev('__jc.saveSession()'); await wait(800); sh('adb shell am force-stop com.jc.retroamp'); await wait(1500); sh('adb shell am start -W -n com.jc.retroamp/.MainActivity'); await wait(9000);
   ev = await connect(); await wait(1500); const r = await ev(S); t('al reabrir conserva canción y cola', r.cur === s.cur && r.q === s.q, r); shot('7-reabierta');
+  // en línea, con internet real
+  for (const name of ['Romántica', 'Moda', 'RPP', 'Oxígeno']) {
+    try {
+      await ev("__jc.goPage('radio')"); await wait(name === 'Romántica' ? 6000 : 500);
+      const got = await ev(`(()=>{const li=[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('${name}'));if(!li)return 'no está';li.querySelector('.hit').click();return li.textContent.trim().slice(0,40)})()`);
+      let r1; for (let k = 0; k < 14; k++) { await wait(2000); r1 = await ev(`(()=>{const P=__jc.player,e=__jc.engine.el;return {cur:P.cur.title,now:P.cur.now||'',raw:P.raw,loading:P.loading,t:+e.currentTime.toFixed(1),paused:e.paused,status:P.status}})()`); if (r1.t > 2 && !r1.loading) break; }
+      console.log('RADIO', name, got, JSON.stringify(r1)); if (name === 'Romántica') shot('8-radio');
+    } catch (e) { console.log('RADIO error', name, e.message.slice(0, 200)); }
+  }
+  try {
+    await ev("__jc.goPage('yt')"); await ev("(()=>{document.getElementById('ytQuery').value='cumbia amazonica';document.getElementById('ytForm').requestSubmit()})()"); await wait(9000);
+    console.log('YT resultados', await ev("document.querySelectorAll('#ytResults li').length"), await ev("document.getElementById('ytStatus').textContent")); shot('9-youtube');
+    await ev("document.querySelector('#ytResults [data-act=play]')?.click()"); let y; for (let k = 0; k < 30; k++) { await wait(2000); y = await ev(S); if (y.t > 1 || /No se pudo/.test(y.status)) break; }
+    console.log('YT sonido', JSON.stringify(y), await ev("document.getElementById('ytStatus').textContent")); shot('10-youtube-suena');
+  } catch (e) { console.log('YT error', e.message.slice(0, 300)); }
 } catch (e) { bad++; console.log('ERROR', e.stack); try { shot('error'); } catch {} }
 console.log(ok, 'bien', bad, 'mal');
 process.exit(0);
