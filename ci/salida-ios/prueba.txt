@@ -1,0 +1,80 @@
+sistemas {'iOS-26-4': 11, 'iOS-26-5': 11, 'iOS-26-2': 11}
+uso com.apple.CoreSimulator.SimRuntime.iOS-26-5
+Appium listo 595 s
+OK    abre en Safari 
+página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios ready', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1', True, True]
+toque 200,420 llega a [200, 358]
+OK    safari importa 4 canciones 
+OK    safari suena con la etapa nueva {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 4, 'mae': True, 'pk': 0.206, 'pos': 0, 'act': 0, 'els': 's2.9 p0.0', 'tema': 'Tema 4'}
+   salida ['lg', 1, {'hp': 35, 'mono': 1, 'enh': 0, 'power': 0.55, 'ceiling': -1}]
+   antes de bloquear {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 105.7, 'mae': True, 'pk': 0, 'pos': 3, 'act': 1, 'els': 'p0.0 p22.0', 'tema': 'Tema 1'}
+   línea de tiempo bloqueado:
+     842.3 running 116.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     844.2 running 118.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     846.2 running 120.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     848.2 running 122.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     856.3 running 130.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     858.2 running 132.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     860.2 running 134.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     862.2 running 136.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     864.3 running 138.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     866.2 running 140.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     868.2 running 142.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     870.2 running 144.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     872.3 running 146.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     874.3 running 148.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     876.6 running 150.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     878.3 running 152.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     880.2 running 154.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     882.2 running 156.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     884.2 running 158.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     886.2 running 160.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     888.2 running 162.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     890.2 running 164.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     892.2 running 166.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     894.2 running 168.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     897.1 running 170.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     898.2 running 172.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     900.2 running 174.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     902.2 running 176.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     904.2 running 178.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     906.2 running 180.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     908.2 running 182.3 pk 0 pos 3 p0.0 p22.0 Tema 1
+     910.2 running 184.2 pk 0 pos 3 p0.0 p22.0 Tema 1
+     912.2 running 186.2 pk 0 pos 3 p0.0 p22.0 Tema 1
+     914.2 running 188.2 pk 0 pos 3 p0.0 p22.0 Tema 1
+FALLA safari bloqueado: la música sigue 45 s {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 188.6, 'mae': True, 'pk': 0, 'pos': 3, 'act': 1, 'els': 'p0.0 p22.0', 'tema': 'Tema 1'}
+FALLA safari bloqueado: pasa de canción sola (3, 3)
+FALLA safari bloqueado: botón siguiente (3, {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 194, 'mae': True, 'pk': 0, 'pos': 3, 'act': 1, 'els': 'p0.0 p22.0', 'tema': 'Tema 1'})
+FALLA safari al desbloquear sigue sonando {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 206.8, 'mae': True, 'pk': 0, 'pos': 3, 'act': 1, 'els': 'p0.0 p22.0', 'tema': 'Tema 1'}
+errores ['warn carátula Error: HTTP 503']
+   radio safari Romántica 25.2 s {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 278.4, 'mae': True, 'pk': 0, 'pos': 0, 'act': 1, 'els': 'p0.0 p0.0', 'tema': 'Ritmo Romántica 93.1', 'ruta': 'simple', 't': 0, 'st': '', 'suena': True}
+   radio safari Moda 25.1 s {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 319.2, 'mae': True, 'pk': 0, 'pos': 1, 'act': 1, 'els': 'p0.0 p0.0', 'tema': 'Radio Moda 97.3', 'ruta': 'simple', 't': 0, 'st': '', 'suena': True}
+   radio safari Oxígeno 25.7 s {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 360.7, 'mae': True, 'pk': 0, 'pos': 2, 'act': 1, 'els': 'p0.0 p0.0', 'tema': 'Radio Oxígeno', 'ruta': 'simple', 't': 0, 'st': '', 'suena': True}
+   radio safari Planeta 25.5 s {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 397.6, 'mae': True, 'pk': 0, 'pos': 6, 'act': 1, 'els': 'p0.0 p0.0', 'tema': 'Radio Planeta', 'ruta': 'simple', 't': 0, 'st': '', 'suena': True}
+   radio safari Nueva Q 25.6 s {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 434.9, 'mae': True, 'pk': 0, 'pos': 5, 'act': 1, 'els': 'p0.0 p0.0', 'tema': 'Nueva Q', 'ruta': 'simple', 't': 0, 'st': '', 'suena': True}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54509)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+  no encontré compartir
+  no encontré agregar
