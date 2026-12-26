@@ -1,16 +1,43 @@
 sistemas {'iOS-26-4': 11, 'iOS-26-5': 11, 'iOS-26-2': 11}
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-5
-Appium listo 252 s
-FALLA abre en Safari 
+Appium listo 264 s
+OK    abre en Safari 
+página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios ready', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1', True, True]
+cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
+toque 200,420 llega a [200, 358]
+OK    importa 
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51376)
 Traceback (most recent call last):
-  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 211, in <module>
-    try: main()
-         ~~~~^^
-  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 185, in main
-    e = ph.find("type == 'XCUIElementTypeWebView'"); r = ph.rect(e[0]) if e else {'x': 0, 'y': 0}; print('página en', r, js('return [innerWidth,innerHeight,document.documentElement.className,navigator.userAgent,!!navigator.audioSession,isSecureContext]'))
-                                                                                                                         ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 34, in js
-    if time.time() - t > tmo: raise TimeoutError('la página no respondió: ' + code[:80])
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TimeoutError: la página no respondió: return [innerWidth,innerHeight,document.documentElement.className,navigator.user
-0 bien 2 mal ['abre en Safari', 'general']
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+## primera ['Not Playing, Prueba 3, Tema 3', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination']
+OK    primera: reproductor con anterior y siguiente 
+ERROR primera Command 'xcrun simctl io 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F screenshot ci/salida-ios-media-macos-26/primera-encendida.png' timed out after 300 seconds
+## sola ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Pause', 'Next Track', 'Playback Destination']
+OK    sola: reproductor con anterior y siguiente 
+OK    sola: sigue al encender la pantalla {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 743.7, 'mae': True, 'pk': 0.589, 'pos': 0, 'act': 1, 'els': 'p0.0 s15.7', 'tema': 'Tema 4'}
+FALLA sola: toque en siguiente (0, {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 759.9, 'mae': True, 'pk': 0.531, 'pos': 0, 'act': 1, 'els': 's0.0 s31.9', 'tema': 'Tema 4'})
+FALLA sola: pausa y sigue ('s42.3 p0.0', 0.147, 'p0.0 s5.8', 0.347)
+## c1 ['Not Playing, Prueba 2, Tema 2', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | antes {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 873, 'mae': True, 'pk': 0, 'pos': 2, 'act': 1, 'els': 'p0.0 p19.9', 'tema': 'Tema 2'} | bloqueado {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 912.2, 'mae': True, 'pk': 0, 'pos': 3, 'act': 1, 'els': 'p0.0 p19.9', 'tema': 'Tema 1'}
+     tras tocar siguiente y pausa {'listo': 1, 'c': 1, 't': 0, 'paused': True, 'comp': None, 'n': 0, 'p': 0, 'err': ''}
+## c2 ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Pause', 'Next Track', 'Playback Destination'] | antes {'listo': 1, 'c': 1, 't': 0, 'paused': True, 'comp': None, 'n': 0, 'p': 0, 'err': ''} | bloqueado {'listo': 1, 'c': 2, 't': 27.5, 'paused': False, 'comp': None, 'ctx': 'interrupted', 'n': 0, 'p': 0, 'err': ''}
+     tras tocar siguiente y pausa {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 997, 'mae': True, 'pk': 0.398, 'pos': 1, 'act': 1, 'els': 'p0.0 s24.8', 'tema': 'Tema 3'}
