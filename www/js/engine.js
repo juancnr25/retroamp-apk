@@ -167,13 +167,6 @@ export class AudioEngine {
     this.maestro?.port.postMessage(this.out);
   }
 
-  // La platina activa entrega solo silencio (pasa en iPhone con algunas emisoras)
-  silent() {
-    if (!this.ctx) return false;
-    const b = this._lvBuf; this.decks[this.active].meter.getFloatTimeDomainData(b);
-    for (let i = 0; i < b.length; i += 3) if (Math.abs(b[i]) > 1e-5) return false;
-    return true;
-  }
   async resume() { if (this.ctx && this.ctx.state !== 'running') { try { await this.ctx.resume(); } catch {} } }
 
   _disconnectAll() {

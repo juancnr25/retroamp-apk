@@ -43,7 +43,7 @@ export const DEFAULT_SETTINGS = {
   clientsUrl: 'https://raw.githubusercontent.com/juancnr25/retroamp-apk/main/yt-clients.json',
   ytClients: null, ytClientsAt: 0, visitor: null, visitorAt: 0,
   vizMode: 0, customPresets: {}, libSort: 'added', remain: false, page: 'home',
-  ytPreload: true, radioFavs: [], radioFilter: 'all', radioGood: {}, radioPlain: {}, installSeen: false, libView: 'songs',
+  ytPreload: true, radioFavs: [], radioFilter: 'all', radioGood: {}, radioNote: false, installSeen: false, libView: 'songs',
   ashellShortcut: 'YT_DOWNLOADER', ashellAudio: 'mp3',
   vQuality: 1080, vSubs: 'auto', dubAuto: true, dubYtTrack: true, dubVoice: '', dubRate: 1, dubOrig: 15,
   ytTopics: null, ytWeights: {}, ytSeen: [], ytHidden: [],

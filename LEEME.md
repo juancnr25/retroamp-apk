@@ -27,11 +27,16 @@ En el reproductor, toca el nombre del parlante (arriba, bajo el título) o entra
 | Audífonos | 18 Hz | no | no | Natural |
 | Parlante del celular | 90 Hz | no | sí | Fiesta |
 
+### Radio
+
+- Las 13 emisoras principales aparecen al instante. Antes la lista quedaba vacía hasta que respondía el directorio, a veces más de 8 segundos.
+
 ### iPhone y iPad
 
 - Abre la página en Safari, toca Compartir y **Agregar a inicio**. Desde ese ícono la app usa toda la pantalla.
 - La música sigue con la pantalla bloqueada y pasa sola a la siguiente, con controles en la pantalla de bloqueo. En iOS 17.4 o anterior el sistema calla el ecualizador al bloquear: la app sigue por un reproductor simple y vuelve al ecualizador cuando la abres.
 - El interruptor de silencio ya no calla la música.
+- Las radios suenan directo, sin ecualizador ni perfil de salida: Safari no entrega a la app el sonido de una señal en vivo.
 - El volumen se maneja con los botones del equipo: iOS no deja que una página lo cambie.
 
 ## Novedades de la 3.0
