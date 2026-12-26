@@ -167,3 +167,12 @@ Traceback (most recent call last):
 ConnectionResetError: [Errno 54] Connection reset by peer
 ----------------------------------------
 FALLA abre como app 
+Traceback (most recent call last):
+  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 211, in main
+    ph.shot('3-icono'); ph.tapxy(340, 222); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
+                                                                                                                       ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 34, in js
+    if time.time() - t > tmo: raise TimeoutError('la página no respondió: ' + code[:80])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: la página no respondió: return [innerWidth,innerHeight,screen.height,document.documentElement.className,
+1 bien 2 mal ['abre como app', 'app']

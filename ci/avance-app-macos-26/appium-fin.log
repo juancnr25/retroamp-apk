@@ -1,184 +1,123 @@
-2026-12-26 19:53:13:532 [Appium] Welcome to Appium v4.1.0
-2026-12-26 19:53:13:534 [Appium] Non-default server args:
-2026-12-26 19:53:13:535 [Appium] { relaxedSecurityEnabled: true }
-2026-12-26 19:53:13:535 [Appium] Enabling relaxed security. All insecure features will be enabled unless explicitly disabled by --deny-insecure
-2026-12-26 19:53:13:536 [Appium] Attempting to load driver xcuitest...
-2026-12-26 19:53:14:091 [HTTP] Appium REST http interface listener started on http://0.0.0.0:4723
-2026-12-26 19:53:14:092 [HTTP] You can provide the following URLs in your client code to connect to this server:
+2026-12-26 20:48:15:788 [Appium] Welcome to Appium v4.1.0
+2026-12-26 20:48:15:789 [Appium] Non-default server args:
+2026-12-26 20:48:15:790 [Appium] { relaxedSecurityEnabled: true }
+2026-12-26 20:48:15:790 [Appium] Enabling relaxed security. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 20:48:15:791 [Appium] Attempting to load driver xcuitest...
+2026-12-26 20:48:16:079 [HTTP] Appium REST http interface listener started on http://0.0.0.0:4723
+2026-12-26 20:48:16:080 [HTTP] You can provide the following URLs in your client code to connect to this server:
 	http://127.0.0.1:4723/ (only accessible from the same host)
-	http://192.168.64.3:4723/
-2026-12-26 19:53:14:092 [Appium] You have enabled CORS requests from any host. Be careful not to visit sites which could maliciously try to start Appium sessions on your machine
-2026-12-26 19:53:14:093 [Appium] Available drivers:
-2026-12-26 19:53:14:093 [Appium]   - xcuitest@13.15.0 (automationName 'XCUITest')
-2026-12-26 19:53:14:093 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
-2026-12-26 19:53:20:763 [HTTP] --> GET /status 
-2026-12-26 19:53:20:776 [HTTP] <-- GET /status 200 12 ms - 110
-2026-12-26 19:56:23:715 [HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"platformName":"iOS","appium:automationName":"XCUITest","appium:udid":"8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F","appium:noReset":true,"appium:newCommandTimeout":900,"appium:wdaLaunchTimeout":600000,"appium:wdaConnectionTimeout":600000,"appium:waitForIdleTimeout":0,"appium:shouldTerminateApp":false,"appium:usePreinstalledWDA":true,"appium:prebuiltWDAPath":"/tmp/wda/WebDriverAgentRunner-Runner.app"}}}
-2026-12-26 19:56:23:760 [Appium] Attempting to find matching driver for automationName 'XCUITest' and platformName 'iOS'
-2026-12-26 19:56:23:761 [Appium] The 'xcuitest' driver was installed and matched caps.
-2026-12-26 19:56:23:761 [Appium] Will require it at /Users/runner/.appium/node_modules/appium-xcuitest-driver
-2026-12-26 19:56:23:790 [AppiumDriver@4353] Appium v4.1.0 creating new XCUITestDriver (v13.15.0) session
-2026-12-26 19:56:23:790 [AppiumDriver@4353] Checking BaseDriver versions for Appium and XCUITestDriver
-2026-12-26 19:56:23:790 [AppiumDriver@4353] Appium's BaseDriver version is 11.0.3
-2026-12-26 19:56:23:791 [AppiumDriver@4353] XCUITestDriver's BaseDriver version is 11.0.3
-2026-12-26 19:56:23:799 [AppiumDriver@4353] Enabling relaxed security for this session as per the server configuration. All insecure features will be enabled unless explicitly disabled by --deny-insecure
-2026-12-26 19:56:23:816 [XCUITestDriver@075c] The desired capabilities include neither an app nor a bundleId. WebDriverAgent will be started without the default app
-2026-12-26 19:56:23:817 [XCUITestDriver@075c] 'platformVersion' capability ('undefined') is not a valid version number. Consider fixing it or be ready to experience an inconsistent driver behavior.
-2026-12-26 19:56:23:818 [65b867d5][XCUITestDriver@075c] Session created with session id: 65b867d5-577f-4753-9c80-9aa1dd3c3b73
-2026-12-26 19:56:24:953 [65b867d5][XCUITestDriver@075c] Constructing iOS simulator for Xcode version 26.6 with udid '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F'
-2026-12-26 19:56:24:973 [65b867d5][XCUITestDriver@075c] No platformVersion specified. Using device version: '26.5'
-2026-12-26 19:56:24:973 [65b867d5][XCUITestDriver@075c] Determining device to run tests on: udid: '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F', real device: false
-2026-12-26 19:56:24:974 [65b867d5][BaseDriver] Subscribing 075cc73f-a6aa-49a4-b561-3e3baa6c6bcc to topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 19:56:24:975 [65b867d5][BaseDriver] Subscribing 075cc73f-a6aa-49a4-b561-3e3baa6c6bcc to topic 'xcuitest:sessionUdidContended'
-2026-12-26 19:56:24:976 [65b867d5][BaseDriver] Subscribing 075cc73f-a6aa-49a4-b561-3e3baa6c6bcc to topic 'xcuitest:sessionUdidReleased'
-2026-12-26 19:56:24:992 [65b867d5][BaseDriver] Unsubscribing 075cc73f-a6aa-49a4-b561-3e3baa6c6bcc from topic 'xcuitest:sessionUdidContended'
-2026-12-26 19:56:24:992 [65b867d5][BaseDriver] Unsubscribing 075cc73f-a6aa-49a4-b561-3e3baa6c6bcc from topic 'xcuitest:sessionUdidReleased'
-2026-12-26 19:56:24:995 [65b867d5][XCUITestDriver@075c] Using WDA path: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent'
-2026-12-26 19:56:24:995 [65b867d5][XCUITestDriver@075c] Using WDA agent: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj'
-2026-12-26 19:56:53:897 [65b867d5][XCUITestDriver@075c] Setting up simulator
-2026-12-26 19:57:49:554 [65b867d5][XCUITestDriver@075c] Both Simulator with UDID '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F' and the UI client are currently running
-2026-12-26 19:57:52:800 [65b867d5][XCUITestDriver@075c] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 8100
-2026-12-26 19:57:52:801 [65b867d5][XCUITestDriver@075c] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:8100
-2026-12-26 19:57:53:554 [65b867d5][XCUITestDriver@075c] Installing prebuilt WDA at '/tmp/wda/WebDriverAgentRunner-Runner.app'. Bundle identifier: com.facebook.WebDriverAgentRunner.xctrunner.
-2026-12-26 19:59:31:291 [65b867d5][XCUITestDriver@075c] The app has been successfully installed in 29711ms
-2026-12-26 19:59:32:176 [65b867d5][XCUITestDriver@075c] Selected 'simulator' WebDriverAgent startup strategy
-2026-12-26 19:59:32:198 [65b867d5][XCUITestDriver@075c] Launching WebDriverAgent on the device without xcodebuild
-2026-12-26 19:59:45:168 [65b867d5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:45:638 [65b867d5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:46:248 [65b867d5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:46:928 [65b867d5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:47:379 [65b867d5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:47:731 [65b867d5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:48:256 [65b867d5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:52:465 [65b867d5][XCUITestDriver@075c] WDA session startup took 1209ms
-2026-12-26 19:59:52:493 [65b867d5][XCUITestDriver@075c] WebDriverAgent version: '17.7.1'
-2026-12-26 19:59:52:504 [65b867d5][XCUITestDriver@075c] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 9100, device port 9100
-2026-12-26 19:59:52:504 [65b867d5][XCUITestDriver@075c] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:9100
-2026-12-26 19:59:52:508 [65b867d5][BaseDriver] Unsubscribing 075cc73f-a6aa-49a4-b561-3e3baa6c6bcc from topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 19:59:52:509 [65b867d5][BaseDriver] Subscribing 075cc73f-a6aa-49a4-b561-3e3baa6c6bcc to topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 19:59:52:564 [65b867d5][AppiumDriver@4353] New XCUITestDriver session created successfully, session 65b867d5-577f-4753-9c80-9aa1dd3c3b73 added to master session list
-2026-12-26 19:59:52:910 [HTTP] <-- POST /session 200 209192 ms - 627
-2026-12-26 20:01:45:511 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeWebView'"}
-2026-12-26 20:01:50:703 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 5238 ms - 395
-2026-12-26 20:01:50:722 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/46000000-0000-0000-C81B-000000000000/rect 
-2026-12-26 20:01:50:726 [65b867d5][XCUITestDriver@075c] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 20:01:51:052 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/46000000-0000-0000-C81B-000000000000/rect 200 261 ms - 48
-2026-12-26 20:01:51:248 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
-2026-12-26 20:01:51:479 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 231 ms - 139
-2026-12-26 20:01:51:486 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/29000000-0000-0000-C81B-000000000000/rect 
-2026-12-26 20:01:51:487 [65b867d5][XCUITestDriver@075c] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 20:01:51:647 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/29000000-0000-0000-C81B-000000000000/rect 200 157 ms - 50
-2026-12-26 20:01:51:653 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: tap","args":[{"x":364.5,"y":620}]}
-2026-12-26 20:01:51:726 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:01:53:073 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 1420 ms - 14
-2026-12-26 20:01:54:527 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
-2026-12-26 20:01:54:826 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 301 ms - 12
-2026-12-26 20:01:54:831 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 
-2026-12-26 20:01:55:856 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 200 1024 ms - 26911
-2026-12-26 20:02:10:227 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":420}]}
-2026-12-26 20:02:10:233 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:02:10:967 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 741 ms - 14
-2026-12-26 20:02:23:779 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"name IN {'MoreMenuButton','MoreMenuItem'} OR (type == 'XCUIElementTypeButton' AND label == 'More')"}
-2026-12-26 20:02:24:097 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 322 ms - 139
-2026-12-26 20:02:24:104 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/4B000000-0000-0000-C81B-000000000000/rect 
-2026-12-26 20:02:24:105 [65b867d5][XCUITestDriver@075c] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 20:02:24:234 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/4B000000-0000-0000-C81B-000000000000/rect 200 129 ms - 50
-2026-12-26 20:02:24:240 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: tap","args":[{"x":344,"y":816}]}
-2026-12-26 20:02:24:247 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:02:25:171 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 895 ms - 14
-2026-12-26 20:02:58:981 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: tap","args":[{"x":215,"y":541}]}
-2026-12-26 20:02:59:013 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:03:04:852 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 5568 ms - 14
-2026-12-26 20:03:26:810 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 
-2026-12-26 20:03:44:858 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 200 18251 ms - 54071
-2026-12-26 20:03:44:893 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 20:03:45:469 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 574 ms - 12
-2026-12-26 20:03:45:473 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 20:03:45:799 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 325 ms - 267
-2026-12-26 20:03:45:805 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 20:03:46:140 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 333 ms - 267
-2026-12-26 20:03:46:148 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/50000000-0000-0000-6627-000000000000/rect 
-2026-12-26 20:03:46:149 [65b867d5][XCUITestDriver@075c] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 20:03:46:563 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/50000000-0000-0000-6627-000000000000/rect 200 409 ms - 50
-2026-12-26 20:03:46:668 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: tap","args":[{"x":324.5,"y":348.5}]}
-2026-12-26 20:03:46:672 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:03:48:071 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 1410 ms - 14
-2026-12-26 20:04:10:968 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 20:04:11:656 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 661 ms - 12
-2026-12-26 20:04:11:658 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 20:04:12:070 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 408 ms - 267
-2026-12-26 20:04:12:080 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 20:04:12:346 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 266 ms - 267
-2026-12-26 20:04:12:348 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/50000000-0000-0000-6627-000000000000/rect 
-2026-12-26 20:04:12:349 [65b867d5][XCUITestDriver@075c] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 20:04:12:610 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/element/50000000-0000-0000-6627-000000000000/rect 200 261 ms - 50
-2026-12-26 20:04:12:612 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: tap","args":[{"x":324.5,"y":348.5}]}
-2026-12-26 20:04:12:612 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:04:13:719 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 1106 ms - 14
-2026-12-26 20:04:16:594 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 20:05:32:505 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 75881 ms - 12
-2026-12-26 20:05:33:301 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 20:05:33:778 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 475 ms - 12
-2026-12-26 20:05:33:852 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: dragFromToForDuration","args":[{"duration":0.3,"fromX":200,"fromY":760,"toX":200,"toY":420}]}
-2026-12-26 20:05:34:058 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/dragfromtoforduration
-2026-12-26 20:05:35:923 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 2099 ms - 14
-2026-12-26 20:05:44:328 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
-2026-12-26 20:05:44:616 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 290 ms - 12
-2026-12-26 20:05:44:628 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'View More'"}
-2026-12-26 20:05:44:806 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 177 ms - 12
-2026-12-26 20:05:44:811 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: dragFromToForDuration","args":[{"duration":0.3,"fromX":200,"fromY":760,"toX":200,"toY":420}]}
-2026-12-26 20:05:44:812 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/dragfromtoforduration
-2026-12-26 20:06:16:810 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 31994 ms - 14
-2026-12-26 20:06:28:230 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen' AND type == 'XCUIElementTypeCell'"}
-2026-12-26 20:06:28:568 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 338 ms - 12
-2026-12-26 20:06:28:588 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 
-2026-12-26 20:06:31:402 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 200 2811 ms - 26911
-2026-12-26 20:06:31:407 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"label == 'Add' AND type == 'XCUIElementTypeButton'"}
-2026-12-26 20:06:31:593 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 185 ms - 12
-2026-12-26 20:06:33:786 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:33:962 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 177 ms - 12
-2026-12-26 20:06:33:964 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: swipe","args":[{"direction":"left"}]}
-2026-12-26 20:06:33:983 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/swipe
-2026-12-26 20:06:37:051 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 3086 ms - 14
-2026-12-26 20:06:38:670 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:38:846 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 175 ms - 12
-2026-12-26 20:06:38:849 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: swipe","args":[{"direction":"left"}]}
-2026-12-26 20:06:38:849 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/swipe
-2026-12-26 20:06:39:418 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 566 ms - 14
-2026-12-26 20:06:41:026 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:41:195 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 169 ms - 12
-2026-12-26 20:06:41:204 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: swipe","args":[{"direction":"left"}]}
-2026-12-26 20:06:41:222 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/swipe
-2026-12-26 20:06:41:738 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 532 ms - 14
-2026-12-26 20:06:43:346 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:43:559 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 212 ms - 12
-2026-12-26 20:06:43:562 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: swipe","args":[{"direction":"left"}]}
-2026-12-26 20:06:43:562 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/swipe
-2026-12-26 20:06:44:114 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 552 ms - 14
-2026-12-26 20:06:45:789 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:46:210 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 419 ms - 12
-2026-12-26 20:06:46:220 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync {"script":"mobile: swipe","args":[{"direction":"left"}]}
-2026-12-26 20:06:46:222 [65b867d5][XCUITestDriver@075c] Proxying to WDA with an unknown route: POST /wda/swipe
-2026-12-26 20:06:46:750 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/execute/sync 200 530 ms - 14
-2026-12-26 20:06:49:992 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:50:172 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 181 ms - 12
-2026-12-26 20:06:51:021 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:51:141 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 119 ms - 12
-2026-12-26 20:06:51:981 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:52:124 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 142 ms - 12
-2026-12-26 20:06:52:973 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:53:226 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 253 ms - 12
-2026-12-26 20:06:54:080 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:54:327 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 246 ms - 12
-2026-12-26 20:06:55:170 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:55:405 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 230 ms - 12
-2026-12-26 20:06:56:261 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:56:459 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 196 ms - 12
-2026-12-26 20:06:58:151 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:58:391 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 239 ms - 12
-2026-12-26 20:06:59:115 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:06:59:743 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 625 ms - 12
-2026-12-26 20:07:01:777 [65b867d5][HTTP] --> POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"}
-2026-12-26 20:07:03:471 [HTTP] <-- POST /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/elements 200 1964 ms - 12
-2026-12-26 20:07:04:753 [65b867d5][HTTP] --> GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 
-2026-12-26 20:07:06:554 [HTTP] <-- GET /session/65b867d5-577f-4753-9c80-9aa1dd3c3b73/source 200 1742 ms - 26911
+	http://192.168.64.11:4723/
+2026-12-26 20:48:16:080 [Appium] You have enabled CORS requests from any host. Be careful not to visit sites which could maliciously try to start Appium sessions on your machine
+2026-12-26 20:48:16:080 [Appium] Available drivers:
+2026-12-26 20:48:16:080 [Appium]   - xcuitest@13.15.0 (automationName 'XCUITest')
+2026-12-26 20:48:16:080 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
+2026-12-26 20:48:23:322 [HTTP] --> GET /status 
+2026-12-26 20:48:23:329 [HTTP] <-- GET /status 200 6 ms - 110
+2026-12-26 20:50:19:089 [HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"platformName":"iOS","appium:automationName":"XCUITest","appium:udid":"8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F","appium:noReset":true,"appium:newCommandTimeout":900,"appium:wdaLaunchTimeout":600000,"appium:wdaConnectionTimeout":600000,"appium:waitForIdleTimeout":0,"appium:shouldTerminateApp":false,"appium:usePreinstalledWDA":true,"appium:prebuiltWDAPath":"/tmp/wda/WebDriverAgentRunner-Runner.app"}}}
+2026-12-26 20:50:19:132 [Appium] Attempting to find matching driver for automationName 'XCUITest' and platformName 'iOS'
+2026-12-26 20:50:19:134 [Appium] The 'xcuitest' driver was installed and matched caps.
+2026-12-26 20:50:19:134 [Appium] Will require it at /Users/runner/.appium/node_modules/appium-xcuitest-driver
+2026-12-26 20:50:19:175 [AppiumDriver@d81e] Appium v4.1.0 creating new XCUITestDriver (v13.15.0) session
+2026-12-26 20:50:19:175 [AppiumDriver@d81e] Checking BaseDriver versions for Appium and XCUITestDriver
+2026-12-26 20:50:19:175 [AppiumDriver@d81e] Appium's BaseDriver version is 11.0.3
+2026-12-26 20:50:19:176 [AppiumDriver@d81e] XCUITestDriver's BaseDriver version is 11.0.3
+2026-12-26 20:50:19:182 [AppiumDriver@d81e] Enabling relaxed security for this session as per the server configuration. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 20:50:19:205 [XCUITestDriver@6306] The desired capabilities include neither an app nor a bundleId. WebDriverAgent will be started without the default app
+2026-12-26 20:50:19:208 [XCUITestDriver@6306] 'platformVersion' capability ('undefined') is not a valid version number. Consider fixing it or be ready to experience an inconsistent driver behavior.
+2026-12-26 20:50:19:208 [fbc820b9][XCUITestDriver@6306] Session created with session id: fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080
+2026-12-26 20:50:20:638 [fbc820b9][XCUITestDriver@6306] Constructing iOS simulator for Xcode version 26.6 with udid '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F'
+2026-12-26 20:50:20:681 [fbc820b9][XCUITestDriver@6306] No platformVersion specified. Using device version: '26.5'
+2026-12-26 20:50:20:681 [fbc820b9][XCUITestDriver@6306] Determining device to run tests on: udid: '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F', real device: false
+2026-12-26 20:50:20:682 [fbc820b9][BaseDriver] Subscribing 63069823-3b84-4411-882c-34ca235e73b7 to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:50:20:683 [fbc820b9][BaseDriver] Subscribing 63069823-3b84-4411-882c-34ca235e73b7 to topic 'xcuitest:sessionUdidContended'
+2026-12-26 20:50:20:683 [fbc820b9][BaseDriver] Subscribing 63069823-3b84-4411-882c-34ca235e73b7 to topic 'xcuitest:sessionUdidReleased'
+2026-12-26 20:50:20:699 [fbc820b9][BaseDriver] Unsubscribing 63069823-3b84-4411-882c-34ca235e73b7 from topic 'xcuitest:sessionUdidContended'
+2026-12-26 20:50:20:700 [fbc820b9][BaseDriver] Unsubscribing 63069823-3b84-4411-882c-34ca235e73b7 from topic 'xcuitest:sessionUdidReleased'
+2026-12-26 20:50:20:703 [fbc820b9][XCUITestDriver@6306] Using WDA path: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent'
+2026-12-26 20:50:20:703 [fbc820b9][XCUITestDriver@6306] Using WDA agent: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj'
+2026-12-26 20:50:23:033 [fbc820b9][XCUITestDriver@6306] Setting up simulator
+2026-12-26 20:50:23:489 [fbc820b9][XCUITestDriver@6306] Both Simulator with UDID '8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F' and the UI client are currently running
+2026-12-26 20:50:23:595 [fbc820b9][XCUITestDriver@6306] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 8100
+2026-12-26 20:50:23:596 [fbc820b9][XCUITestDriver@6306] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:8100
+2026-12-26 20:50:23:630 [fbc820b9][XCUITestDriver@6306] Installing prebuilt WDA at '/tmp/wda/WebDriverAgentRunner-Runner.app'. Bundle identifier: com.facebook.WebDriverAgentRunner.xctrunner.
+2026-12-26 20:52:26:438 [fbc820b9][XCUITestDriver@6306] The app has been successfully installed in 35586ms
+2026-12-26 20:52:26:603 [fbc820b9][XCUITestDriver@6306] Selected 'simulator' WebDriverAgent startup strategy
+2026-12-26 20:52:26:608 [fbc820b9][XCUITestDriver@6306] Launching WebDriverAgent on the device without xcodebuild
+2026-12-26 20:52:29:554 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:30:401 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:31:788 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:33:620 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:34:280 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:35:308 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:35:766 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:36:514 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:37:190 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:37:700 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:38:063 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:38:383 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:38:737 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:39:090 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:40:430 [fbc820b9][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:52:41:251 [fbc820b9][XCUITestDriver@6306] WDA session startup took 316ms
+2026-12-26 20:52:41:316 [fbc820b9][XCUITestDriver@6306] WebDriverAgent version: '17.7.1'
+2026-12-26 20:52:41:390 [fbc820b9][XCUITestDriver@6306] Requesting connection for device 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F on local port 9100, device port 9100
+2026-12-26 20:52:41:390 [fbc820b9][XCUITestDriver@6306] Successfully requested the connection for 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F:9100
+2026-12-26 20:52:41:394 [fbc820b9][BaseDriver] Unsubscribing 63069823-3b84-4411-882c-34ca235e73b7 from topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:52:41:395 [fbc820b9][BaseDriver] Subscribing 63069823-3b84-4411-882c-34ca235e73b7 to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:52:41:395 [fbc820b9][AppiumDriver@d81e] New XCUITestDriver session created successfully, session fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080 added to master session list
+2026-12-26 20:52:41:754 [HTTP] <-- POST /session 200 142600 ms - 627
+2026-12-26 20:53:42:483 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeWebView'"}
+2026-12-26 20:53:43:809 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements 200 1373 ms - 395
+2026-12-26 20:53:43:815 [fbc820b9][HTTP] --> GET /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/element/46000000-0000-0000-5915-000000000000/rect 
+2026-12-26 20:53:43:816 [fbc820b9][XCUITestDriver@6306] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 20:53:44:033 [HTTP] <-- GET /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/element/46000000-0000-0000-5915-000000000000/rect 200 203 ms - 48
+2026-12-26 20:53:44:271 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
+2026-12-26 20:53:44:523 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements 200 251 ms - 139
+2026-12-26 20:53:44:528 [fbc820b9][HTTP] --> GET /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/element/29000000-0000-0000-5915-000000000000/rect 
+2026-12-26 20:53:44:528 [fbc820b9][XCUITestDriver@6306] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 20:53:44:666 [HTTP] <-- GET /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/element/29000000-0000-0000-5915-000000000000/rect 200 138 ms - 50
+2026-12-26 20:53:44:668 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":364.5,"y":620}]}
+2026-12-26 20:53:44:707 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:53:45:928 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1256 ms - 14
+2026-12-26 20:53:47:269 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
+2026-12-26 20:53:47:419 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements 200 150 ms - 12
+2026-12-26 20:53:47:446 [fbc820b9][HTTP] --> GET /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/source 
+2026-12-26 20:55:01:991 [HTTP] <-- GET /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/source 200 74474 ms - 26911
+2026-12-26 20:55:07:163 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":420}]}
+2026-12-26 20:55:07:215 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:55:09:006 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1801 ms - 14
+2026-12-26 20:55:14:737 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":344,"y":816}]}
+2026-12-26 20:55:14:966 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:55:17:783 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 2911 ms - 14
+2026-12-26 20:55:25:344 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":215,"y":541}]}
+2026-12-26 20:55:25:370 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:55:27:808 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 2454 ms - 14
+2026-12-26 20:55:45:657 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
+2026-12-26 20:55:47:356 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements 200 1692 ms - 12
+2026-12-26 20:55:47:383 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":334,"y":776}]}
+2026-12-26 20:55:47:384 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:55:48:550 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1166 ms - 14
+2026-12-26 20:56:05:935 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
+2026-12-26 20:56:10:279 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements 200 4341 ms - 12
+2026-12-26 20:56:10:327 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":334,"y":776}]}
+2026-12-26 20:56:10:330 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:56:11:938 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1608 ms - 14
+2026-12-26 20:56:23:511 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
+2026-12-26 20:56:25:272 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements 200 1761 ms - 12
+2026-12-26 20:56:25:275 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":334,"y":776}]}
+2026-12-26 20:56:25:278 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:56:26:662 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1356 ms - 14
+2026-12-26 20:56:32:763 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements {"using":"-ios predicate string","value":"label == 'Add to Home Screen'"}
+2026-12-26 20:56:33:167 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/elements 200 404 ms - 12
+2026-12-26 20:56:33:176 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":334,"y":776}]}
+2026-12-26 20:56:33:177 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:56:34:209 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1033 ms - 14
+2026-12-26 20:56:39:460 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":640}]}
+2026-12-26 20:56:39:465 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:56:41:360 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1770 ms - 14
+2026-12-26 20:56:53:447 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":353,"y":110}]}
+2026-12-26 20:56:53:451 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:56:54:712 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1261 ms - 14
+2026-12-26 20:57:05:348 [fbc820b9][HTTP] --> POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync {"script":"mobile: tap","args":[{"x":340,"y":222}]}
+2026-12-26 20:57:05:357 [fbc820b9][XCUITestDriver@6306] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:57:06:743 [HTTP] <-- POST /session/fbc820b9-a8ed-4ce3-bff6-ddf3c44d5080/execute/sync 200 1396 ms - 14
