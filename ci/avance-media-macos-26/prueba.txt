@@ -36,3 +36,4 @@ ERROR primera Command 'xcrun simctl io 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F scre
 OK    sola: reproductor con anterior y siguiente 
 OK    sola: sigue al encender la pantalla {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 743.7, 'mae': True, 'pk': 0.589, 'pos': 0, 'act': 1, 'els': 'p0.0 s15.7', 'tema': 'Tema 4'}
 FALLA sola: toque en siguiente (0, {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 759.9, 'mae': True, 'pk': 0.531, 'pos': 0, 'act': 1, 'els': 's0.0 s31.9', 'tema': 'Tema 4'})
+FALLA sola: pausa y sigue ('s42.3 p0.0', 0.147, 'p0.0 s5.8', 0.347)
