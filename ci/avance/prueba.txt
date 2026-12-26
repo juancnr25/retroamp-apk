@@ -32,3 +32,31 @@ OK    safari importa 4 canciones
 OK    safari suena con la etapa nueva {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 4.7, 'mae': True, 'pk': 0.364, 'pos': 0, 'act': 0, 'els': 's4.1 p0.0', 'tema': 'Tema 4'}
 OK    safari 8 s sin atraso del motor [-0.0016666666666633745, 0, 48000, 0.0026666666666666666]
    antes de bloquear {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 168, 'mae': True, 'pk': 0, 'pos': 2, 'act': 0, 'els': 's34.1 p0.0', 'tema': 'Tema 2'}
+   línea de tiempo bloqueado:
+     590.8 running 175.9 pk 0.655 pos 2 s41.8 p0.0 Tema 2
+     594.1 running 179.2 pk 0.578 pos 2 s45.1 p0.0 Tema 2
+     597.1 running 182.2 pk 0.695 pos 2 s48.1 p0.0 Tema 2
+     600.1 running 185.2 pk 0.138 pos 2 s51.1 p0.0 Tema 2
+     603.3 running 188.2 pk 0.211 pos 2 s54.1 p0.0 Tema 2
+     606.5 running 191.2 pk 0.36 pos 2 s57.1 p0.0 Tema 2
+     609.1 running 194.2 pk 0.156 pos 3 p60.0 s0.2 Tema 1
+     612.1 running 197.2 pk 0.833 pos 3 p0.0 s3.0 Tema 1
+     615.1 running 200.1 pk 0.655 pos 3 p0.0 s6.0 Tema 1
+     618.1 running 203.1 pk 0.507 pos 3 p0.0 s9.0 Tema 1
+     621.1 running 206.1 pk 0.506 pos 3 p0.0 s12.0 Tema 1
+     624.1 running 209.2 pk 0.381 pos 3 p0.0 s15.0 Tema 1
+     627.1 running 212.1 pk 0.45 pos 3 p0.0 s18.0 Tema 1
+     630.1 running 215.1 pk 0.404 pos 3 p0.0 s21.0 Tema 1
+     633.1 running 218.1 pk 0.317 pos 3 p0.0 s24.0 Tema 1
+     636.1 running 221.1 pk 0.569 pos 3 p0.0 s27.0 Tema 1
+     639.1 running 224.1 pk 0.425 pos 3 p0.0 s30.0 Tema 1
+     642.1 running 227.1 pk 0.6 pos 3 p0.0 s33.0 Tema 1
+     645.1 running 230.1 pk 0.427 pos 3 p0.0 s36.0 Tema 1
+     648.1 running 233.2 pk 0.494 pos 3 p0.0 s39.0 Tema 1
+     651.1 running 236.1 pk 0.516 pos 3 p0.0 s42.0 Tema 1
+OK    safari bloqueado: la música sigue 45 s (63, 63, {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 239.2, 'mae': True, 'pk': 0.381, 'pos': 3, 'act': 1, 'els': 'p0.0 s45.0', 'tema': 'Tema 1'})
+OK    safari bloqueado: pasa de canción sola (2, 3)
+  no encontré safari-siguiente
+FALLA safari bloqueado: botón siguiente no aparece
+  no encontré safari-pausa
+OK    safari al desbloquear sigue sonando {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 318, 'mae': True, 'pk': 0.537, 'pos': 1, 'act': 1, 'els': 'p0.0 s4.5', 'tema': 'Tema 3'}
