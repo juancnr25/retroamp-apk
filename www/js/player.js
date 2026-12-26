@@ -303,7 +303,8 @@ function watchEnd() {
   const left = (el.duration - el.currentTime) / (el.playbackRate || 1);
   // En iPhone bloqueado las canciones se pisan medio segundo: si queda un silencio, iOS duerme la app
   const x = settings.xfade || (IOS_WEB && document.hidden ? 0.5 : 0);
-  if (left > (IOS_WEB ? el.duration - 4 : Math.max(20, x + 12))) return;
+  // La próxima se carga al final: en iPhone, una segunda canción cargada confunde a la pantalla de bloqueo
+  if (left > Math.max(20, x + 12)) return;
   const p = peek(1);
   if (p < 0 || p === player.pos || sleep.end) return;
   if (standby.id !== player.queue[p] || standby.qpos !== p) { prepareStandby(p); return; }
