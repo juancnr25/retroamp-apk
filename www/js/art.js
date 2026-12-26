@@ -127,7 +127,10 @@ export async function findArt(t) {
   try {
     await pause();
     const q = `recording:"${lucene(title)}" AND artist:"${lucene(artist)}"`;
-    const d = await getJSON(`https://musicbrainz.org/ws/2/recording?query=${encodeURIComponent(q)}&fmt=json&limit=12`);
+    const ask = () => getJSON(`https://musicbrainz.org/ws/2/recording?query=${encodeURIComponent(q)}&fmt=json&limit=12`);
+    let d;
+    // 503 significa servidor ocupado: un solo reintento
+    try { d = await ask(); } catch (e) { if (e.status !== 503) throw e; await new Promise(r => setTimeout(r, 3000)); await pause(); d = await ask(); }
     const a = plain(artist), n = plain(title);
     const ok = (d.recordings || []).filter(r => {
       const ra = plain((r['artist-credit'] || []).map(c => c.name || c.artist?.name || '').join(' ')), rt = plain(r.title);
