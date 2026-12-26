@@ -3,6 +3,7 @@ package com.jc.retroamp;
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
+import android.webkit.WebResourceResponse;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -27,6 +28,7 @@ import java.util.concurrent.Executors;
  * El reproductor de Android maneja mejor un servidor real (Range, 206, reconexiones) que las respuestas
  * interceptadas del WebView. Sirve:
  *   /media?k=CLAVE&uri=content://...   música del teléfono y videos descargados
+ *   /radio?k=CLAVE&u=DIRECCIÓN      radio en vivo
  *   /art?k=CLAVE&uri=content://...&s=TAMAÑO&v=VERSIÓN   carátula de una canción
  *   /yt?k=CLAVE&u=URL&ua=..&mime=..&clen=..   video y audio de YouTube por tramos
  * La clave aleatoria impide que otras apps del teléfono usen el servidor.
@@ -108,9 +110,39 @@ public final class LocalServer {
             if ("/media".equals(path)) serveMedia(out, query.get("uri"), range, head);
             else if ("/yt".equals(path)) serveYt(out, query, range, head);
             else if ("/art".equals(path)) serveArt(out, query, head);
+            else if ("/radio".equals(path)) serveRadio(out, query.get("u"), head);
             else sendError(out, 404, "ruta desconocida");
         } catch (Exception ignored) {
             // El reproductor corta conexiones al adelantar: no es un error
+        }
+    }
+
+    /**
+     * Radio en vivo por el servidor interno. El reproductor del WebView no logra leer un audio sin fin
+     * entregado por intercepción: por esta vía sí, con ecualizador y con el título de lo que suena.
+     */
+    private static void serveRadio(OutputStream out, String target, boolean head) throws IOException {
+        if (target == null || target.isEmpty()) { sendError(out, 400, "falta u"); return; }
+        WebResourceResponse r = RadioProxy.handle(Uri.parse("https://localhost/_radio?u=" + Uri.encode(target)));
+        InputStream body = r.getData();
+        try {
+            if (r.getStatusCode() != 200) {
+                java.util.Scanner sc = new java.util.Scanner(body, "UTF-8").useDelimiter("\\A");
+                sendError(out, 502, sc.hasNext() ? sc.next() : "la radio no responde");
+                return;
+            }
+            String h = "HTTP/1.1 200 OK\r\nContent-Type: " + r.getMimeType()
+                + "\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
+            out.write(h.getBytes(StandardCharsets.ISO_8859_1));
+            out.flush();
+            if (head) return;
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = body.read(buf)) >= 0) {
+                if (n > 0) { out.write(buf, 0, n); out.flush(); }
+            }
+        } finally {
+            if (body != null) body.close();
         }
     }
 

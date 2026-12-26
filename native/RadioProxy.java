@@ -24,8 +24,9 @@ public final class RadioProxy {
 
     private RadioProxy() {}
 
-    public static WebResourceResponse handle(WebResourceRequest request) {
-        Uri u = request.getUrl();
+    public static WebResourceResponse handle(WebResourceRequest request) { return handle(request.getUrl()); }
+
+    public static WebResourceResponse handle(Uri u) {
         String target = null;
         String path = u.getEncodedPath();
         // Forma de ruta: /_radio/h/<esquema>/<host>/<ruta original>?<consulta>

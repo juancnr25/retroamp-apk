@@ -34,6 +34,7 @@ Se instala encima de la 2.3 y conserva canciones, listas, radios, videos, ecuali
 
 - Controles en la notificación, la pantalla de bloqueo, los audífonos Bluetooth y el auto: anterior, pausa, siguiente, avance y favorita (`PlaybackService.java`, con `MediaSession`).
 - La música y el video se pausan al desconectar los audífonos.
+- Las radios pasan por el servidor interno (ruta `/radio`): arrancan al primer intento, con ecualizador y con el título del tema al aire. Antes el primer intento fallaba siempre y sumaba unos 5 segundos.
 - Carátulas leídas de los archivos y guardadas en caché (`ArtLoader.java`, ruta `/art` de `LocalServer.java`).
 
 ### Código
