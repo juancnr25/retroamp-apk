@@ -88,25 +88,27 @@ def controles(ph, n):
         a = dict(re.findall(r'(\w+)="([^"]*)"', m[2])); k = (a.get('label') or '') + '|' + (a.get('name') or '')
         if re.search(r'playing|paused|rewind|forward|next|previous|^play|^pause|seconds', k, re.I) and 'Capsule' not in k: r.append(k.split('|')[0])
     return r
+W = "const w=ms=>new Promise(r=>setTimeout(r,ms)); const E=__jc.engine, otro=()=>E.els[1-E.active], vacia=e=>{e.removeAttribute('src');e.load()};"
+PASA = "const a0=E.active; for(let k=0;k<20&&E.active===a0;k++){ if(k===0) m.seekTo(m.curDur()-1.5); await w(400) } await w(300);"
 MEDIA = [
- ('actual', ''),
- ('de nuevo', "const g=(a,f)=>navigator.mediaSession.setActionHandler(a,f); g('play',()=>m.togglePlay()); g('pause',()=>m.togglePlay()); g('previoustrack',()=>m.go(-1)); g('nexttrack',()=>m.go(1)); g('seekto',d=>m.seekTo(d.seekTime));"),
- ('sin seekto', "navigator.mediaSession.setActionHandler('seekto',null);"),
- ('sin stop', "navigator.mediaSession.setActionHandler('stop',null);"),
- ('sin setPositionState', "navigator.mediaSession.setPositionState();"),
- ('playbackState none', "navigator.mediaSession.playbackState='none';"),
- ('otras platinas vacías', "for(const e of [...__jc.engine.els,m.rawAudio]) if(e!==__jc.engine.el&&e.getAttribute('src')){e.removeAttribute('src');e.load()}"),
- ('sesión auto', "navigator.audioSession.type='auto';"),
- ('sesión playback otra vez', "navigator.audioSession.type='playback';"),
- ('pausa y sigue', "__jc.engine.el.pause(); await new Promise(r=>setTimeout(r,500)); await __jc.engine.el.play();"),
- ('control: etiqueta audio simple sin motor', "const e=__jc.engine.el,u=e.currentSrc,c=e.currentTime; m.rawAudio.src=u; await m.rawAudio.play(); m.rawAudio.currentTime=c; e.pause();"),
- ('simple + sin motor', "await __jc.engine.ctx.suspend();"),
+ ('platina A, primera canción', "await w(5000);"),
+ ('pasó sola a B (A recién terminada)', PASA),
+ ('en B, con A ya cargada con la próxima', PASA + "await w(6000);"),
+ ('en B, A vacía', "vacia(otro());"),
+ ('A vacía, sin seekto', "vacia(otro()); navigator.mediaSession.setActionHandler('seekto',null);"),
+ ('A vacía, manejadores puestos de nuevo', "vacia(otro()); const g=(a,f)=>navigator.mediaSession.setActionHandler(a,f); g('play',()=>m.togglePlay()); g('pause',()=>m.togglePlay()); g('previoustrack',()=>m.go(-1)); g('nexttrack',()=>m.go(1)); g('seekto',d=>m.seekTo(d.seekTime));"),
+ ('A vacía, sin stop', "vacia(otro()); navigator.mediaSession.setActionHandler('stop',null);"),
+ ('A vacía, seekbackward y seekforward en null', "vacia(otro()); navigator.mediaSession.setActionHandler('seekbackward',null); navigator.mediaSession.setActionHandler('seekforward',null);"),
+ ('A vacía, sin setPositionState', "vacia(otro()); navigator.mediaSession.setPositionState();"),
+ ('etiqueta simple, motor sin platinas', "const u=E.el.currentSrc; m.rawAudio.src=u; await m.rawAudio.play(); E.el.pause(); E.els.forEach(vacia);"),
+ ('etiqueta simple, motor suspendido', "await E.ctx.suspend();"),
+ ('etiqueta simple, motor suspendido, sin seekto', "navigator.mediaSession.setActionHandler('seekto',null);"),
 ]
 def media(ph):
     t('importa', js(IMP, 0, 40) == 4); ph.web('[data-nav=lib]'); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta'); time.sleep(3); js('__jc.player.repeat=1')
     for i, (n, c) in enumerate(MEDIA):
         try:
-            js("const m=await import('./js/player.js'); if(!m.player.loading&&__jc.engine.el.duration-__jc.engine.el.currentTime<40&&!__jc.engine.el.paused) m.seekTo(1); " + c, 0, 15); time.sleep(1.5); s = js(S)
+            js("const m=await import('./js/player.js');" + W + " if(!E.el.paused&&E.el.duration-E.el.currentTime<35) m.seekTo(1); " + c, 0, 30); time.sleep(1.5); s = js(S)
             ph.ex('mobile: lock'); time.sleep(2.5); r = controles(ph, f'm{i}'); print(f'## {n}:', r, '| estado', s['els'], s['ctx'], 'pk', s['pk'], js("return [navigator.mediaSession.playbackState,navigator.audioSession.type,__jc.engine.ctx.state]", 0, 10), flush=True)
         except Exception as e: print(f'## {n}: ERROR', str(e)[:300], flush=True)
         try: ph.ex('mobile: unlock'); time.sleep(1.5)
