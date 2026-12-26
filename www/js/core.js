@@ -118,7 +118,14 @@ export async function getJSON(url, { ms = 12000, headers = {} } = {}) {
 }
 export async function getBlob(url, ms = 20000) {
   if (NATIVE) {
-    const r = await Cap.nativePromise('CapacitorHttp', 'request', { url, method: 'GET', headers: { 'User-Agent': APP_UA }, responseType: 'blob', connectTimeout: ms, readTimeout: ms });
+    // Android no sigue redirecciones que cambian entre https y http (Cover Art Archive las usa): se siguen aquí
+    let r;
+    for (let hop = 0; hop < 6; hop++) {
+      r = await Cap.nativePromise('CapacitorHttp', 'request', { url, method: 'GET', headers: { 'User-Agent': APP_UA }, responseType: 'blob', connectTimeout: ms, readTimeout: ms, disableRedirects: true });
+      const loc = r.status >= 300 && r.status < 400 && Object.entries(r.headers || {}).find(([k]) => k.toLowerCase() === 'location')?.[1];
+      if (!loc) break;
+      url = new URL(loc, url).href.replace(/^http:/, 'https:');
+    }
     if (r.status !== 200 || typeof r.data !== 'string' || r.data.length < 200) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
     const bin = atob(r.data.replace(/\s+/g, '')); const u8 = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
