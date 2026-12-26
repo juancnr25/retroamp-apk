@@ -22,11 +22,17 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.media.AudioAttributes;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -78,10 +84,79 @@ public class RetroNativePlugin extends Plugin {
             getContext().registerReceiver(noisy, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
             noisyOn = true;
         } catch (Exception ignored) {}
+        try {
+            if (Build.VERSION.SDK_INT >= 23) {
+                deviceWatch = new AudioDeviceCallback() {
+                    @Override
+                    public void onAudioDevicesAdded(AudioDeviceInfo[] d) { outputChanged(); }
+                    @Override
+                    public void onAudioDevicesRemoved(AudioDeviceInfo[] d) { outputChanged(); }
+                };
+                ((AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE)).registerAudioDeviceCallback((AudioDeviceCallback) deviceWatch, main);
+            }
+        } catch (Exception ignored) {}
         // Servidor interno del reproductor de video (127.0.0.1 con clave aleatoria)
         try { LocalServer.start(getContext()); } catch (Exception ignored) {}
         // Motor yt-dlp + QuickJS: se prepara en segundo plano al abrir la app
         try { YtDlp.start(getContext()); } catch (Throwable ignored) {}
+    }
+
+    /* ================= Equipo por donde sale el sonido ================= */
+
+    private Object deviceWatch = null;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable sendOutput = () -> notifyListeners("output", currentOutput());
+
+    // Android tarda un momento en mover el sonido al equipo nuevo: se avisa cuando ya se movió
+    private void outputChanged() {
+        main.removeCallbacks(sendOutput);
+        main.postDelayed(sendOutput, 700);
+    }
+
+    private static int rank(int type) {
+        switch (type) {
+            case 26: case 27: case 30: return 6;                         // Bluetooth LE
+            case AudioDeviceInfo.TYPE_BLUETOOTH_A2DP: return 5;
+            case AudioDeviceInfo.TYPE_USB_DEVICE: case AudioDeviceInfo.TYPE_USB_ACCESSORY: case 22: return 4;
+            case AudioDeviceInfo.TYPE_WIRED_HEADPHONES: case AudioDeviceInfo.TYPE_WIRED_HEADSET: return 3;
+            case AudioDeviceInfo.TYPE_HDMI: case AudioDeviceInfo.TYPE_LINE_ANALOG: return 2;
+            case AudioDeviceInfo.TYPE_BUILTIN_SPEAKER: return 1;
+            default: return 0;
+        }
+    }
+
+    private JSObject currentOutput() {
+        JSObject o = new JSObject();
+        o.put("name", "");
+        o.put("type", 0);
+        if (Build.VERSION.SDK_INT < 23) return o;
+        try {
+            AudioManager am = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+            AudioDeviceInfo best = null;
+            if (Build.VERSION.SDK_INT >= 33) {
+                AudioAttributes a = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();
+                for (AudioDeviceInfo d : am.getAudioDevicesForAttributes(a)) if (best == null || rank(d.getType()) > rank(best.getType())) best = d;
+            }
+            if (best == null || rank(best.getType()) == 0) {
+                for (AudioDeviceInfo d : am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) if (best == null || rank(d.getType()) > rank(best.getType())) best = d;
+            }
+            if (best != null) {
+                o.put("name", best.getProductName() == null ? "" : best.getProductName().toString());
+                o.put("type", best.getType());
+            }
+        } catch (Throwable ignored) {}
+        return o;
+    }
+
+    @PluginMethod
+    public void output(PluginCall call) { call.resolve(currentOutput()); }
+
+    @PluginMethod
+    public void openBluetooth(PluginCall call) {
+        try {
+            getContext().startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            call.resolve();
+        } catch (Exception e) { call.reject("No se pudo abrir Bluetooth"); }
     }
 
     /* ================= Motor yt-dlp ================= */
@@ -482,6 +557,11 @@ public class RetroNativePlugin extends Plugin {
         if (noisyOn) {
             try { getContext().unregisterReceiver(noisy); } catch (Exception ignored) {}
             noisyOn = false;
+        }
+        main.removeCallbacks(sendOutput);
+        if (deviceWatch != null && Build.VERSION.SDK_INT >= 23) {
+            try { ((AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE)).unregisterAudioDeviceCallback((AudioDeviceCallback) deviceWatch); } catch (Exception ignored) {}
+            deviceWatch = null;
         }
         getContext().stopService(new Intent(getContext(), PlaybackService.class));
         if (tts != null) {

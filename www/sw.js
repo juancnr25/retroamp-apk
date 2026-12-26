@@ -1,8 +1,8 @@
 // JcMUsiC · Service Worker (offline-first). Sube VERSION en cada despliegue.
-const VERSION = 'jcmusic-v3.0.0';
+const VERSION = 'jcmusic-v3.1.0';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
-  'js/app.js', 'js/art.js', 'js/core.js', 'js/db.js', 'js/decoder.js', 'js/dialogs.js', 'js/engine.js', 'js/library.js', 'js/lyrics.js', 'js/meta.js', 'js/now.js', 'js/online.js', 'js/pages.js', 'js/player.js', 'js/radio.js', 'js/settings.js', 'js/sound.js', 'js/ui.js', 'js/video.js', 'js/views.js', 'js/youtube.js', 'js/ythome.js', 'js/ytnative.js',
+  'js/app.js', 'js/art.js', 'js/core.js', 'js/db.js', 'js/decoder.js', 'js/dialogs.js', 'js/engine.js', 'js/library.js', 'js/lyrics.js', 'js/maestro.js', 'js/meta.js', 'js/now.js', 'js/online.js', 'js/output.js', 'js/pages.js', 'js/player.js', 'js/radio.js', 'js/settings.js', 'js/sound.js', 'js/ui.js', 'js/video.js', 'js/views.js', 'js/youtube.js', 'js/ythome.js', 'js/ytnative.js',
   'vendor/ffmpeg/index.js', 'vendor/ffmpeg/classes.js', 'vendor/ffmpeg/const.js', 'vendor/ffmpeg/errors.js',
   'vendor/ffmpeg/types.js', 'vendor/ffmpeg/utils.js', 'vendor/ffmpeg/worker.js',
   'vendor/hls/hls.light.min.js',

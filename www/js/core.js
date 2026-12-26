@@ -8,9 +8,17 @@ export const $ = id => document.getElementById(id);
 export const Cap = window.Capacitor;
 export const NATIVE = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
 export const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Versión web en iPhone o iPad
+export const IOS_WEB = IS_IOS && !NATIVE;
+export const STANDALONE = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+// Hasta iOS 17.4 el sistema calla el ecualizador al bloquear la pantalla: ahí la música sigue por un reproductor simple
+const iosV = /OS (\d+)_(\d+)/.exec(navigator.userAgent);
+export const IOS_OLD_AUDIO = IOS_WEB && !!iosV && (+iosV[1] < 17 || (+iosV[1] === 17 && +iosV[2] < 5));
+// Sin esto, iOS trata el sonido como un efecto: lo calla el interruptor de silencio y se corta con la pantalla bloqueada
+try { if (IOS_WEB && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
 
 const NATIVE_METHODS = ['scan', 'startService', 'stopService', 'media', 'bars', 'radioMeta', 'ttsInit', 'ttsSetVoice', 'ttsSpeak', 'ttsStop',
-  'dlStart', 'dlCancel', 'mediaDelete', 'mediaExists', 'fullscreen', 'keepAwake', 'serverInfo', 'ytdlpInfo', 'ytdlpStatus', 'ytdlpUpdate'];
+  'dlStart', 'dlCancel', 'mediaDelete', 'mediaExists', 'fullscreen', 'keepAwake', 'serverInfo', 'ytdlpInfo', 'ytdlpStatus', 'ytdlpUpdate', 'output', 'openBluetooth'];
 export const Native = NATIVE && typeof Cap.nativePromise === 'function' ? {
   ...Object.fromEntries(NATIVE_METHODS.map(m => [m, o => Cap.nativePromise('RetroNative', m, o || {})])),
   on: (ev, cb) => { try { Cap.addListener('RetroNative', ev, cb); } catch (e) { console.warn('listener', ev, e); } },
@@ -35,10 +43,11 @@ export const DEFAULT_SETTINGS = {
   clientsUrl: 'https://raw.githubusercontent.com/juancnr25/retroamp-apk/main/yt-clients.json',
   ytClients: null, ytClientsAt: 0, visitor: null, visitorAt: 0,
   vizMode: 0, customPresets: {}, libSort: 'added', remain: false, page: 'home',
-  ytPreload: true, radioFavs: [], radioFilter: 'all', radioGood: {}, libView: 'songs',
+  ytPreload: true, radioFavs: [], radioFilter: 'all', radioGood: {}, radioPlain: {}, installSeen: false, libView: 'songs',
   ashellShortcut: 'YT_DOWNLOADER', ashellAudio: 'mp3',
   vQuality: 1080, vSubs: 'auto', dubAuto: true, dubYtTrack: true, dubVoice: '', dubRate: 1, dubOrig: 15,
   ytTopics: null, ytWeights: {}, ytSeen: [], ytHidden: [],
+  outs: {}, outManual: '',
   xfade: 0, online: true, stage: 'auto', hiddenDev: [], speed: 1,
 };
 export const settings = structuredClone(DEFAULT_SETTINGS);

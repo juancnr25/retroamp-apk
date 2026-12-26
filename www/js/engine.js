@@ -1,6 +1,6 @@
 // JcMUsiC · Motor de audio (Web Audio API, procesamiento en coma flotante de 32 bits)
 // Dos platinas (A y B) entran a la misma cadena: permiten pasar de una canción a otra sin silencio o con fundido.
-//   platina → medidor de sonoridad → nivelador → fundido → [preamp → ecualizador → efectos → limitador] → volumen
+//   platina → medidor de sonoridad → nivelador → fundido → [preamp → ecualizador → efectos → salida (maestro.js)] → volumen
 export const EQ_FREQS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
 export const EQ_LABELS = ['60', '170', '310', '600', '1K', '3K', '6K', '12K', '14K', '16K'];
 
@@ -28,8 +28,12 @@ export const PRESETS = {
 export const DEFAULT_DSP = {
   eqOn: true, autoHeadroom: true, preamp: 0, eq: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], preset: 'Normal',
   bass: 0, treble: 0, loudness: false, width: 1, reverbMix: 0, reverbSize: 2.2,
-  limiter: true, balance: 0, volume: 0.8, pure: false, level: true,
+  balance: 0, volume: 0.8, pure: false, level: true,
 };
+
+// Qué necesita cada equipo. hp: corte de lo que el parlante no reproduce (Hz) · mono: graves en mono ·
+// enh: armónicos de graves · power: compresión por bandas y empuje (0 a 1)
+export const OUT_FLAT = { hp: 0, mono: 0, enh: 0, power: 0, ceiling: -1 };
 
 const LEVEL_TARGET = -13;   // sonoridad objetivo aproximada (LUFS)
 
@@ -42,6 +46,9 @@ export class AudioEngine {
     this.ctx = null;
     this.s = structuredClone(DEFAULT_DSP);
     this._irSize = null;
+    this.out = { ...OUT_FLAT };
+    this.maestro = null;  // etapa de salida; mientras carga (o si el navegador no la admite) trabaja el limitador simple
+    this.mGr = 0;
   }
 
   get ready() { return !!this.ctx; }
@@ -50,8 +57,8 @@ export class AudioEngine {
   init() {
     if (this.ctx) return this.ctx;
     const AC = window.AudioContext || window.webkitAudioContext;
-    const c = this.ctx = new AC({ latencyHint: 'playback' });
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    const c = this.ctx = new AC({ latencyHint: 'playback' });
 
     // Platinas: cada una con su medidor, su nivelador y su fundido
     this.bus = c.createGain();
@@ -119,6 +126,9 @@ export class AudioEngine {
     this.limiter.ratio.value = 20;
     this.limiter.attack.value = 0.002;
     this.limiter.release.value = 0.12;
+    // El compresor del navegador suma ganancia por su cuenta: se resta para que los picos no pasen de 0 dB
+    this.limOut = c.createGain(); this.limOut.gain.value = dbToGain(-1.1);
+    this._loadMaestro();
 
     this.analyser = c.createAnalyser();
     this.analyser.fftSize = 2048;
@@ -130,7 +140,7 @@ export class AudioEngine {
     this.master.connect(this.fader);
     this.fader.connect(c.destination);
     // Si el sistema suspende el audio (llamada, notificación, ahorro de energía) se reanuda solo
-    c.onstatechange = () => { if (c.state !== 'running' && c.state !== 'closed' && !this.el.paused) c.resume().catch(() => {}); };
+    c.onstatechange = () => { this.onstate?.(c.state); if (c.state !== 'running' && c.state !== 'closed' && !this.el.paused) c.resume().catch(() => {}); };
     this._routeKey = '';
 
     this._clipBuf = new Float32Array(this.clipMeter.fftSize);
@@ -139,10 +149,35 @@ export class AudioEngine {
     return c;
   }
 
+  async _loadMaestro() {
+    const c = this.ctx;
+    if (!c.audioWorklet || typeof AudioWorkletNode === 'undefined') return;
+    try {
+      await c.audioWorklet.addModule(new URL('./maestro.js', import.meta.url).href);
+      const n = new AudioWorkletNode(c, 'jc-maestro', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit', processorOptions: this.out });
+      n.port.onmessage = e => { this.mGr = e.data.gr; };
+      n.onprocessorerror = () => { console.warn('salida: vuelve al limitador simple'); this.maestro = null; this.route(); };
+      this.maestro = n;
+      if (c.currentTime < 0.25) this.route(); else { this._routeKey = ''; this.reroute(); }
+    } catch (e) { console.warn('salida', e); }
+  }
+  // Ajusta la salida al equipo conectado
+  setOutput(o) {
+    this.out = { ...OUT_FLAT, ...o };
+    this.maestro?.port.postMessage(this.out);
+  }
+
+  // La platina activa entrega solo silencio (pasa en iPhone con algunas emisoras)
+  silent() {
+    if (!this.ctx) return false;
+    const b = this._lvBuf; this.decks[this.active].meter.getFloatTimeDomainData(b);
+    for (let i = 0; i < b.length; i += 3) if (Math.abs(b[i]) > 1e-5) return false;
+    return true;
+  }
   async resume() { if (this.ctx && this.ctx.state !== 'running') { try { await this.ctx.resume(); } catch {} } }
 
   _disconnectAll() {
-    const nodes = [this.bus, this.preamp, this.eq[this.eq.length - 1], this.loudHi, this.merge, this.revOut, this.pan, this.limiter, this.analyser, this.clipMeter];
+    const nodes = [this.bus, this.preamp, this.eq[this.eq.length - 1], this.loudHi, this.merge, this.revOut, this.pan, this.limiter, this.limOut, this.maestro, this.analyser, this.clipMeter].filter(Boolean);
     nodes.forEach(n => { try { n.disconnect(); } catch {} });
   }
 
@@ -200,7 +235,7 @@ export class AudioEngine {
 
   key() {
     const s = this.s;
-    return [s.pure, s.eqOn, s.limiter, s.width !== 1, s.reverbMix > 0].join(',');
+    return [s.pure, s.eqOn, !!this.maestro, s.width !== 1, s.reverbMix > 0].join(',');
   }
 
   fadeTo(target, ms) {
@@ -211,7 +246,8 @@ export class AudioEngine {
     g.linearRampToValueAtTime(target, t + ms / 1000);
   }
 
-  // Reconstruye la cadena con un fundido de 15 ms si hay música sonando (sin clics)
+  // Reconstruye la cadena con un fundido corto si hay música sonando (sin clics). Espera 60 ms porque el teléfono
+  // procesa el sonido por bloques y el fundido puede empezar tarde
   reroute() {
     if (!this.ctx) return;
     const k = this.key();
@@ -219,7 +255,7 @@ export class AudioEngine {
     if (this.el.paused) { this.route(); return; }
     this.fadeTo(0, 15);
     clearTimeout(this._rt);
-    this._rt = setTimeout(() => { this.route(); this.fadeTo(1, 25); }, 20);
+    this._rt = setTimeout(() => { this.route(); this._rt = setTimeout(() => this.fadeTo(1, 30), 25); }, 60);
   }
 
   // Reconstruye la cadena según los interruptores
@@ -244,8 +280,8 @@ export class AudioEngine {
     if (s.reverbMix > 0) { this._ensureIR(); node.connect(this.revIn); node = this.revOut; }
     node.connect(this.pan);
     this.pan.connect(this.clipMeter);
-    if (s.limiter) { this.pan.connect(this.limiter); this.limiter.connect(this.analyser); }
-    else this.pan.connect(this.analyser);
+    if (this.maestro) { this.pan.connect(this.maestro); this.maestro.connect(this.analyser); }
+    else { this.pan.connect(this.limiter); this.limiter.connect(this.limOut); this.limOut.connect(this.analyser); }
     this.analyser.connect(this.master);
   }
 
@@ -340,7 +376,7 @@ export class AudioEngine {
     if (keys.includes('width')) this.applyWidth();
     if (keys.includes('reverbMix') || keys.includes('reverbSize')) this.applyReverb();
     if (keys.includes('balance')) this.applyBalance();
-    if (keys.some(k => ['eqOn', 'limiter', 'pure', 'width', 'reverbMix'].includes(k))) this.reroute();
+    if (keys.some(k => ['eqOn', 'pure', 'width', 'reverbMix'].includes(k))) this.reroute();
     if (keys.includes('level') || keys.includes('pure')) {
       const d = this.decks[this.active];
       const g = this.s.level && !this.s.pure && Number.isFinite(d.known) ? this._levelGain(d.known) : 0;
@@ -356,7 +392,10 @@ export class AudioEngine {
     this.clipMeter.getFloatTimeDomainData(this._clipBuf);
     let peak = 0;
     for (let i = 0; i < this._clipBuf.length; i++) { const v = Math.abs(this._clipBuf[i]); if (v > peak) peak = v; }
-    const gr = this.s.limiter && !this.s.pure ? this.limiter.reduction : 0;
+    if (this.s.pure) return { clip: peak >= 0.999, peak, gr: 0 };
+    // Con la salida nueva los picos no se recortan: el aviso queda para cuando el limitador trabaja demasiado
+    if (this.maestro) return { clip: this.mGr < -8, peak, gr: this.mGr };
+    const gr = this.limiter.reduction;
     return { clip: peak >= 0.995, peak, gr: typeof gr === 'number' ? gr : 0 };
   }
 

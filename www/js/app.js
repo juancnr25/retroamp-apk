@@ -2,10 +2,10 @@
 import { kvGet, requestPersist } from './db.js';
 import { DEFAULT_DSP } from './engine.js';
 import { parseYouTubeId } from './youtube.js';
-import { $, NATIVE, Native, settings, loadSettings, flushSettings, initServer, buzz, emit, clamp } from './core.js';
+import { $, NATIVE, Native, IOS_WEB, STANDALONE, settings, loadSettings, flushSettings, initServer, buzz, emit, clamp } from './core.js';
 import { hydrateIcons, wireSheet, popLayer, layerCount } from './ui.js';
 import { loadLibrary, scanDevice, addFiles, tracks, lib, info } from './library.js';
-import { engine, player, restoreSession, initSystemControls, togglePlay, seekTo, curTime, go, saveSession, peek } from './player.js';
+import { engine, player, restoreSession, initSystemControls, initIOS, audioRoute, togglePlay, seekTo, curTime, go, saveSession, peek } from './player.js';
 import { wireSelection, wireOrder } from './views.js';
 import { initPages, goPage, locateCurrent } from './pages.js';
 import { initNow, isLocked, setLocked } from './now.js';
@@ -38,13 +38,28 @@ function wireGlobal() {
   window.addEventListener('pagehide', flushSettings);
 }
 
+// Teclado de iOS: tapa la parte baja de la pantalla sin avisar al diseño
+function wireKeyboard() {
+  const vv = window.visualViewport; if (!vv) return;
+  const fit = () => {
+    const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
+    document.documentElement.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px');
+    document.documentElement.classList.toggle('kb-open', kb > 80);
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+}
+
 async function init() {
   document.documentElement.classList.toggle('is-native', NATIVE);
+  document.documentElement.classList.toggle('is-ios', IOS_WEB);
+  document.documentElement.classList.toggle('is-standalone', IOS_WEB && STANDALONE);
   hydrateIcons();
   await loadSettings();
   document.documentElement.dataset.theme = settings.theme;
   const dsp = await kvGet('dsp', null);
   if (dsp) engine.s = { ...structuredClone(DEFAULT_DSP), ...dsp, eq: (dsp.eq || DEFAULT_DSP.eq).slice(0, 10) };
+  // En iPhone manda el volumen de los botones del equipo
+  if (IOS_WEB) { engine.s.volume = 1; initIOS(); wireKeyboard(); }
   await Promise.all([initServer(), loadLibrary(), document.fonts?.ready?.catch?.(() => {})]);
   initNow(); initSound(); initPages(); wireSelection(); wireOrder(); wireSettings(); wireGlobal(); initOnline(); initSystemControls();
   setLocked(false);
@@ -64,4 +79,4 @@ async function init() {
 }
 $('btnSettings').onclick = openSettings;
 init().catch(e => { console.error(e); document.documentElement.classList.add('ready'); document.body.insertAdjacentHTML('beforeend', `<pre class="crash">JcMUsiC no pudo iniciar: ${String(e && e.stack || e).replace(/</g, '&lt;')}</pre>`); });
-window.__jc = { engine, player, tracks, lib, info, settings, peek, saveSession, ashell: ashellDownload, get vp() { return vp; }, goPage, locateCurrent };
+window.__jc = { engine, player, tracks, lib, info, settings, peek, saveSession, audioRoute, ashell: ashellDownload, get vp() { return vp; }, goPage, locateCurrent };

@@ -5,6 +5,7 @@ import { EQ_FREQS, EQ_LABELS, PRESETS, DEFAULT_DSP } from './engine.js';
 import { Slider, openSheet } from './ui.js';
 import { askText, confirmBox } from './dialogs.js';
 import { engine, player, rawAudio, ytp } from './player.js';
+import { initOutput, paint as paintOut } from './output.js';
 
 let dspSaveT;
 const saveDsp = () => { clearTimeout(dspSaveT); dspSaveT = setTimeout(() => kvSet('dsp', engine.s), 300); };
@@ -77,7 +78,7 @@ function renderPresets() {
 export function syncDspUI() {
   const s = engine.s;
   $('eqOn').checked = s.eqOn; $('eqAuto').checked = s.autoHeadroom;
-  $('fxLoud').checked = s.loudness; $('fxLim').checked = s.limiter; $('fxPure').checked = s.pure;
+  $('fxLoud').checked = s.loudness; $('fxPure').checked = s.pure;
   eqSliders.forEach((sl, i) => { sl.set(s.eq[i]); sl.showV(s.eq[i]); });
   if (preampSlider) { preampSlider.set(s.preamp); preampSlider.showV(s.preamp); }
   const setFx = (k, v) => { if (fx[k]) { fx[k].set(v); fx[k].out.textContent = fx[k].o.format(fx[k].value); } };
@@ -93,7 +94,7 @@ export function syncDspUI() {
 export function afterDsp(commit) {
   syncChipsOnly();
   drawCurve();
-  if (commit) { syncDspUI(); renderPresets(); saveDsp(); }
+  if (commit) { syncDspUI(); renderPresets(); saveDsp(); paintOut(); }
 }
 function syncChipsOnly() {
   const s = engine.s;
@@ -146,16 +147,17 @@ export function drawCurve() {
 }
 
 function wireSound() {
-  $('btnSound').onclick = () => { openSheet($('sheetSound')); requestAnimationFrame(() => { drawCurve(); }); };
-  document.querySelectorAll('[data-sound]').forEach(b => b.onclick = () => {
-    document.querySelectorAll('[data-sound]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    $('soundEq').hidden = b.dataset.sound !== 'eq'; $('soundFx').hidden = b.dataset.sound !== 'fx';
-    if (b.dataset.sound === 'eq') drawCurve();
-  });
+  const tab = k => {
+    document.querySelectorAll('[data-sound]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.sound === k)));
+    $('soundEq').hidden = k !== 'eq'; $('soundFx').hidden = k !== 'fx'; $('soundOut').hidden = k !== 'out';
+    if (k === 'eq') drawCurve(); if (k === 'out') paintOut();
+  };
+  $('btnSound').onclick = () => { openSheet($('sheetSound')); tab('eq'); requestAnimationFrame(drawCurve); };
+  $('npOut').onclick = e => { e.stopPropagation(); openSheet($('sheetSound')); tab('out'); };
+  document.querySelectorAll('[data-sound]').forEach(b => b.onclick = () => tab(b.dataset.sound));
   $('eqOn').onchange = e => { engine.update({ eqOn: e.target.checked }); afterDsp(true); };
   $('eqAuto').onchange = e => { engine.update({ autoHeadroom: e.target.checked }); afterDsp(true); };
   $('fxLoud').onchange = e => { engine.update({ loudness: e.target.checked }); afterDsp(true); };
-  $('fxLim').onchange = e => { engine.update({ limiter: e.target.checked }); afterDsp(true); };
   $('fxLevel').onchange = e => { engine.update({ level: e.target.checked }); afterDsp(true); };
   $('fxPure').onchange = e => { engine.update({ pure: e.target.checked }); afterDsp(true); };
   $('fxReset').onclick = () => {
@@ -189,4 +191,4 @@ function wireSound() {
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('presets').addEventListener(ev, () => clearTimeout(lp)));
 }
 
-export function initSound() { buildEq(); buildFx(); renderPresets(); wireSound(); syncDspUI(); }
+export function initSound() { buildEq(); buildFx(); renderPresets(); wireSound(); syncDspUI(); initOutput({ afterDsp }); }

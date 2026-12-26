@@ -127,7 +127,7 @@
   <section class="np" id="np" aria-label="Reproductor" hidden>
     <header class="np-head" id="npHead">
       <button class="ibtn" id="npClose" data-icon="down" aria-label="Cerrar el reproductor"></button>
-      <span id="npCtx">Reproduciendo</span>
+      <div class="np-ctx"><span id="npCtx">Reproduciendo</span><button id="npOut" type="button" aria-label="Elegir el parlante"><i data-icon="speaker"></i><b></b></button></div>
       <button class="ibtn" id="btnLock" data-icon="lock" aria-label="Bloquear los controles"></button>
       <button class="ibtn" id="npMenu" data-icon="more" aria-label="Opciones de la canción"></button>
     </header>
@@ -180,6 +180,7 @@
       <div class="seg" role="tablist">
         <button class="seg-btn" data-sound="eq" aria-selected="true">Ecualizador</button>
         <button class="seg-btn" data-sound="fx" aria-selected="false">Efectos</button>
+        <button class="seg-btn" data-sound="out" aria-selected="false">Salida</button>
       </div>
       <button class="ibtn" data-close data-icon="close" aria-label="Cerrar"></button>
     </div>
@@ -199,10 +200,23 @@
       <div class="fx-switches">
         <label class="switch"><input type="checkbox" id="fxLevel"><i></i><span>Volumen parejo<small>iguala el nivel entre canciones fuertes y suaves</small></span></label>
         <label class="switch"><input type="checkbox" id="fxLoud"><i></i><span>Loudness<small>realza graves y agudos a volumen bajo</small></span></label>
-        <label class="switch"><input type="checkbox" id="fxLim"><i></i><span>Limitador<small>evita la distorsión al subir graves</small></span></label>
         <label class="switch"><input type="checkbox" id="fxPure"><i></i><span>Modo puro<small>salida directa, sin ecualizador ni efectos</small></span></label>
       </div>
       <button class="btn ghost" id="fxReset">Restablecer efectos</button>
+    </div>
+    <div class="sheet-body" id="soundOut" hidden>
+      <div class="out-dev" id="outDev"></div>
+      <div class="out-grid" id="outGrid"></div>
+      <div class="out-pow">
+        <h4>Potencia</h4>
+        <div class="seg wide" id="outPow">
+          <button class="seg-btn" data-pow="0">Natural</button>
+          <button class="seg-btn" data-pow="1">Fiesta</button>
+          <button class="seg-btn" data-pow="2">Máxima</button>
+        </div>
+        <p class="hint" id="outPowHint"></p>
+      </div>
+      <div class="out-tips" id="outTips"></div>
     </div>
   </div>
 </div>
@@ -256,7 +270,7 @@
         </label>
         <label class="switch row"><input type="checkbox" id="sOnline"><i></i><span>Buscar letras y carátulas en internet<small>envía el título y el artista de la canción que suena a LRCLIB y MusicBrainz</small></span></label>
         <label class="switch row"><input type="checkbox" id="sResume"><i></i><span>Seguir donde quedaste al abrir</span></label>
-        <label class="switch row"><input type="checkbox" id="sHaptics"><i></i><span>Vibración al tocar</span></label>
+        <label class="switch row no-ios"><input type="checkbox" id="sHaptics"><i></i><span>Vibración al tocar</span></label>
         <div class="row-actions native-only">
           <button class="btn" id="sRescan">Volver a leer el teléfono</button>
           <button class="btn" id="sHidden" hidden></button>
@@ -358,7 +372,7 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.JC_VERSION = '3.0.0';</script>
+<script>window.JC_VERSION = '3.1.0';</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -5,15 +5,18 @@ import { transcode, RARE_EXT } from './decoder.js';
 import { YouTube } from './youtube.js';
 import { NativeYouTube, BUILTIN_CONFIG, nativeAvailable } from './ytnative.js';
 import { Radios, radioSources } from './radio.js';
-import { $, Cap, NATIVE, Native, IS_IOS, settings, saveSettings, server, mediaUrl, emit, on, toast, host, MIME, clamp } from './core.js';
+import { $, Cap, NATIVE, Native, IOS_WEB, IOS_OLD_AUDIO, settings, saveSettings, server, mediaUrl, emit, on, toast, host, MIME, clamp } from './core.js';
 import { tracks, info, saveTrack, countPlay, isFavTrack, toggleFavTrack, changed } from './library.js';
 import { coverUrl, artData, findArt } from './art.js';
 
-const els = [$('audioA'), $('audioB')];
-export const engine = new AudioEngine(els);
-// En iPhone el segundo reproductor necesitaría otro toque del usuario para sonar: ahí se usa uno solo
-const DUAL = !(IS_IOS && !NATIVE);
-const A = () => engine.el;
+// Platinas 0 y 1: pasan por el ecualizador. Platina 2: directa al parlante, solo para iPhone en segundo plano.
+const plain = new Audio(); plain.preload = 'auto';
+const els = [$('audioA'), $('audioB'), plain];
+export const engine = new AudioEngine(els.slice(0, 2));
+const unlocking = new Set();
+const bg = { on: false, next: null, n: 0, busy: false };
+const ix = () => bg.on ? 2 : engine.active;
+const A = () => bg.on ? plain : engine.el;
 
 export const yt = new YouTube(() => settings);
 export const ytn = nativeAvailable() ? new NativeYouTube(
@@ -126,7 +129,7 @@ function hardStop() {
 }
 
 /* ================= Carga de audio en una platina ================= */
-const objUrls = [null, null];
+const objUrls = [null, null, null];
 function release(i) {
   const el = els[i];
   if (el.getAttribute('src')) { el.removeAttribute('src'); el.load(); }
@@ -136,7 +139,7 @@ function objUrl(i, blob) {
   if (objUrls[i]) URL.revokeObjectURL(objUrls[i]);
   return objUrls[i] = URL.createObjectURL(blob);
 }
-function loadSrc(url, timeout = 20000, i = engine.active) {
+function loadSrc(url, timeout = 20000, i = ix()) {
   const el = els[i];
   return new Promise((resolve, reject) => {
     const ok = () => { done(); resolve(); };
@@ -148,7 +151,7 @@ function loadSrc(url, timeout = 20000, i = engine.active) {
     el.addEventListener('error', bad);
     el.src = url;
     el.load();
-    const rate = player.cur?.kind === 'radio' && i === engine.active ? 1 : settings.speed || 1;
+    const rate = player.cur?.kind === 'radio' && i === ix() ? 1 : settings.speed || 1;
     el.defaultPlaybackRate = rate; el.playbackRate = rate;
   });
 }
@@ -223,7 +226,7 @@ export async function playTrack(id, { autoplay = true, startAt = 0 } = {}) {
     if (t.kind === 'yt') await playYouTube(t, token);
     else if (t.kind === 'radio') await playRadio(t, token);
     else {
-      await loadLocal(t, engine.active, alive);
+      await loadLocal(t, ix(), alive);
       if (!alive()) return;
       if (!t.duration && isFinite(A().duration)) { t.duration = A().duration; saveTrack(t); }
       player.kbps = t.size && t.duration ? Math.round(t.size * 8 / t.duration / 1000) : 0;
@@ -233,7 +236,7 @@ export async function playTrack(id, { autoplay = true, startAt = 0 } = {}) {
     player.loading = false; fails = 0;
     status(''); changedState(); saveSession();
     if (autoplay && !player.raw && !player.embed) await doPlay();
-    prefetchNextYouTube();
+    mirrorPlain(); prefetchNextYouTube();
     if (t.kind === 'local' || t.kind === 'device') setTimeout(() => { if (alive() && isPlaying()) findArt(t); }, 4000);
   } catch (e) {
     if (!alive()) return;
@@ -254,7 +257,8 @@ export async function playTrack(id, { autoplay = true, startAt = 0 } = {}) {
 const standby = { id: null, qpos: -1, deck: -1, ready: false, n: 0 };
 let fading = null;
 function dropStandby() {
-  standby.n++;
+  standby.n++; bg.n++;
+  if (bg.next) { if (bg.next.url.startsWith('blob:')) URL.revokeObjectURL(bg.next.url); bg.next = null; }
   if (standby.deck >= 0 && standby.deck !== engine.active) { els[standby.deck].pause(); release(standby.deck); }
   Object.assign(standby, { id: null, qpos: -1, deck: -1, ready: false });
 }
@@ -294,22 +298,132 @@ function takeStandby(p, sec) {
 }
 function watchEnd() {
   const el = A(), t = player.cur;
-  if (!DUAL || !t || t.kind === 'radio' || player.loading || player.raw || player.embed || player.repeat === 2 || el.paused || !isFinite(el.duration)) return;
+  if (bg.on) { watchPlain(); return; }
+  if (!t || t.kind === 'radio' || player.loading || player.raw || player.embed || player.repeat === 2 || el.paused || !isFinite(el.duration)) return;
   const left = (el.duration - el.currentTime) / (el.playbackRate || 1);
-  const x = settings.xfade || 0;
-  if (left > Math.max(20, x + 12)) return;
+  // En iPhone bloqueado las canciones se pisan medio segundo: si queda un silencio, iOS duerme la app
+  const x = settings.xfade || (IOS_WEB && document.hidden ? 0.5 : 0);
+  if (left > (IOS_WEB ? el.duration - 4 : Math.max(20, x + 12))) return;
   const p = peek(1);
   if (p < 0 || p === player.pos || sleep.end) return;
   if (standby.id !== player.queue[p] || standby.qpos !== p) { prepareStandby(p); return; }
   const next = tracks.get(standby.id);
   if (x > 0 && standby.ready && left <= x && el.duration > x * 2 + 8 && (next.duration || 0) > x * 2 + 8) takeStandby(p, Math.max(0.5, left - 0.1));
 }
+
+/* ================= iPhone: seguir sonando con la pantalla bloqueada =================
+   Al ocultarse la app, iOS puede dormir el motor de efectos. Si pasa, la canción continúa en la platina
+   directa desde el mismo segundo; al volver a la app regresa al ecualizador. */
+// iOS solo deja sonar sin un toque a los reproductores que ya sonaron una vez con un toque
+async function unlockAll() {
+  const idle = [...els, rawAudio].filter(el => !el.getAttribute('src'));
+  const quiet = URL.createObjectURL(new Blob([silence()], { type: 'audio/wav' }));
+  const r = await Promise.all(idle.map(async el => {
+    unlocking.add(el); el.src = quiet;
+    let ok = true;
+    try { await el.play(); } catch (e) { ok = e.name !== 'NotAllowedError'; }
+    if (el.getAttribute('src') === quiet) { el.pause(); el.removeAttribute('src'); el.load(); }
+    unlocking.delete(el);
+    return ok;
+  }));
+  URL.revokeObjectURL(quiet);
+  return r.every(Boolean);
+}
+function silence() {
+  const n = 800, v = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+  for (let k = 0; k < n; k++) v.setUint8(44 + k, 128);
+  return v.buffer;
+}
+// En iOS antiguo la copia directa espera ya cargada, para que el cambio no se note
+function mirrorPlain() {
+  if (!IOS_OLD_AUDIO || bg.on || player.raw || player.embed || player.cur?.kind === 'radio') return;
+  const src = engine.el.currentSrc;
+  if (src && plain.getAttribute('src') !== src) { release(2); plain.src = src; plain.load(); }
+}
+function toPlain() {
+  const el = engine.el, t = player.cur;
+  if (bg.on || player.raw || player.embed || player.loading || !t || el.paused || !el.currentSrc) return;
+  const live = t.kind === 'radio', token = player.token;
+  endFade(); dropStandby();
+  if (plain.getAttribute('src') !== el.currentSrc) { release(2); plain.src = el.currentSrc; }
+  const rate = live ? 1 : settings.speed || 1; plain.defaultPlaybackRate = rate; plain.playbackRate = rate;
+  const seek = () => { if (!live) { try { plain.currentTime = el.currentTime; } catch {} } };
+  if (plain.readyState) seek(); else plain.addEventListener('loadedmetadata', seek, { once: true });
+  bg.on = true;
+  plain.play().then(() => { if (token === player.token) el.pause(); }, e => { console.warn('platina directa', e.name); if (token === player.token) bg.on = false; });
+}
+async function toRouted() {
+  if (!bg.on || bg.busy || !player.cur) return;
+  bg.busy = true;
+  try {
+    await Promise.race([engine.resume(), new Promise(r => setTimeout(r, 700))]);
+    // Sin permiso para reanudar todavía: sigue por la platina directa hasta el próximo toque
+    if (!bg.on || document.hidden || engine.ctx?.state !== 'running') return;
+    const token = player.token, t = player.cur, src = plain.currentSrc, i = engine.active, el = els[i];
+    if (player.loading || !src) return;
+    if (el.currentSrc !== src || !el.readyState) {
+      await loadSrc(src, 9000, i);
+      if (objUrls[i] && objUrls[i] !== src) URL.revokeObjectURL(objUrls[i]);
+      if (objUrls[2] === src) objUrls[2] = null;
+      objUrls[i] = src.startsWith('blob:') ? src : null;
+    }
+    if (token !== player.token || !bg.on) return;
+    const playing = !plain.paused, live = t.kind === 'radio';
+    engine.setLevel(i, live ? null : t.lufs);
+    if (!live) { try { el.currentTime = plain.currentTime + (playing ? 0.05 : 0); } catch {} }
+    dropStandby();
+    if (playing) { try { await el.play(); } catch { return; } }
+    if (token !== player.token) return;
+    lastT = el.currentTime; bg.on = false; engine.fadeTo(1, 30); plain.pause();
+    changedState(); if (playing) startTick();
+  } catch (e) { console.warn('volver al ecualizador', e.message); }
+  finally { bg.busy = false; }
+}
+// Próxima canción lista para arrancar en el mismo instante en que termina la actual
+async function watchPlain() {
+  const p = peek(1), t = tracks.get(player.queue[p]);
+  if (p < 0 || !t || sleep.end || player.repeat === 2 || player.cur?.kind === 'radio' || bg.next?.id === t.id && bg.next.qpos === p || bg.pending === p) return;
+  if (t.kind === 'radio' || rare(t) || (t.kind === 'yt' && !ytCache.has(t.ytId))) return;
+  const n = ++bg.n; bg.pending = p;
+  try {
+    const url = URL.createObjectURL(t.kind === 'yt' ? ytCache.get(t.ytId).blob : await blobFor(t));
+    if (n === bg.n) bg.next = { id: t.id, qpos: p, url }; else URL.revokeObjectURL(url);
+  } catch {} finally { bg.pending = -1; }
+}
+function takePlain(p) {
+  const t = tracks.get(player.queue[p]), url = bg.next.url;
+  bg.next = null; player.token++;
+  if (objUrls[2]) URL.revokeObjectURL(objUrls[2]);
+  objUrls[2] = url; plain.src = url; plain.play().catch(e => console.warn('siguiente en segundo plano', e.name));
+  const rate = settings.speed || 1; plain.defaultPlaybackRate = rate; plain.playbackRate = rate;
+  Object.assign(player, { pos: p, cur: t, loading: false, buffering: false, stopped: false, kbps: t.size && t.duration ? Math.round(t.size * 8 / t.duration / 1000) : 0 });
+  beginTrack(); status(''); emit('track'); changedState(); saveSession(); prefetchNextYouTube();
+}
+export function initIOS() {
+  if (!IOS_WEB) return;
+  let trying = false;
+  const first = async () => { if (trying) return; trying = true; const ok = await unlockAll(); trying = false; if (ok) ['touchend', 'click'].forEach(ev => document.removeEventListener(ev, first, true)); };
+  ['touchend', 'click'].forEach(ev => document.addEventListener(ev, first, true));
+  engine.onstate = st => { if (st !== 'running' && document.hidden) toPlain(); };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { if (bg.on) toRouted(); else if (!A().paused) engine.resume(); return; }
+    if (IOS_OLD_AUDIO) toPlain();
+    else [250, 900, 2000].forEach(ms => setTimeout(() => { if (document.hidden && engine.ctx && engine.ctx.state !== 'running') toPlain(); }, ms));
+  });
+  window.addEventListener('pageshow', () => { if (bg.on) toRouted(); });
+  document.addEventListener('click', () => { if (bg.on && !document.hidden) toRouted(); });
+}
+export const audioRoute = () => bg.on ? 'directa' : player.raw ? 'simple' : 'ecualizador';
+
 function advance() {
   if (sleep.end) { setSleep(0); stop(); toast('Apagado automático: terminó la canción'); return; }
   if (player.repeat === 2) { beginTrack(); if (player.embed) { ytp.seekTo(0, true); ytp.playVideo(); } else { A().currentTime = 0; doPlay(); } return; }
   const p = peek(1);
   if (p < 0) { noteLoudness(); changedState(); return; }
-  if (standby.ready && standby.id === player.queue[p] && standby.qpos === p) takeStandby(p, 0);
+  if (bg.on && bg.next?.id === player.queue[p] && bg.next.qpos === p) takePlain(p);
+  else if (standby.ready && standby.id === player.queue[p] && standby.qpos === p) takeStandby(p, 0);
   else playAt(p);
 }
 
@@ -385,7 +499,7 @@ async function playYouTube(t, token) {
         if (token === player.token) status(tot ? `Preparando ${Math.round(g / tot * 100)} %` : `Preparando ${(g / 1048576).toFixed(1)} MB`);
       });
       if (token !== player.token) return;
-      await loadSrc(objUrl(engine.active, v.blob), 15000);
+      await loadSrc(objUrl(ix(), v.blob), 15000);
       player.kbps = v.kbps; applyYtMeta(t, v.meta);
       ytMsg('Sonando desde ' + v.source + (v.kbps ? ` · ${v.kbps} kbps` : '') + ' · sin conexión durante la canción');
       if (!t.duration && isFinite(A().duration)) t.duration = A().duration;
@@ -541,6 +655,10 @@ async function playRadio(t, token) {
   let srcs = radioSources(t);
   const good = (settings.radioGood || {})[t.uuid];
   if (good) srcs = [...srcs.filter(s => s.url === good.url && s.type === good.type), ...srcs.filter(s => !(s.url === good.url && s.type === good.type))];
+  if (IOS_WEB && settings.radioPlain?.[t.uuid]) {
+    const s = srcs.find(x => x.type === 'stream' && x.url.startsWith('https://'));
+    if (s) { release(ix()); player.raw = true; try { await rawPlay(s.url); if (token !== player.token) { stopRaw(); return; } return radioOk(t, s); } catch { stopRaw(); if (token !== player.token) return; } }
+  }
   const plan = [];
   for (const s of srcs) for (const r of radioRoutes(s.url)) if (s.type !== 'hls' || !r.streamOnly) plan.push({ s, r });
   const tried = [];
@@ -553,6 +671,7 @@ async function playRadio(t, token) {
       if (s.type === 'hls') { const w = r.hlsWrap(); await loadHls(w ? w(s.url) : s.url, w, 15000); }
       else { destroyHls(); await loadSrc(target, 10000); }
       if (token !== player.token) return;
+      if (IOS_WEB && s.type === 'stream') watchSilence(t, s, token);
       return radioOk(t, s, r.meta && s.type !== 'hls');
     } catch (e) {
       destroyHls();
@@ -566,7 +685,7 @@ async function playRadio(t, token) {
     if (token !== player.token) return;
     status(`Sintonizando ${t.title} (modo simple)…`);
     try {
-      release(engine.active);
+      release(ix());
       player.raw = true;
       await rawPlay(s.url);
       if (token !== player.token) { stopRaw(); return; }
@@ -578,6 +697,25 @@ async function playRadio(t, token) {
   emit('radioerror', 'Detalle: ' + tried.slice(0, 3).join(' | '));
   if (settings.radioGood?.[t.uuid]) { delete settings.radioGood[t.uuid]; saveSettings(); }
   throw new Error(`${t.title} no responde en este momento. En la pestaña Radio ves el detalle del error.`);
+}
+// En iPhone algunas emisoras llegan mudas al ecualizador: esas pasan al modo simple y la app lo recuerda
+function watchSilence(t, s, token) {
+  let quiet = 0;
+  const iv = setInterval(async () => {
+    if (token !== player.token || bg.on || player.raw) { clearInterval(iv); return; }
+    if (A().paused || document.hidden || engine.ctx?.state !== 'running' || !A().currentTime) return;
+    if (!engine.silent()) { clearInterval(iv); return; }
+    if (++quiet < 8) return;
+    clearInterval(iv);
+    player.loading = true; release(ix()); player.raw = true;
+    try {
+      await rawPlay(s.url);
+      if (token !== player.token) { stopRaw(); return; }
+      settings.radioPlain = { ...(settings.radioPlain || {}), [t.uuid]: 1 }; saveSettings();
+      toast('En iPhone esta emisora suena sin ecualizador.', 3500);
+    } catch { stopRaw(); }
+    player.loading = false; changedState();
+  }, 500);
 }
 function radioOk(t, s, meta = false) {
   player.kbps = t.bitrate || 0;
@@ -712,7 +850,7 @@ export function seekTo(sec) {
 }
 export function setSpeed(v) {
   settings.speed = v; saveSettings();
-  els.forEach((el, i) => { if (i === engine.active && player.cur?.kind === 'radio') return; el.defaultPlaybackRate = v; el.playbackRate = v; });
+  els.forEach((el, i) => { if (i === ix() && player.cur?.kind === 'radio') return; el.defaultPlaybackRate = v; el.playbackRate = v; });
   if (player.embed) { try { ytp.setPlaybackRate(v); } catch {} }
   changedState();
 }
@@ -721,6 +859,7 @@ export function setSpeed(v) {
 export async function doPlay() {
   if (player.embed) { try { ytp.playVideo(); } catch {} return; }
   if (player.cold && player.cur) { const at = player.resumeAt; await playTrack(player.cur.id, { startAt: at }); return; }
+  if (bg.on) { try { await plain.play(); } catch (e) { console.warn('segundo plano', e.name); } return; }
   engine.init(); await engine.resume();
   if (engine.ready) { engine.fader.gain.cancelScheduledValues(engine.ctx.currentTime); engine.fader.gain.setValueAtTime(0, engine.ctx.currentTime); }
   try { await A().play(); engine.fadeTo(1, 60); }
@@ -740,6 +879,7 @@ export function go(dir) {
   if (dir < 0 && player.cur?.kind !== 'radio' && curTime() > 4) { seekTo(0); return; }
   const p = peek(dir);
   if (p < 0) { stop(); return; }
+  if (bg.on && dir > 0 && bg.next?.id === player.queue[p] && bg.next.qpos === p) { takePlain(p); return; }
   if (dir > 0 && standby.ready && standby.id === player.queue[p] && standby.qpos === p && isPlaying()) { takeStandby(p, 0.6); return; }
   playAt(p);
 }
@@ -747,7 +887,7 @@ export async function stop() {
   player.stopped = true;
   if (player.embed) { try { ytp.pauseVideo(); ytp.seekTo(0, true); } catch {} changedState(); return; }
   await softPause();
-  if (player.cur?.kind === 'radio') { destroyHls(); stopRaw(); release(engine.active); clearInterval(metaT); player.cold = true; }
+  if (player.cur?.kind === 'radio') { destroyHls(); stopRaw(); release(ix()); clearInterval(metaT); player.cold = true; }
   else { try { A().currentTime = 0; } catch {} }
   changedState();
 }
@@ -768,7 +908,7 @@ export const pauseNow = () => { if (isPlaying()) togglePlay(); };
 
 /* ================= Eventos de las platinas ================= */
 els.forEach((el, i) => {
-  const mine = f => e => { if (i === engine.active) f(e); };
+  const mine = f => e => { if (i === ix() && !unlocking.has(el)) f(e); };
   el.addEventListener('ended', mine(() => { if (!player.loading && player.cur?.kind !== 'radio' && !player.raw) advance(); }));
   el.addEventListener('play', mine(() => { changedState(); startTick(); }));
   el.addEventListener('pause', mine(() => { if (!player.loading && !el.ended) changedState(); }));
@@ -795,7 +935,7 @@ function startTick() {
   if (tickT) return;
   tickT = setInterval(() => {
     if (A().paused) { clearInterval(tickT); tickT = null; return; }
-    if (player.raw || player.embed || fading) return;
+    if (bg.on || player.raw || player.embed || fading) return;
     const v = engine.measure();
     if (v !== null) measured = v;
   }, 333);
@@ -822,10 +962,16 @@ async function doPublish() {
     return;
   }
   if (!('mediaSession' in navigator)) return;
+  // iOS no muestra imágenes blob: en la pantalla de bloqueo; una imagen data: sí
+  if (IOS_WEB && art.id !== t.id) {
+    art = { id: t.id, key: t.id, data: '' };
+    artData(t).then(data => { if (art.id === t.id && data) { art.data = data; publish(); } });
+  }
   let src = null;
-  try { src = await coverUrl(t, true); } catch {}
+  if (IOS_WEB) src = art.data; else { try { src = await coverUrl(t, true); } catch {} }
   if (player.cur !== t) return;
-  const artwork = [{ src: src || 'icons/icon-512.png', sizes: '512x512' }];
+  const artwork = [{ src: src || new URL('icons/icon-512.png', location.href).href, sizes: '512x512', type: src?.startsWith('data:image/jpeg') ? 'image/jpeg' : src ? undefined : 'image/png' }];
+  if (!artwork[0].type) delete artwork[0].type;
   navigator.mediaSession.metadata = new MediaMetadata({ title: title || 'JcMUsiC', artist, album: i.album || 'JcMUsiC', artwork });
   navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
   if (!live && navigator.mediaSession.setPositionState && isFinite(d) && d > 0) { try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(c, d), playbackRate: settings.speed || 1 }); } catch {} }
@@ -846,8 +992,11 @@ export function initSystemControls() {
   const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
   h('play', REMOTE.play); h('pause', REMOTE.pause); h('stop', REMOTE.stop);
   h('previoustrack', REMOTE.prev); h('nexttrack', REMOTE.next);
-  h('seekbackward', d => seekTo(curTime() - (d.seekOffset || 10)));
-  h('seekforward', d => seekTo(curTime() + (d.seekOffset || 10)));
+  // En iPhone estos dos reemplazarían a anterior y siguiente en la pantalla de bloqueo
+  if (!IOS_WEB) {
+    h('seekbackward', d => seekTo(curTime() - (d.seekOffset || 10)));
+    h('seekforward', d => seekTo(curTime() + (d.seekOffset || 10)));
+  }
   h('seekto', d => seekTo(d.seekTime));
 }
 

@@ -1,5 +1,5 @@
 // JcMUsiC · Páginas: Inicio, Biblioteca, detalle (lista, artista, álbum, carpeta) y búsqueda
-import { $, esc, fmtLong, plural, toast, buzz, settings, saveSettings, emit, on, NATIVE, norm, fmt } from './core.js';
+import { $, esc, fmtLong, plural, toast, buzz, settings, saveSettings, emit, on, NATIVE, IOS_WEB, STANDALONE, norm, fmt } from './core.js';
 import { icon, pushLayer, popLayer, hasLayer } from './ui.js';
 import { menu, askText, confirmBox } from './dialogs.js';
 import { tracks, lib, info, songIds, sortIds, artists, albums, folders, recentIds, topIds, favIds, favStations, playlist, search, scanDevice, addFiles, createList, saveList, deleteList, primary } from './library.js';
@@ -36,18 +36,21 @@ const COLLECTIONS = {
 };
 const shelf = (title, act, body) => `<section class="shelf"><h2>${act ? `<button data-open="${act}">${esc(title)}${icon('back', 'fw')}</button>` : esc(title)}</h2>${body}</section>`;
 const cardOf = (id, src) => { const t = tracks.get(id), n = info(t); return `<button class="card" data-play="${esc(id)}" data-src="${src}">${cover(t, false)}<b>${esc(n.title)}</b><small>${esc(n.artist)}</small></button>`; };
+// iPhone: instalada en la pantalla de inicio conserva la música y ocupa toda la pantalla
+const installCard = () => IOS_WEB && !STANDALONE && !settings.installSeen ? `<div class="install">${icon('download')}<p><b>Instala JcMUsiC en tu ${/iPad|Mac/.test(navigator.userAgent) ? 'iPad' : 'iPhone'}</b>En Safari toca Compartir y elige "Agregar a inicio". Importa tu música después, desde el ícono: Safari guarda aparte lo que agregues aquí.</p><button class="ibtn" data-do="noinstall" aria-label="Ocultar este aviso">${icon('close')}</button></div>` : '';
+const IOS_FILES = 'Elige canciones desde Archivos, iCloud Drive o una memoria USB. JcMUsiC guarda una copia y suena sin internet. iOS no deja abrir los temas de Apple Music.';
 export function renderHome() {
   if (nav.page !== 'home') return;
   const pg = $('pgHome'), all = songIds('songs');
   if (!all.length && !favStations().length && !songIds('yt').length) {
-    pg.innerHTML = `<div class="welcome"><span class="vinyl small"><i></i></span><h2>Tu música, aquí</h2><p>${NATIVE ? 'JcMUsiC lee las canciones que ya tienes en el teléfono. No las mueve ni las copia.' : 'Elige los audios de este equipo. Se guardan en el navegador y suenan sin internet.'}</p>
+    pg.innerHTML = `${installCard()}<div class="welcome"><span class="vinyl small"><i></i></span><h2>Tu música, aquí</h2><p>${NATIVE ? 'JcMUsiC lee las canciones que ya tienes en el teléfono. No las mueve ni las copia.' : IOS_WEB ? IOS_FILES : 'Elige los audios de este equipo. Se guardan en el navegador y suenan sin internet.'}</p>
       ${NATIVE ? `<button class="btn accent wide" data-do="scan">${icon('scan')}Buscar música en el teléfono</button>` : ''}<button class="btn wide${NATIVE ? '' : ' accent'}" data-do="add">${icon('plus')}Elegir archivos</button>
       <div class="pair"><button class="btn" data-go="radio">${icon('radio')}Radios del Perú</button><button class="btn" data-go="yt">${icon('yt')}YouTube</button></div></div>`;
     return;
   }
   const recent = recentIds(14), top = topIds(14), favs = favIds(), who = [...artists()].filter(a => a.ids.length > 1).sort((a, b) => b.ids.length - a.ids.length).slice(0, 14), st = favStations();
   const key = (id, ic, name, hint) => `<button class="key" data-open="${id}">${icon(ic)}<span><b>${name}</b><small>${esc(hint)}</small></span></button>`;
-  let h = `<div class="keys">
+  let h = `${installCard()}<div class="keys">
     <button class="key hot" data-do="shuffle">${icon('shuffle')}<span><b>Aleatorio</b><small>${plural(all.length, 'canción', 'canciones')}</small></span></button>
     ${key('fav', 'hearton', 'Favoritas', favs.length ? plural(favs.length, 'canción', 'canciones') : 'Toca un corazón')}
     ${key('top', 'flame', 'Más escuchadas', topIds(50).length ? 'Lo que más repites' : 'Aún sin datos')}
@@ -86,7 +89,7 @@ export function renderLib() {
     $('libTools').hidden ||= !ids.length && v === 'yt';
     $('libEmpty').innerHTML = ids.length ? '' : v === 'yt' ? empty('Sin canciones de YouTube', 'En YouTube abre el menú de un resultado y elige "Guardar solo el audio". Suena sin internet y con ecualizador.', `<button class="btn" data-go="yt">${icon('yt')}Ir a YouTube</button>`)
       : v === 'radios' ? empty('Sin radios guardadas', 'Toca la estrella de una emisora para tenerla aquí y en Inicio.', `<button class="btn" data-go="radio">${icon('radio')}Ver radios del Perú</button>`)
-        : empty('Aún no hay canciones', NATIVE ? 'Lee la música del teléfono o elige archivos sueltos.' : 'Elige los audios de este equipo.', `${NATIVE ? `<button class="btn accent" data-do="scan">${icon('scan')}Buscar en el teléfono</button>` : ''}<button class="btn" data-do="add">${icon('plus')}Elegir archivos</button>`);
+        : empty('Aún no hay canciones', NATIVE ? 'Lee la música del teléfono o elige archivos sueltos.' : IOS_WEB ? IOS_FILES : 'Elige los audios de este equipo.', `${NATIVE ? `<button class="btn accent" data-do="scan">${icon('scan')}Buscar en el teléfono</button>` : ''}<button class="btn" data-do="add">${icon('plus')}Elegir archivos</button>`);
     rail();
   } else if (v !== 'videos') renderGrid(v);
   emit('libview', v);
@@ -254,7 +257,7 @@ export function initPages() {
   $('libShuffle').onclick = () => shuffleList(songList.ids, 'Canciones');
   $('libAdd').onclick = () => menu('Agregar música', [
     NATIVE ? { icon: 'scan', label: 'Volver a leer el teléfono', hint: 'Busca canciones nuevas o borradas', action: () => scanDevice() } : null,
-    { icon: 'folder', label: 'Elegir archivos', hint: 'Se guarda una copia dentro de la app', action: () => $('fileInput').click() },
+    { icon: 'folder', label: 'Elegir archivos', hint: IOS_WEB ? 'Desde Archivos, iCloud Drive o USB' : 'Se guarda una copia dentro de la app', action: () => $('fileInput').click() },
   ]);
   $('fileInput').onchange = async e => { const f = [...e.target.files]; e.target.value = ''; await addFiles(f, nav.detail?.startsWith('pl:') ? playlist(nav.detail.slice(3)) : null); emit('imported'); };
   wireRail();
@@ -272,6 +275,7 @@ export function initPages() {
     else if ('ytq' in d) { const q = $('q').value.trim(); goPage('yt'); emit('ytsearch', q); }
     else if ('radioq' in d) { const q = $('q').value.trim(); goPage('radio'); emit('radiosearch', q); }
     else if (d.do === 'scan') { if (await scanDevice()) renderHome(); }
+    else if (d.do === 'noinstall') { settings.installSeen = true; saveSettings(); renderHome(); }
     else if (d.do === 'add') $('fileInput').click();
     else if (d.do === 'shuffle') { const ids = songIds('songs'); ids.length ? shuffleList(ids, 'Canciones') : toast('Aún no hay canciones'); }
     else if (d.do === 'newlist') { const n = await askText('Nueva lista', 'Nombre de la lista', '', 'Crear lista'); if (n) { const p = await createList(n); openDetail('pl:' + p.id); } }
