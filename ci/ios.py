@@ -175,7 +175,7 @@ def main():
         r2 = ph.rect(e[-1]); print('cierro aviso de Safari', r2); ph.tapxy(r2['x'] + r2['width'] / 2, r2['y'] + r2['height'] / 2); time.sleep(1.2)
     else: ph.tapxy(365, 620)
     open(f'{OUT}/arbol-safari.xml', 'w').write(ph.w('GET', '/source')); ph.shot('1-safari-sin-aviso')
-    y = js("return visualViewport.offsetTop"); ph.off = (r['x'], r['y'] if r['height'] < 700 else 0); 
+    y = js("return visualViewport.offsetTop"); ph.off = (r['x'], r['y'] if r.get('height', 874) < 700 else 0); 
     # calibra el desfase con un toque
     js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})"); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp'); print('toque 200,420 llega a', tp); 
     if tp: ph.off = (200 - tp[0], 420 - tp[1])
@@ -190,7 +190,16 @@ def main():
             if ph.find("label == 'View More'"): ph.tapel("label == 'View More'", 'mas')
             else: ph.ex('mobile: dragFromToForDuration', duration=.3, fromX=200, fromY=760, toX=200, toY=420)
             time.sleep(1.2); ph.shot('2-hoja')
-        ph.tapel("label == 'Add to Home Screen'", 'agregar'); time.sleep(2.5); ph.shot('2-agregar'); ph.tapel("label == 'Add' AND type == 'XCUIElementTypeButton'", 'confirmar'); time.sleep(4); ph.shot('2-inicio')
+        # las coordenadas de la hoja vienen corridas la altura de la barra de estado
+        def hoja(pred, n, corr):
+            e = ph.find(pred)
+            if not e: print('  sin', n); return False
+            q = ph.rect(e[0]); print('  ', n, q, 'corrijo', corr); ph.tapxy(q['x'] + q['width'] / 2, q['y'] + q['height'] / 2 + corr); time.sleep(4); ph.shot('2-' + n); return True
+        hoja("label == 'Add to Home Screen' AND type == 'XCUIElementTypeCell'", 'agregar', 62)
+        open(f'{OUT}/arbol-agregar.xml', 'w').write(ph.w('GET', '/source'))
+        for corr in (0, 62, 30):
+            if not hoja("label == 'Add' AND type == 'XCUIElementTypeButton'", 'confirmar', corr): break
+        ph.shot('2-inicio')
         ph.ex('mobile: pressButton', name='home'); time.sleep(2)
         for k in range(4):
             if ph.find("type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"): break
