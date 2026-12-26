@@ -1,3 +1,19 @@
-<!doctype html><html class="ready"><head><meta name="viewport" content="width=device-width"><script src="/__agente.js"></script></head><body style="background:#223">
-<button id="b" style="position:fixed;left:100px;top:200px;width:200px;height:120px;font-size:30px">Sonar</button><audio id="a" src="/m/c1.mp3" loop></audio>
-<script>const a=document.getElementById('a');window.__state=()=>({listo:1,t:a.currentTime,paused:a.paused});document.getElementById('b').onclick=async()=>{await a.play();navigator.mediaSession.metadata=new MediaMetadata({title:'Simple',artist:'Control'});navigator.mediaSession.setActionHandler('nexttrack',()=>{window.__n=(window.__n||0)+1});navigator.mediaSession.setActionHandler('previoustrack',()=>{})}</script></body></html>
+<!doctype html><html class="ready"><head><meta name="viewport" content="width=device-width"><script>window.AGENTE_LISTO=1</script><script src="/__agente.js"></script></head><body style="background:#223;color:#fff;font:20px sans-serif">
+<button id="b" style="position:fixed;left:20px;top:120px;width:360px;height:360px;font-size:30px">Sonar</button><div id="o"></div>
+<script>
+const c=+new URLSearchParams(location.search).get('c'),A=[new Audio('/m/c1.mp3'),new Audio('/m/c2.mp3')],a=A[0];let ctx,an,comp,err='';
+function silencio(seg){const n=8000*seg,v=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((x,k)=>v.setUint8(o+k,x.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let k=0;k<n;k++)v.setUint8(44+k,128);return URL.createObjectURL(new Blob([v.buffer],{type:'audio/wav'}))}
+const NOMBRE=['','una etiqueta directa','etiqueta por el motor','motor + audioSession playback','motor + compañera en silencio (bucle)','motor → MediaStream → etiqueta','motor + segunda canción cargada en pausa','etiqueta directa + manejadores antes de sonar','motor + compañera silenciosa de 60 s sin bucle'];
+window.__state=()=>({listo:1,c,t:+a.currentTime.toFixed(1),paused:a.paused,comp:comp?!comp.paused:null,ctx:ctx&&ctx.state,n:window.__n||0,p:window.__p||0,err});
+function man(){const M=navigator.mediaSession,h=(x,f)=>M.setActionHandler(x,f);M.metadata=new MediaMetadata({title:'Config '+c,artist:NOMBRE[c]});h('play',()=>{window.__p++;a.play();comp&&comp.play();M.playbackState='playing'});h('pause',()=>{window.__p=(window.__p||0)+1;a.pause();comp&&comp.pause();M.playbackState='paused'});h('previoustrack',()=>{});h('nexttrack',()=>{window.__n=(window.__n||0)+1});h('seekto',()=>{})}
+document.getElementById('b').onclick=async()=>{try{
+ if(c===7)man();
+ if([3,4,5,6,8].includes(c)&&navigator.audioSession)navigator.audioSession.type='playback';
+ if(![1,7].includes(c)){ctx=new AudioContext();ctx.resume();for(const x of A){x._s=ctx.createMediaElementSource(x)}
+  if(c===5){const d=ctx.createMediaStreamDestination();a._s.connect(d);comp=new Audio();comp.srcObject=d.stream;comp.play()}else a._s.connect(ctx.destination)}
+ if(c===4){comp=new Audio(silencio(10));comp.loop=true;comp.play()}
+ if(c===8){comp=new Audio(silencio(300));comp.play()}
+ if(c===6){A[1].play().then(()=>A[1].pause())}
+ await a.play(); if(c!==7)man(); navigator.mediaSession.playbackState='playing'; try{navigator.mediaSession.setPositionState({duration:a.duration,position:a.currentTime,playbackRate:1})}catch(e){err+=e}
+ document.getElementById('o').textContent='suena '+NOMBRE[c]}catch(e){err+=e;document.getElementById('o').textContent=e}}
+</script></body></html>

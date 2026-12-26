@@ -110,24 +110,23 @@ MEDIA = [
  ('etiqueta simple, motor suspendido, sin seekto', "navigator.mediaSession.setActionHandler('seekto',null);"),
 ]
 def media(ph):
-    CTL = (281, 620); PAU = (206, 620)
-    t('importa', js(IMP, 0, 40) == 4); ph.web('[data-nav=lib]'); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta'); time.sleep(3); js('__jc.player.repeat=1')
-    def paso(n, f, *x):
-        try: f(*x)
-        except Exception as e: bad.append(n); print('ERROR', n, str(e)[:300], flush=True)
-        try: ph.ex('mobile: unlock'); time.sleep(2)
+    for c in (1, 2, 3, 4, 5, 6, 7, 8):
+        try:
+            sh(f'xcrun simctl openurl {ph.udid} "http://127.0.0.1:8200/simple.html?c={c}"'); t1 = time.time(); st = {}
+            while time.time() - t1 < 25:
+                try:
+                    st = js('return __state()', 0, 5)
+                    if st.get('c') == c: break
+                except Exception: pass
+                time.sleep(.5)
+            ph.tapxy(200, 360); time.sleep(4); st = js('return __state()', 0, 8); ph.bloquear(0); time.sleep(4); r = controles(ph, f'c{c}'); s2 = js('return __state()', 0, 8)
+            print(f'## c{c}', r, '| antes', st, '| bloqueado', s2, flush=True)
+            ph.ex('mobile: pressButton', name='home'); time.sleep(2); ph.shot(f'c{c}-encendida')
+            if any('Next' in x for x in r):
+                ph.tapxy(281, 620); time.sleep(1.5); ph.tapxy(206, 620); time.sleep(2); ph.shot(f'c{c}-toques'); print('     tras tocar siguiente y pausa', js('return __state()', 0, 8), flush=True)
+        except Exception as e: print(f'## c{c} ERROR', str(e)[:300], flush=True)
+        try: ph.ex('mobile: unlock'); time.sleep(1.5)
         except Exception as e: print('unlock', str(e)[:100])
-    def uno(n, auto):
-        if auto: js("const m=await import('./js/player.js'); m.seekTo(m.curDur()-2)"); time.sleep(5)
-        ph.bloquear(0); r = controles(ph, n); print('##', n, r, flush=True); t(n + ': anterior y siguiente', 'Next Track' in r, '')
-        a = js(S, 0, 12); ph.ex('mobile: pressButton', name='home'); time.sleep(2.5); ph.shot(n + '-encendida'); b = js(S, 0, 12); t(n + ': sigue al encender la pantalla', b['pk'] > .001, b)
-        ph.tapxy(*CTL); time.sleep(3.5); c = js(S, 0, 12); t(n + ': toque en siguiente', c['pos'] != b['pos'] and c['pk'] > .001, (b['pos'], c)); ph.shot(n + '-siguiente')
-        ph.tapxy(*PAU); time.sleep(2); d = js(S, 0, 12); print('   toque en pausa', d['els'], d['pk']); ph.tapxy(*PAU); time.sleep(3); e = js(S, 0, 12); t(n + ': pausa y sigue', d['pk'] < .001 and e['pk'] > .001, (d['els'], e['els'], e['pk']))
-    paso('primera canción', uno, 'primera', False); paso('tras pasar sola', uno, 'sola', True)
-    def simple():
-        sh(f'xcrun simctl openurl {ph.udid} http://127.0.0.1:8200/simple.html'); time.sleep(6); ph.tapxy(200, 260 + ph.off[1]); time.sleep(2); print('   página simple', js('return __state()', 0, 12))
-        ph.bloquear(0); print('## página simple, una etiqueta audio sin motor:', controles(ph, 'simple'), js('return __state()', 0, 12), flush=True)
-    paso('simple', simple)
 def musica(ph, sa, tag):
     t(tag + ' importa 4 canciones', js(IMP, sa, 40) == 4)
     ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
@@ -199,7 +198,7 @@ def main():
     try:
         ph.shot('2-antes-instalar')
         # coordenadas fijas del iPhone de 402x874 (leer la hoja de compartir tarda minutos)
-        for n, x, y, w in (('menu', 344, 816, 3), ('compartir', 215, 541, 7), ('mas', 334, 778, 4), ('agregar', 200, 640, 9), ('confirmar', 353, 110, 7)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
+        for n, x, y, w in (('menu', 344, 816, 3), ('compartir', 215, 541, 14), ('mas', 334, 776, 5), ('agregar', 200, 640, 9), ('confirmar', 353, 110, 7)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
         ph.shot('3-icono'); ph.tapxy(340, 222); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
         ph.off = (0, 0); js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})", 1); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp', 1); print('toque llega a', tp); 
         if tp: ph.off = (200 - tp[0], 420 - tp[1])

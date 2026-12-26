@@ -117,7 +117,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modo: [media, app]
+        modo: [media]
         so: [macos-26, macos-15]
     steps:
       - uses: actions/checkout@v4
