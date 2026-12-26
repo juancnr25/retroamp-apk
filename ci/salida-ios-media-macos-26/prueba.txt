@@ -1,32 +1,56 @@
 sistemas {'iOS-26-4': 11, 'iOS-26-5': 11, 'iOS-26-2': 11}
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-5
-Appium listo 287 s
+Appium listo 242 s
 OK    abre en Safari 
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50922)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51221)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
 página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios ready', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1', True, True]
 cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
 toque 200,420 llega a [200, 358]
 OK    importa 
-## platina A, primera canción: ['Not Playing, Prueba 4, Tema 4', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado s45.3 p0.0 running pk 0.542
-     tras encender la pantalla p0.0 s5.6 running pk 0.857
-## pasó sola a B (A recién terminada): [] | bloqueado p0.0 s41.9 running pk 0.447
-## en B, con A ya cargada con la próxima: ERROR {"value":{"error":"unknown error","message":"Error Domain=com.facebook.WebDriverAgent Code=1 \"Timed out while waiting until the screen gets locked\" UserInfo={NSLocalizedDescription=Timed out while waiting until the screen gets locked}","stacktrace":"ProxyRequestError: Request failed with status co
-## en B, A vacía: ['Not Playing, Prueba 1, Tema 1', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
-     tras encender la pantalla p0.0 s0.0 running pk 0
-     la reanudé
-## A vacía, sin seekto: ['Not Playing, Prueba 1, Tema 1', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
-     la reanudé
-## A vacía, manejadores puestos de nuevo: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
-     la reanudé
-## A vacía, sin stop: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
-     la reanudé
-## A vacía, seekbackward y seekforward en null: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
-     la reanudé
-## A vacía, sin setPositionState: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
-     la reanudé
-## etiqueta simple, motor sin platinas: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s14.5 running pk 0.408
-     tras encender la pantalla p0.0 s53.9 running pk 0.454
-## etiqueta simple, motor suspendido: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p2.9 p0.0 running pk 0
-     la reanudé
-## etiqueta simple, motor suspendido, sin seekto: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p2.9 p0.0 running pk 0
-     la reanudé
-2 bien 0 mal []
+## primera ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Pause', 'Next Track', 'Playback Destination']
+OK    primera: anterior y siguiente 
