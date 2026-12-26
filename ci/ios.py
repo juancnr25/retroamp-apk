@@ -81,7 +81,7 @@ def wait_sa(sa, tmo=60):
 
 CT = "const m=await import('./js/player.js');"
 def controles(ph, n):
-    ph.ex('mobile: pressButton', name='home'); time.sleep(1.5); ph.shot(n)
+    ph.shot(n)
     import re
     x = ph.w('GET', '/source'); open(f'{OUT}/arbol-{n}.xml', 'w').write(x); r = []
     for m in re.finditer(r'<(XCUIElementType\w+) ([^>]*)', x):
@@ -109,7 +109,9 @@ def media(ph):
     for i, (n, c) in enumerate(MEDIA):
         try:
             js("const m=await import('./js/player.js');" + W + " if(!E.el.paused&&E.el.duration-E.el.currentTime<35) m.seekTo(1); " + c, 0, 30); time.sleep(1.5); s = js(S)
-            ph.ex('mobile: lock'); time.sleep(2.5); r = controles(ph, f'm{i}'); print(f'## {n}:', r, '| estado', s['els'], s['ctx'], 'pk', s['pk'], js("return [navigator.mediaSession.playbackState,navigator.audioSession.type,__jc.engine.ctx.state]", 0, 10), flush=True)
+            ph.ex('mobile: lock'); time.sleep(2.5); r = controles(ph, f'm{i}'); d = js(S, 0, 10); print(f'## {n}:', r, '| bloqueado', d['els'], d['ctx'], 'pk', d['pk'], flush=True)
+            if i in (0, 3, 9): ph.ex('mobile: pressButton', name='home'); time.sleep(2.5); ph.shot(f'm{i}b'); d = js(S, 0, 10); print('     tras encender la pantalla', d['els'], d['ctx'], 'pk', d['pk'], flush=True)
+            if d['pk'] < .001: js("const m=await import('./js/player.js'); if(!m.isPlaying()) m.togglePlay()", 0, 10); print('     la reanudé')
         except Exception as e: print(f'## {n}: ERROR', str(e)[:300], flush=True)
         try: ph.ex('mobile: unlock'); time.sleep(1.5)
         except Exception as e: print('unlock', str(e)[:200])
@@ -200,10 +202,13 @@ def main():
         for corr in (0, 62, 30):
             if not hoja("label == 'Add' AND type == 'XCUIElementTypeButton'", 'confirmar', corr): break
         ph.shot('2-inicio')
-        ph.ex('mobile: pressButton', name='home'); time.sleep(2)
-        for k in range(4):
-            if ph.find("type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"): break
-            ph.ex('mobile: swipe', direction='left'); time.sleep(1.2)
+        ico = "type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"
+        for k in range(5):
+            e = ph.find(ico)
+            if e:
+                q = ph.rect(e[0]); print('   ícono', q)
+                if 0 <= q['x'] < 390: break
+            ph.ex('mobile: swipe', direction='left' if not e or q['x'] >= 390 else 'right'); time.sleep(1.5)
         ph.shot('3-icono'); ph.tapel("type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'", 'icono'); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
         ph.off = (0, 0); js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})", 1); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp', 1); print('toque llega a', tp); 
         if tp: ph.off = (200 - tp[0], 420 - tp[1])

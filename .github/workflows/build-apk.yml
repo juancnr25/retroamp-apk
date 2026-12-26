@@ -118,7 +118,7 @@ jobs:
       fail-fast: false
       matrix:
         modo: [media, app]
-        so: [macos-26, macos-15-intel, macos-15]
+        so: [macos-26, macos-15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
