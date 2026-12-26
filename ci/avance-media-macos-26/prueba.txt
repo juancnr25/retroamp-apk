@@ -10,3 +10,12 @@ OK    importa
      tras encender la pantalla p0.0 s5.6 running pk 0.857
 ## pasó sola a B (A recién terminada): [] | bloqueado p0.0 s41.9 running pk 0.447
 ## en B, con A ya cargada con la próxima: ERROR {"value":{"error":"unknown error","message":"Error Domain=com.facebook.WebDriverAgent Code=1 \"Timed out while waiting until the screen gets locked\" UserInfo={NSLocalizedDescription=Timed out while waiting until the screen gets locked}","stacktrace":"ProxyRequestError: Request failed with status co
+## en B, A vacía: ['Not Playing, Prueba 1, Tema 1', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
+     tras encender la pantalla p0.0 s0.0 running pk 0
+     la reanudé
+## A vacía, sin seekto: ['Not Playing, Prueba 1, Tema 1', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
+     la reanudé
+## A vacía, manejadores puestos de nuevo: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
+     la reanudé
+## A vacía, sin stop: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s0.0 running pk 0
+     la reanudé
