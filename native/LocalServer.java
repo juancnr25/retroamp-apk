@@ -23,10 +23,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Servidor HTTP mínimo en 127.0.0.1 para el reproductor de video.
+ * Servidor HTTP mínimo en 127.0.0.1 para la música del teléfono, las carátulas y el video.
  * El reproductor de Android maneja mejor un servidor real (Range, 206, reconexiones) que las respuestas
  * interceptadas del WebView. Sirve:
- *   /media?k=CLAVE&uri=content://...   videos descargados
+ *   /media?k=CLAVE&uri=content://...   música del teléfono y videos descargados
+ *   /art?k=CLAVE&uri=content://...&s=TAMAÑO&v=VERSIÓN   carátula de una canción
  *   /yt?k=CLAVE&u=URL&ua=..&mime=..&clen=..   video y audio de YouTube por tramos
  * La clave aleatoria impide que otras apps del teléfono usen el servidor.
  */
@@ -106,10 +107,31 @@ public final class LocalServer {
             String range = headers.get("range");
             if ("/media".equals(path)) serveMedia(out, query.get("uri"), range, head);
             else if ("/yt".equals(path)) serveYt(out, query, range, head);
+            else if ("/art".equals(path)) serveArt(out, query, head);
             else sendError(out, 404, "ruta desconocida");
         } catch (Exception ignored) {
             // El reproductor corta conexiones al adelantar: no es un error
         }
+    }
+
+    private static void serveArt(OutputStream out, Map<String, String> q, boolean head) throws IOException {
+        String uri = q.get("uri");
+        if (uri == null || !uri.startsWith("content://media/")) { sendError(out, 400, "falta uri"); return; }
+        int size = 256;
+        try { size = Integer.parseInt(q.containsKey("s") ? q.get("s") : "256"); } catch (NumberFormatException ignored) {}
+        byte[] img = ArtLoader.jpeg(app, uri, q.containsKey("v") ? q.get("v") : "", size);
+        if (img == null) { sendError(out, 404, "sin carátula"); return; }
+        String h = "HTTP/1.1 200 OK\r\nContent-Type: image/jpeg\r\nContent-Length: " + img.length
+            + "\r\nCache-Control: max-age=604800\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
+        out.write(h.getBytes(StandardCharsets.ISO_8859_1));
+        if (!head) out.write(img);
+        out.flush();
+    }
+
+    private static String mimeOf(Uri uri) {
+        String t = null;
+        try { if ("content".equals(uri.getScheme())) t = app.getContentResolver().getType(uri); } catch (Exception ignored) {}
+        return t == null || t.isEmpty() || "application/octet-stream".equals(t) ? "video/mp4" : t;
     }
 
     private static void serveMedia(OutputStream out, String uriStr, String range, boolean head) throws IOException {
@@ -117,6 +139,7 @@ public final class LocalServer {
         long total;
         FileInputStream fis;
         Uri uri = Uri.parse(uriStr);
+        String mime = mimeOf(uri);
         try {
             if ("file".equals(uri.getScheme())) {
                 File f = new File(uri.getPath());
@@ -124,7 +147,7 @@ public final class LocalServer {
                 fis = new FileInputStream(f);
             } else {
                 AssetFileDescriptor afd = app.getContentResolver().openAssetFileDescriptor(uri, "r");
-                if (afd == null) { sendError(out, 404, "video no encontrado"); return; }
+                if (afd == null) { sendError(out, 404, "archivo no encontrado"); return; }
                 total = afd.getLength();
                 if (total < 0) total = afd.getParcelFileDescriptor().getStatSize();
                 // Mantiene vivo el descriptor mientras se lee
@@ -138,15 +161,15 @@ public final class LocalServer {
                 if (afd.getStartOffset() > 0) fis.getChannel().position(afd.getStartOffset());
             }
         } catch (Exception e) {
-            sendError(out, 404, "no se pudo abrir el video: " + e.getMessage());
+            sendError(out, 404, "no se pudo abrir el archivo: " + e.getMessage());
             return;
         }
         try {
             long base = fis.getChannel().position();
             long[] r = parseRange(range, total);
-            if (r == null) { writeHead(out, 416, "Range Not Satisfiable", "video/mp4", 0, null, "bytes */" + total); return; }
+            if (r == null) { writeHead(out, 416, "Range Not Satisfiable", mime, 0, null, "bytes */" + total); return; }
             if (r[0] > 0) fis.getChannel().position(base + r[0]);
-            sendBody(out, range != null, total, r[0], r[1], "video/mp4", fis, head);
+            sendBody(out, range != null, total, r[0], r[1], mime, fis, head);
         } finally {
             try { fis.close(); } catch (IOException ignored) {}
         }

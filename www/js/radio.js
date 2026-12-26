@@ -1,4 +1,4 @@
-// RetroAmp · Radios en vivo del Perú
+// JcMUsiC · Radios en vivo del Perú
 // Fuente de la lista: directorio comunitario Radio Browser + lista propia de emisoras peruanas con
 // identificadores estables de Mediastream (los enlaces del directorio a veces traen sesiones vencidas).
 const MIRRORS = [

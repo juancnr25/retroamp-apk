@@ -1,4 +1,4 @@
-// RetroAmp · Lectura de etiquetas (ID3v2 en MP3, Vorbis comment en FLAC/OGG) y duración
+// JcMUsiC · Lectura de etiquetas (ID3v2 en MP3, Vorbis comment en FLAC/OGG) y duración
 const dec = (enc, bytes) => {
   try {
     if (enc === 0) return new TextDecoder('latin1').decode(bytes);

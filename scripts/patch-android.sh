@@ -21,7 +21,7 @@ sed -i -E "s/minSdkVersion = [0-9]+/minSdkVersion = 24/" android/variables.gradl
 rm -rf "$RES/mipmap-anydpi-v26"
 for d in android-res/*/; do d="${d%/}"
   mkdir -p "$RES/$(basename "$d")"
-  cp "$d"/*.png "$RES/$(basename "$d")/"
+  cp "$d"/* "$RES/$(basename "$d")/"
 done
 
 python3 - "$MANIFEST" <<'PY'

@@ -1,4 +1,4 @@
-// RetroAmp · Decodificador universal (ffmpeg.wasm bajo demanda)
+// JcMUsiC · Decodificador universal (ffmpeg.wasm bajo demanda)
 // El núcleo (~31 MB) se descarga solo la primera vez y queda guardado en Cache Storage.
 const CORE_VERSION = '0.12.10';
 const CDNS = [

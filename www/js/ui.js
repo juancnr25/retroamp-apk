@@ -45,6 +45,22 @@ const P = {
   exitfs: '<path d="M9 4v3.5A1.5 1.5 0 0 1 7.5 9H4M20 9h-3.5A1.5 1.5 0 0 1 15 7.5V4M15 20v-3.5a1.5 1.5 0 0 1 1.5-1.5H20M4 15h3.5A1.5 1.5 0 0 1 9 16.5V20"/>',
   rew10: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/><text x="12" y="15.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">10</text>',
   fwd10: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/><text x="12" y="15.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">10</text>',
+  home: '<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15V14.5H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>',
+  library: '<path d="M4.5 4.5v15M8.5 4.5v15"/><path d="m12.6 5.4 2.9-.8 4 14.6-2.9.8z"/>',
+  heart: '<path d="M12 20 10.9 19C6.2 14.7 3.5 12.2 3.5 9A4.5 4.5 0 0 1 8 4.5c1.5 0 3 .7 4 1.9 1-1.2 2.5-1.9 4-1.9A4.5 4.5 0 0 1 20.5 9c0 3.2-2.7 5.7-7.4 10z"/>',
+  hearton: '<path d="M12 20 10.9 19C6.2 14.7 3.5 12.2 3.5 9A4.5 4.5 0 0 1 8 4.5c1.5 0 3 .7 4 1.9 1-1.2 2.5-1.9 4-1.9A4.5 4.5 0 0 1 20.5 9c0 3.2-2.7 5.7-7.4 10z" fill="currentColor"/>',
+  queue: '<path d="M4 6.5h16M4 11.5h16M4 16.5h9"/><path d="M16.5 14.2v5l4-2.5z" fill="currentColor" stroke="none"/>',
+  playnext: '<path d="M4 6.5h16M4 17.5h8M4 12h8"/><path d="M15.5 13.2v6l5-3z" fill="currentColor" stroke="none"/>',
+  lyrics: '<path d="M4 6.5h10M4 11h7M4 15.5h5"/><path d="M14.5 17.5V9.2l5-1.2v2.6l-5 1.2"/><circle cx="12.7" cy="17.5" r="1.8"/>',
+  down: '<path d="m5 9 7 7 7-7"/>',
+  drag: '<path d="M5 9h14M5 15h14"/>',
+  person: '<circle cx="12" cy="8.2" r="3.7"/><path d="M5 19.5c.7-3.6 3.5-5.5 7-5.5s6.3 1.9 7 5.5"/>',
+  disc: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+  flame: '<path d="M12 3.5c.5 3-3.8 5-4.7 8.6A5.4 5.4 0 0 0 12 20.5a5.4 5.4 0 0 0 5-7.3c-.5-1.5-1.6-2.3-1.7-3.7-1 .5-1.5 1.3-1.6 2.3-.900-2-.4-5-1.7-8.3z"/>',
+  speed: '<path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 14 3.8-4.8"/><circle cx="12" cy="14" r="1.3" fill="currentColor" stroke="none"/>',
+  select: '<path d="m4 7 1.800 1.800L9 5.500M4 16l1.800 1.800L9 14.500M12.500 7.500H20M12.500 16.500H20"/>',
+  image: '<rect x="4" y="4.5" width="16" height="15" rx="2.5"/><circle cx="9" cy="9.7" r="1.6"/><path d="m5 17 4.5-4 3 2.5 3-3 4 4"/>',
   live: '<circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/>',
 };
 
@@ -119,7 +135,7 @@ export class Slider {
     el.addEventListener('pointerdown', e => {
       if (e.button > 0) return;
       const now = Date.now();
-      if (now - lastTap < 320) { this.set(o.def, true); o.onCommit(this.v); lastTap = 0; return; }
+      if (!o.noTap && now - lastTap < 320) { this.set(o.def, true); o.onCommit(this.v); lastTap = 0; return; }
       lastTap = now;
       id = e.pointerId; sx = e.clientX; sy = e.clientY; sv = this.v; active = false; moved = false;
       const r = el.getBoundingClientRect();
@@ -168,42 +184,80 @@ export class Slider {
   }
 }
 
-/* ---------- Hojas inferiores con soporte del botón Atrás ---------- */
+/* ---------- Capas: hojas, reproductor y páginas internas comparten el botón Atrás ---------- */
+// En la APK el botón Atrás llega por __jcBack; en el navegador, por el historial.
 const stack = [];
-let ignorePop = 0;
+const USE_HISTORY = !(window.Capacitor?.isNativePlatform?.());
+let ignorePop = 0, backN = 0;
+export function pushLayer(id, close) {
+  if (stack.some(l => l.id === id)) return;
+  const l = { id, close, pushed: false, timer: 0 };
+  stack.push(l);
+  if (!USE_HISTORY) return;
+  const push = () => { l.timer = 0; try { history.pushState({ layer: stack.length }, ''); l.pushed = true; } catch {} };
+  if (ignorePop > 0 || backN > 0) l.timer = setTimeout(push, 90); else push();
+}
+export function popLayer(id = null, fromPop = false) {
+  const i = id === null ? stack.length - 1 : stack.findIndex(l => l.id === id);
+  if (i < 0) return false;
+  const [l] = stack.splice(i, 1);
+  clearTimeout(l.timer);
+  if (l.pushed && !fromPop) {
+    // Varias capas cerradas a la vez retroceden juntas
+    if (++backN === 1) queueMicrotask(() => { const n = backN; backN = 0; ignorePop++; history.go(-n); setTimeout(() => { ignorePop = 0; }, 600); });
+  }
+  l.close();
+  return true;
+}
+export const hasLayer = id => stack.some(l => l.id === id);
+export const layerCount = () => stack.length;
+window.addEventListener('popstate', () => { if (ignorePop > 0) { ignorePop--; return; } popLayer(null, true); });
+
+/* ---------- Hojas inferiores ---------- */
 export function openSheet(el, onClose) {
-  if (stack.some(s => s.el === el)) return;
+  if (hasLayer(el)) return;
   el.hidden = false;
   requestAnimationFrame(() => el.classList.add('open'));
-  stack.push({ el, onClose });
-  const push = () => { try { history.pushState({ sheet: stack.length }, ''); } catch {} };
-  if (ignorePop > 0) setTimeout(push, 90); else push();
   document.documentElement.classList.add('sheet-open');
+  pushLayer(el, () => {
+    el.classList.remove('open');
+    setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, 260);
+    if (!stack.some(l => l.id instanceof Element && l.id.classList.contains('sheet'))) document.documentElement.classList.remove('sheet-open');
+    if (onClose) onClose();
+  });
 }
-export function closeSheet(el, fromPop = false) {
-  const i = el ? stack.findIndex(s => s.el === el) : stack.length - 1;
-  if (i < 0) return;
-  const [s] = stack.splice(i, 1);
-  s.el.classList.remove('open');
-  setTimeout(() => { if (!s.el.classList.contains('open')) s.el.hidden = true; }, 260);
-  if (!stack.length) document.documentElement.classList.remove('sheet-open');
-  if (!fromPop) { ignorePop++; try { history.back(); } catch { ignorePop--; } }
-  if (s.onClose) s.onClose();
-}
-export function topSheet() { return stack.length ? stack[stack.length - 1].el : null; }
-window.addEventListener('popstate', () => { if (ignorePop > 0) { ignorePop--; return; } if (stack.length) closeSheet(null, true); });
+export function closeSheet(el) { popLayer(el); }
 export function wireSheet(el) {
   el.addEventListener('click', e => {
     if (e.target === el || e.target.closest('[data-close]')) closeSheet(el);
   });
-  // Arrastrar la manija hacia abajo cierra
   const handle = el.querySelector('.grab');
   const panel = el.querySelector('.panel');
-  if (handle && panel) {
-    let y0 = null, dy = 0;
-    handle.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; handle.setPointerCapture(e.pointerId); panel.style.transition = 'none'; });
-    handle.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = `translateY(${dy}px)`; });
-    const up = () => { if (y0 === null) return; panel.style.transition = ''; panel.style.transform = ''; if (dy > 90) closeSheet(el); y0 = null; };
+  if (handle && panel) dragToClose(handle, panel, () => closeSheet(el));
+}
+// Arrastrar hacia abajo cierra (hojas y reproductor)
+export function dragToClose(handle, panel, onClose, limit = 90) {
+  {
+    let y0 = null, x0 = 0, dy = 0, on = false;
+    handle.addEventListener('pointerdown', e => { if (e.target.closest('.sl, input')) return; y0 = e.clientY; x0 = e.clientX; dy = 0; on = false; });
+    handle.addEventListener('pointermove', e => {
+      if (y0 === null) return;
+      const d = e.clientY - y0;
+      if (!on) {
+        if (Math.abs(e.clientX - x0) > 14 && Math.abs(e.clientX - x0) > d) { y0 = null; return; }
+        if (d < 8) return;
+        on = true; handle.setPointerCapture(e.pointerId); panel.style.transition = 'none';
+      }
+      dy = Math.max(0, d);
+      panel.style.transform = `translateY(${dy}px)`;
+    });
+    const up = () => {
+      if (y0 === null) return;
+      y0 = null;
+      if (!on) return;
+      panel.style.transition = ''; panel.style.transform = '';
+      if (dy > limit) onClose();
+    };
     handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
   }
 }
@@ -237,12 +291,11 @@ export function drawSevenSeg(canvas, text, colors) {
   const g = canvas.getContext('2d');
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, cw, ch);
-  const h = ch * 0.86, y = (ch - h) / 2;
-  const dw = h * 0.5, t = h * 0.12, sp = h * 0.16, colon = h * 0.26;
   const chars = [...text];
-  let total = 0;
-  for (const c of chars) total += c === ':' ? colon : dw + sp;
-  let x = cw - total + sp;
+  const units = chars.reduce((a, c) => a + (c === ':' ? 0.26 : 0.66), 0) - 0.16 + 0.1;   // ancho en alturas de dígito, con la inclinación
+  const h = Math.min(ch * 0.84, (cw - 6) / units), y = (ch - h) / 2;
+  const dw = h * 0.5, t = h * 0.12, sp = h * 0.16, colon = h * 0.26;
+  let x = 3 + h * 0.05;
   for (const c of chars) {
     if (c === ':') {
       const r = t * 0.55;

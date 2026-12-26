@@ -17,7 +17,12 @@ import java.util.List;
 import java.util.Locale;
 import android.content.ContentUris;
 import android.content.Context;
+import android.content.BroadcastReceiver;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.media.AudioManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
@@ -50,9 +55,29 @@ public class RetroNativePlugin extends Plugin {
 
     private boolean askedNotifications = false;
 
+    // Audífonos desconectados: pausa la música (o el video) en vez de sonar por el parlante
+    private final BroadcastReceiver noisy = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) { mediaEvent("pause", 0); }
+    };
+    private boolean noisyOn = false;
+    private String artLoaded = null;
+
+    private void mediaEvent(String action, long value) {
+        JSObject o = new JSObject();
+        o.put("action", action);
+        o.put("value", value);
+        notifyListeners("media", o);
+    }
+
     @Override
     public void load() {
         super.load();
+        PlaybackService.actions = this::mediaEvent;
+        try {
+            getContext().registerReceiver(noisy, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
+            noisyOn = true;
+        } catch (Exception ignored) {}
         // Servidor interno del reproductor de video (127.0.0.1 con clave aleatoria)
         try { LocalServer.start(getContext()); } catch (Exception ignored) {}
         // Motor yt-dlp + QuickJS: se prepara en segundo plano al abrir la app
@@ -146,7 +171,10 @@ public class RetroNativePlugin extends Plugin {
                     MediaStore.Audio.Media.MIME_TYPE,
                     MediaStore.Audio.Media.SIZE,
                     MediaStore.Audio.Media.DISPLAY_NAME,
-                    MediaStore.Audio.Media.DATE_ADDED
+                    MediaStore.Audio.Media.DATE_ADDED,
+                    MediaStore.Audio.Media.DATE_MODIFIED,
+                    MediaStore.Audio.Media.TRACK,
+                    MediaStore.Audio.Media.DATA
                 };
                 String selection = MediaStore.Audio.Media.IS_MUSIC + " != 0 OR " + MediaStore.Audio.Media.DURATION + " >= 30000";
                 c = getContext().getContentResolver().query(collection, projection, selection, null, MediaStore.Audio.Media.TITLE + " ASC");
@@ -160,6 +188,9 @@ public class RetroNativePlugin extends Plugin {
                     int iSize = c.getColumnIndexOrThrow(MediaStore.Audio.Media.SIZE);
                     int iName = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DISPLAY_NAME);
                     int iAdded = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED);
+                    int iMod = c.getColumnIndex(MediaStore.Audio.Media.DATE_MODIFIED);
+                    int iTrack = c.getColumnIndex(MediaStore.Audio.Media.TRACK);
+                    int iPath = c.getColumnIndex(MediaStore.Audio.Media.DATA);
                     while (c.moveToNext()) {
                         long id = c.getLong(iId);
                         Uri uri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id);
@@ -174,6 +205,9 @@ public class RetroNativePlugin extends Plugin {
                         o.put("size", c.getLong(iSize));
                         o.put("name", c.getString(iName));
                         o.put("dateAdded", c.getLong(iAdded));
+                        if (iMod >= 0) o.put("mod", c.getLong(iMod));
+                        if (iTrack >= 0) o.put("track", c.getInt(iTrack));
+                        if (iPath >= 0) o.put("path", c.getString(iPath));
                         list.put(o);
                     }
                 }
@@ -204,20 +238,81 @@ public class RetroNativePlugin extends Plugin {
     }
 
     private void doStartService(PluginCall call) {
-        String title = call.getString("title", "JcMUsiC");
         Context ctx = getContext();
         Intent i = new Intent(ctx, PlaybackService.class);
-        i.putExtra("title", title);
         try {
-            if (PlaybackService.running) {
-                ctx.startService(i);
-            } else {
-                ContextCompat.startForegroundService(ctx, i);
-            }
+            if (PlaybackService.running) PlaybackService.refresh();
+            else ContextCompat.startForegroundService(ctx, i);
             call.resolve();
         } catch (Exception e) {
             call.reject("No se pudo iniciar el servicio: " + e.getMessage());
         }
+    }
+
+    /**
+     * Actualiza la notificación y la sesión multimedia: título, artista, carátula, avance y botones.
+     * Si el servicio no está en marcha solo guarda los datos; lo arranca startService.
+     */
+    @PluginMethod
+    public void media(PluginCall call) {
+        PlaybackService.Now prev = PlaybackService.now;
+        PlaybackService.Now n = new PlaybackService.Now();
+        n.title = call.getString("title", "JcMUsiC");
+        n.artist = call.getString("artist", "");
+        n.album = call.getString("album", "");
+        n.playing = Boolean.TRUE.equals(call.getBoolean("playing", false));
+        n.live = Boolean.TRUE.equals(call.getBoolean("live", false));
+        n.fav = Boolean.TRUE.equals(call.getBoolean("fav", false));
+        n.canFav = Boolean.TRUE.equals(call.getBoolean("canFav", false));
+        n.duration = Math.round(call.getDouble("duration", -1.0));
+        n.position = Math.round(call.getDouble("position", 0.0));
+        n.speed = call.getFloat("speed", 1f);
+        final String key = call.getString("artKey", "");
+        final String art = call.getString("art", "");
+        final boolean same = key != null && key.equals(artLoaded);
+        n.art = same ? prev.art : null;
+        PlaybackService.now = n;
+        PlaybackService.refresh();
+        call.resolve();
+        if (same || key == null) return;
+        artLoaded = key;
+        if (art == null || art.isEmpty()) return;
+        new Thread(() -> {
+            Bitmap b = ArtLoader.bitmap(getContext(), art, 512);
+            if (b != null && key.equals(artLoaded)) {
+                PlaybackService.now.art = b;
+                PlaybackService.refresh();
+            }
+        }, "jcmusic-art").start();
+    }
+
+    /** Barras del sistema (estado y navegación) del mismo color que la app. */
+    @PluginMethod
+    public void bars(PluginCall call) {
+        final String hex = call.getString("color", "#0e0f13");
+        final boolean light = Boolean.TRUE.equals(call.getBoolean("light", false));
+        final Activity act = getActivity();
+        if (act == null) { call.resolve(); return; }
+        getContext().getSharedPreferences("jcmusic", Context.MODE_PRIVATE).edit().putString("bar", hex).putBoolean("barLight", light).apply();
+        act.runOnUiThread(() -> {
+            paintBars(act, hex, light);
+            call.resolve();
+        });
+    }
+
+    static void paintBars(Activity act, String hex, boolean light) {
+        try {
+            int color = Color.parseColor(hex);
+            Window w = act.getWindow();
+            w.setStatusBarColor(color);
+            w.setNavigationBarColor(color);
+            if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);
+            if (Build.VERSION.SDK_INT >= 28) w.setNavigationBarDividerColor(color);
+            w.getDecorView().setBackgroundColor(color);
+            WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, w.getDecorView());
+            c.setAppearanceLightStatusBars(light);
+            c.setAppearanceLightNavigationBars(light);
+        } catch (Exception ignored) {}
     }
 
     /** Título de la canción que suena en la radio actual (metadatos ICY). */
@@ -383,6 +478,12 @@ public class RetroNativePlugin extends Plugin {
 
     @Override
     protected void handleOnDestroy() {
+        PlaybackService.actions = null;
+        if (noisyOn) {
+            try { getContext().unregisterReceiver(noisy); } catch (Exception ignored) {}
+            noisyOn = false;
+        }
+        getContext().stopService(new Intent(getContext(), PlaybackService.class));
         if (tts != null) {
             try { tts.shutdown(); } catch (Exception ignored) {}
             tts = null;

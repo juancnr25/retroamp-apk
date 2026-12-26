@@ -1,15 +1,50 @@
-# JcMUsiC 2.1 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
+# JcMUsiC 3.0 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
 
-Música con ecualizador, radios y videos de YouTube sin anuncios, con subtítulos, doblaje al español latino y descargas.
+Reproductor de música con ecualizador, radios del Perú y videos de YouTube sin anuncios, con subtítulos, doblaje al español latino y descargas.
 
 **Descarga directa de la última APK:** https://github.com/juancnr25/retroamp-apk/releases/latest/download/JcMUsiC.apk
 **PWA:** https://juancnr25.github.io/retroamp-apk/
+
+## Novedades de la 3.0
+
+Se instala encima de la 2.3 y conserva canciones, listas, radios, videos, ecualizador y la canción que tenías a medias.
+
+### Interfaz
+
+- Cuatro secciones abajo: **Inicio, Biblioteca, Radio y YouTube**. El reproductor queda como una barra y se abre a pantalla completa al tocarlo. Se cierra deslizando hacia abajo.
+- **Inicio** con lo escuchado hace poco, lo más repetido, tus artistas, tus radios y lo recién agregado.
+- **Biblioteca** por canciones, artistas, álbumes, listas, carpetas, YouTube, videos y radios. Ordena también por más escuchadas.
+- **Reproductor** con carátula, espectro o letra. Sin carátula muestra un disco que gira mientras suena. El fondo toma el color de la carátula.
+- **Lupa** que busca en canciones, artistas, álbumes, listas y radios, y salta a YouTube.
+- Mantén presionada una canción para elegir varias.
+- Títulos limpios: separa "Artista - Tema (Official Video)" y descarta etiquetas de programas de descarga. **Editar** en el menú de cada canción corrige lo que falte. El archivo del teléfono no se modifica.
+- Las barras del sistema toman el color de la app.
+
+### Reproducción
+
+- La música del teléfono empieza al instante: se lee por tramos desde el servidor interno y ya no se copia entera a la memoria.
+- Paso de una canción a otra sin silencio, o con fundido de 2 a 10 segundos (Ajustes, Música).
+- **Volumen parejo**: mide la sonoridad de cada canción y la acerca a -13 LUFS (entre -9 y +6 dB). Se apaga en Sonido, Efectos.
+- **Cola** visible: reproducir a continuación, ordenar arrastrando, quitar con deshacer y guardar como lista.
+- Favoritas, historial, velocidad de 0,75x a 2x y apagado al terminar la canción.
+- Una canción dañada ya no corta la música: avisa y sigue la próxima.
+- Letras sincronizadas de LRCLIB y carátulas de MusicBrainz y Cover Art Archive. La app envía a esos servicios el título y el artista de la canción que suena. Se apaga en Ajustes, Música.
+
+### Android
+
+- Controles en la notificación, la pantalla de bloqueo, los audífonos Bluetooth y el auto: anterior, pausa, siguiente, avance y favorita (`PlaybackService.java`, con `MediaSession`).
+- La música y el video se pausan al desconectar los audífonos.
+- Carátulas leídas de los archivos y guardadas en caché (`ArtLoader.java`, ruta `/art` de `LocalServer.java`).
+
+### Código
+
+`app.js` pasó de 2138 líneas a módulos: `core` (base), `library` (biblioteca), `player` (reproducción), `engine` (audio), `pages` y `views` (páginas), `now` (reproductor), `sound`, `online` (radio y YouTube), `settings`, `art` y `lyrics`. Las listas dibujan solo las filas visibles.
 
 ## Novedades de la 2.1
 
 - **Arreglo: los videos descargados se quedaban cargando.** El reproductor recibía el archivo por intercepción del WebView y nunca llegaba a leerlo. Ahora la app levanta un servidor interno en `127.0.0.1` protegido con clave aleatoria (`LocalServer.java`) que entrega videos guardados y video de YouTube con soporte completo de saltos. Si ese servidor falla, la app usa el método anterior sola, y si ambos fallan muestra el error exacto en pantalla.
 - **Inicio de YouTube.** La pestaña YouTube abre un feed "Para ti" con Música, Ciencia, Tecnología, IA y Terror. Música incluye artistas de tu biblioteca. El feed aprende: lo que miras o escuchas sube ese tema, y **No me interesa** (menú ⋯) lo oculta. Con el lápiz agregas temas propios, ocultas los que no quieres o reinicias lo aprendido. Las recomendaciones se renuevan cada 3 horas o al tocar actualizar.
-- **Panel arrastrable.** Arrastra la barrita sobre las pestañas hacia arriba: la lista cubre el reproductor hasta donde la sueltes y la app recuerda esa altura. Un toque la sube o la baja del todo.
+- **Panel arrastrable** (reemplazado en la 3.0 por el reproductor a pantalla completa). Arrastra la barrita sobre las pestañas hacia arriba: la lista cubre el reproductor hasta donde la sueltes y la app recuerda esa altura. Un toque la sube o la baja del todo.
 
 ## Novedades de la 2.0
 

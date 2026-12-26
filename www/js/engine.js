@@ -1,4 +1,6 @@
-// RetroAmp · Motor de audio (Web Audio API, procesamiento en coma flotante 32 bits)
+// JcMUsiC · Motor de audio (Web Audio API, procesamiento en coma flotante de 32 bits)
+// Dos platinas (A y B) entran a la misma cadena: permiten pasar de una canción a otra sin silencio o con fundido.
+//   platina → medidor de sonoridad → nivelador → fundido → [preamp → ecualizador → efectos → limitador] → volumen
 export const EQ_FREQS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
 export const EQ_LABELS = ['60', '170', '310', '600', '1K', '3K', '6K', '12K', '14K', '16K'];
 
@@ -26,20 +28,24 @@ export const PRESETS = {
 export const DEFAULT_DSP = {
   eqOn: true, autoHeadroom: true, preamp: 0, eq: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], preset: 'Normal',
   bass: 0, treble: 0, loudness: false, width: 1, reverbMix: 0, reverbSize: 2.2,
-  limiter: true, balance: 0, volume: 0.8, pure: false,
+  limiter: true, balance: 0, volume: 0.8, pure: false, level: true,
 };
+
+const LEVEL_TARGET = -13;   // sonoridad objetivo aproximada (LUFS)
 
 const dbToGain = db => Math.pow(10, db / 20);
 
 export class AudioEngine {
-  constructor(el) {
-    this.el = el;
+  constructor(els) {
+    this.els = els;
+    this.active = 0;      // platina que suena
     this.ctx = null;
     this.s = structuredClone(DEFAULT_DSP);
     this._irSize = null;
   }
 
   get ready() { return !!this.ctx; }
+  get el() { return this.els[this.active]; }
 
   init() {
     if (this.ctx) return this.ctx;
@@ -47,7 +53,20 @@ export class AudioEngine {
     const c = this.ctx = new AC({ latencyHint: 'playback' });
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
 
-    this.src = c.createMediaElementSource(this.el);
+    // Platinas: cada una con su medidor, su nivelador y su fundido
+    this.bus = c.createGain();
+    this.decks = this.els.map((el, i) => {
+      const src = c.createMediaElementSource(el);
+      const shelf = c.createBiquadFilter(); shelf.type = 'highshelf'; shelf.frequency.value = 1500; shelf.gain.value = 4;
+      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 60;
+      const meter = c.createAnalyser(); meter.fftSize = 8192; meter.smoothingTimeConstant = 0;
+      const level = c.createGain(), fade = c.createGain();
+      fade.gain.value = i === this.active ? 1 : 0;
+      src.connect(shelf); shelf.connect(hp); hp.connect(meter);
+      src.connect(level); level.connect(fade); fade.connect(this.bus);
+      return { src, meter, level, fade, sum: 0, n: 0, gainDb: 0 };
+    });
+    this._lvBuf = new Float32Array(8192);
 
     // Pre-amplificador: fuerza 2 canales (mono -> estéreo) para que el procesado M/S sea correcto
     this.preamp = c.createGain();
@@ -123,8 +142,60 @@ export class AudioEngine {
   async resume() { if (this.ctx && this.ctx.state !== 'running') { try { await this.ctx.resume(); } catch {} } }
 
   _disconnectAll() {
-    const nodes = [this.src, this.preamp, this.eq[this.eq.length - 1], this.loudHi, this.merge, this.revOut, this.pan, this.limiter, this.analyser, this.clipMeter];
+    const nodes = [this.bus, this.preamp, this.eq[this.eq.length - 1], this.loudHi, this.merge, this.revOut, this.pan, this.limiter, this.analyser, this.clipMeter];
     nodes.forEach(n => { try { n.disconnect(); } catch {} });
+  }
+
+  /* ---------- Platinas ---------- */
+  // Cambia de platina al instante (sin pausa entre canciones)
+  switchDeck(i) {
+    if (this.ctx) {
+      const t = this.ctx.currentTime;
+      this.decks.forEach((d, k) => { d.fade.gain.cancelScheduledValues(t); d.fade.gain.setValueAtTime(k === i ? 1 : 0, t); });
+    }
+    this.active = i;
+  }
+  // Fundido cruzado de igual potencia entre la platina actual y la otra
+  crossfade(to, sec) {
+    if (!this.ctx) { this.active = to; return; }
+    const t = this.ctx.currentTime + 0.02, n = 33;
+    const up = new Float32Array(n), down = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = i / (n - 1) * Math.PI / 2; up[i] = Math.sin(x); down[i] = Math.cos(x); }
+    const a = this.decks[this.active].fade.gain, b = this.decks[to].fade.gain;
+    a.cancelScheduledValues(0); b.cancelScheduledValues(0);
+    a.setValueCurveAtTime(down, t, sec); b.setValueCurveAtTime(up, t, sec);
+    this.active = to;
+  }
+
+  /* ---------- Volumen parejo ----------
+     Mide la sonoridad mientras suena y ajusta despacio la ganancia. Lo medido se guarda por canción:
+     la próxima vez arranca con el nivel correcto desde el primer segundo. */
+  setLevel(i, lufs) {
+    const d = this.decks && this.decks[i]; if (!d) return;
+    d.sum = 0; d.n = 0; d.known = Number.isFinite(lufs) ? lufs : null;
+    d.gainDb = this.s.level && !this.s.pure && d.known !== null ? this._levelGain(d.known) : 0;
+    const t = this.ctx.currentTime;
+    d.level.gain.cancelScheduledValues(t); d.level.gain.setValueAtTime(dbToGain(d.gainDb), t);
+  }
+  _levelGain(lufs) { return Math.max(-9, Math.min(6, LEVEL_TARGET - lufs)); }
+  // Se llama unas 3 veces por segundo mientras hay música. Devuelve la sonoridad medida si ya es confiable.
+  measure() {
+    if (!this.ctx) return null;
+    const d = this.decks[this.active];
+    if (!this.s.level || this.s.pure) { if (d.gainDb) { d.gainDb = 0; this._set(d.level.gain, 1, 0.4); } return null; }
+    const buf = this._lvBuf;
+    d.meter.getFloatTimeDomainData(buf);
+    let sq = 0;
+    for (let i = 0; i < buf.length; i++) sq += buf[i] * buf[i];
+    const ms = sq / buf.length;
+    if (ms > 1e-6) { d.sum += ms; d.n++; }          // ignora silencios
+    if (d.n < 6) return null;
+    const lufs = 2.3 + 10 * Math.log10(d.sum / d.n);
+    if (d.known === null || d.known === undefined) {
+      const g = this._levelGain(lufs);
+      if (Math.abs(g - d.gainDb) > 0.3) { d.gainDb = g; this._set(d.level.gain, dbToGain(g), d.n < 14 ? 0.8 : 2.5); }
+    }
+    return d.n > 90 ? Math.round(lufs * 10) / 10 : null;
   }
 
   key() {
@@ -159,12 +230,12 @@ export class AudioEngine {
     this._routeKey = this.key();
     if (s.pure) {
       // Modo puro: sin procesamiento salvo volumen y balance
-      this.src.connect(this.pan);
+      this.bus.connect(this.pan);
       this.pan.connect(this.analyser);
       this.analyser.connect(this.master);
       return;
     }
-    this.src.connect(this.preamp);
+    this.bus.connect(this.preamp);
     if (s.eqOn) { this.preamp.connect(this.eq[0]); this.eq[this.eq.length - 1].connect(this.bassF); }
     else this.preamp.connect(this.bassF);
     // Solo se conectan las etapas en uso: la reverb apagada no consume CPU
@@ -270,6 +341,11 @@ export class AudioEngine {
     if (keys.includes('reverbMix') || keys.includes('reverbSize')) this.applyReverb();
     if (keys.includes('balance')) this.applyBalance();
     if (keys.some(k => ['eqOn', 'limiter', 'pure', 'width', 'reverbMix'].includes(k))) this.reroute();
+    if (keys.includes('level') || keys.includes('pure')) {
+      const d = this.decks[this.active];
+      const g = this.s.level && !this.s.pure && Number.isFinite(d.known) ? this._levelGain(d.known) : 0;
+      d.gainDb = g; this._set(d.level.gain, dbToGain(g), 0.3);
+    }
   }
 
   setBand(i, db) { this.s.eq[i] = db; this.s.preset = ''; if (this.ctx) { this._set(this.eq[i].gain, db); this.applyGains(); } }
@@ -285,17 +361,4 @@ export class AudioEngine {
   }
 
   get sampleRate() { return this.ctx ? this.ctx.sampleRate : 0; }
-}
-
-// Curva de respuesta combinada para dibujar
-export function responseCurve(engine, freqs) {
-  if (!engine.ctx) return null;
-  const n = freqs.length;
-  const mag = new Float32Array(n), ph = new Float32Array(n), total = new Float32Array(n).fill(1);
-  const filters = [...(engine.s.eqOn ? engine.eq : []), engine.bassF, engine.trebF, engine.loudLo, engine.loudHi];
-  for (const f of filters) {
-    f.getFrequencyResponse(freqs, mag, ph);
-    for (let i = 0; i < n; i++) total[i] *= mag[i];
-  }
-  return total;
 }

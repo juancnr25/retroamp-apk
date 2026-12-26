@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JcMUsiC</title>
 <meta name="description" content="Reproductor de audio con ecualizador de 10 bandas, efectos y YouTube">
-<meta name="theme-color" content="#1a1d23">
+<meta name="theme-color" content="#14161b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,154 +18,154 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<audio id="audio" crossorigin="anonymous" preload="auto" playsinline></audio>
+<audio id="audioA" crossorigin="anonymous" preload="auto" playsinline></audio>
+<audio id="audioB" crossorigin="anonymous" preload="auto" playsinline></audio>
 
-<div class="shell" id="shell">
-  <header class="top">
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="3" height="8" rx="1"/><rect x="8" y="7" width="3" height="13" rx="1"/><rect x="13" y="4" width="3" height="16" rx="1"/><rect x="18" y="9" width="3" height="11" rx="1"/></svg>
-      <span>Jc<b>MUsiC</b></span>
-    </div>
-    <div class="top-actions">
-      <button class="ibtn" id="btnLock" data-icon="lock" aria-label="Bloquear controles" title="Bloquear controles"></button>
-      <button class="ibtn" id="btnTheme" data-icon="theme" aria-label="Cambiar fondo" title="Cambiar fondo"></button>
-      <button class="ibtn" id="btnSettings" data-icon="gear" aria-label="Ajustes" title="Ajustes"></button>
-    </div>
-  </header>
+<div class="app">
+  <main class="main">
+    <header class="bar">
+      <svg class="brand-mark" id="barMark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="3" height="8" rx="1"/><rect x="8" y="7" width="3" height="13" rx="1"/><rect x="13" y="4" width="3" height="16" rx="1"/><rect x="18" y="9" width="3" height="11" rx="1"/></svg>
+      <h1 id="barTitle">Jc<b>MUsiC</b></h1>
+      <button class="ibtn" id="btnSearch" data-icon="search" aria-label="Buscar"></button>
+      <button class="ibtn" id="btnSettings" data-icon="gear" aria-label="Ajustes"></button>
+    </header>
 
-  <section class="deck" id="deck" aria-label="Reproductor">
-    <div class="vfd" id="vfd">
-      <div class="vfd-top">
-        <div class="vfd-state" id="vfdState" aria-hidden="true"></div>
-        <canvas class="vfd-time" id="vfdTime" role="img" aria-label="Tiempo"></canvas>
-        <div class="vfd-specs">
-          <span id="vfdKbps">--- kbps</span>
-          <span id="vfdKhz">-- kHz</span>
-          <span class="flag" id="flagSrc">Local</span>
+    <div class="selbar" id="selBar" role="toolbar" aria-label="Canciones elegidas" hidden>
+      <button class="ibtn" data-sel="close" data-icon="close" aria-label="Terminar selección"></button>
+      <b id="selCount"></b>
+      <button class="ibtn" data-sel="all" data-icon="select" aria-label="Elegir todas"></button>
+      <button class="ibtn" data-sel="play" data-icon="play" aria-label="Reproducir"></button>
+      <button class="ibtn" data-sel="list" data-icon="listadd" aria-label="Agregar a una lista"></button>
+      <button class="ibtn" data-sel="more" data-icon="more" aria-label="Más opciones"></button>
+    </div>
+
+    <div class="stack">
+      <section class="page" id="pgHome" aria-label="Inicio" hidden></section>
+
+      <section class="page" id="pgLib" aria-label="Biblioteca" hidden>
+        <div class="chips sticky" id="libChips" role="tablist" aria-label="Vistas de la biblioteca"></div>
+        <div id="libSongs">
+          <div class="tools" id="libTools">
+            <button class="btn accent" id="libPlay"><span data-icon="play"></span>Reproducir</button>
+            <button class="btn" id="libShuffle"><span data-icon="shuffle"></span>Aleatorio</button>
+            <button class="ibtn" id="libAdd" data-icon="plus" aria-label="Agregar música"></button>
+          </div>
+          <div class="listbar"><span class="count" id="libCount"></span><button class="link" id="btnSort"><span data-icon="sort"></span><span id="sortName"></span></button></div>
+          <div id="libEmpty"></div>
+          <ul class="rows" id="songRows"></ul>
         </div>
+        <div id="libGrid" hidden></div>
+        <div id="libVideos" hidden>
+          <p class="count" id="vidStatus"></p>
+          <ul class="yt vids" id="vidList"></ul>
+        </div>
+      </section>
+      <div class="rail" id="libRail" hidden aria-hidden="true"><i></i><span class="bubble" id="railBubble" hidden></span></div>
+
+      <section class="page" id="pgRadio" aria-label="Radio" hidden>
+        <form class="searchrow" id="radioForm">
+          <label class="field"><span data-icon="search"></span><input type="search" id="radioQuery" placeholder="Busca una emisora" aria-label="Buscar radio" enterkeyhint="search" autocomplete="off"></label>
+          <button class="ibtn" type="button" id="btnRadioReload" data-icon="refresh" aria-label="Actualizar la lista de radios"></button>
+        </form>
+        <div class="chips" role="tablist">
+          <button type="button" role="tab" class="chip-t" data-rfilter="all" aria-selected="true">Perú</button>
+          <button type="button" role="tab" class="chip-t" data-rfilter="fav" aria-selected="false">Tus radios</button>
+        </div>
+        <p class="count" id="radioStatus"></p>
+        <ul class="rows" id="radios"></ul>
+      </section>
+
+      <section class="page" id="pgYt" aria-label="YouTube" hidden>
+        <form class="searchrow" id="ytForm">
+          <label class="field"><span data-icon="search"></span><input type="search" id="ytQuery" placeholder="Busca o pega un enlace" aria-label="Buscar en YouTube" enterkeyhint="search" autocomplete="off"></label>
+          <button class="btn accent" type="submit">Buscar</button>
+        </form>
+        <div id="ytHome">
+          <div class="chips" id="ytChips" role="tablist" aria-label="Temas"></div>
+          <p class="count" id="ytHomeStatus"></p>
+          <ul class="yt yt-feed" id="ytFeed"></ul>
+        </div>
+        <div id="ytSearchView" hidden>
+          <div class="listbar"><button class="link" type="button" id="ytBackHome"><span data-icon="back"></span>Volver</button><span class="count" id="ytStatus"></span></div>
+          <ul class="yt" id="ytResults"></ul>
+        </div>
+      </section>
+
+      <section class="page over" id="pgDetail" aria-label="Detalle" hidden>
+        <div class="subbar sticky"><button class="ibtn" id="detBack" data-icon="back" aria-label="Volver"></button><b id="detName"></b><button class="ibtn" id="detMenu" data-icon="more" aria-label="Opciones"></button></div>
+        <div id="detHead"></div>
+        <div id="detEmpty"></div>
+        <ul class="rows" id="detRows"></ul>
+      </section>
+
+      <section class="page over" id="pgSearch" aria-label="Buscar" hidden>
+        <div class="searchrow sticky">
+          <button class="ibtn" id="qBack" data-icon="back" aria-label="Volver"></button>
+          <label class="field"><input type="search" id="q" placeholder="Canción, artista, lista, radio…" aria-label="Buscar en toda la app" enterkeyhint="search" autocomplete="off"><button type="button" class="clear" id="qClear" data-icon="close" aria-label="Borrar" hidden></button></label>
+        </div>
+        <div id="foundTop"></div>
+        <p class="count" id="foundTitle" hidden></p>
+        <ul class="rows" id="foundRows"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div class="mini" id="mini" hidden>
+    <button class="mini-open" aria-label="Abrir el reproductor"><span id="miniArt"></span><span class="meta"><b id="miniTitle"></b><small id="miniArtist"></small></span></button>
+    <button class="ibtn" id="miniPlay" aria-label="Reproducir"></button>
+    <button class="ibtn" id="miniNext" data-icon="next" aria-label="Siguiente"></button>
+    <i class="mini-bar" id="miniBar"></i>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <button data-nav="home"><span data-icon="home"></span>Inicio</button>
+    <button data-nav="lib"><span data-icon="library"></span>Biblioteca</button>
+    <button data-nav="radio"><span data-icon="radio"></span>Radio</button>
+    <button data-nav="yt"><span data-icon="yt"></span>YouTube</button>
+  </nav>
+
+  <section class="np" id="np" aria-label="Reproductor" hidden>
+    <header class="np-head" id="npHead">
+      <button class="ibtn" id="npClose" data-icon="down" aria-label="Cerrar el reproductor"></button>
+      <span id="npCtx">Reproduciendo</span>
+      <button class="ibtn" id="btnLock" data-icon="lock" aria-label="Bloquear los controles"></button>
+      <button class="ibtn" id="npMenu" data-icon="more" aria-label="Opciones de la canción"></button>
+    </header>
+    <div class="np-stage">
+      <div class="np-cover" id="npCover"><span class="vinyl"><i></i></span></div>
+      <div class="np-viz" id="npViz" hidden><canvas id="vizBig" aria-label="Espectro, toca para cambiar"></canvas></div>
+      <div class="np-lyrics" id="npLyrics" hidden></div>
+      <div class="yt-embed" id="ytEmbedWrap" hidden><div id="ytEmbed"></div></div>
+    </div>
+    <div class="np-panel">
+      <div class="np-title">
+        <div class="meta"><h2 id="npTitle" aria-live="polite"></h2><p id="npArtist"></p></div>
+        <button class="ibtn" id="npFav" aria-label="Agregar a favoritas"></button>
       </div>
-      <div class="vfd-title" aria-live="polite"><span id="marquee">Abre tus audios o busca en YouTube</span></div>
-      <canvas class="viz" id="viz" aria-label="Visualizador, toca para cambiar"></canvas>
-      <div class="vfd-flags">
-        <span class="flag" id="flagDsp">DSP</span>
-        <span class="flag" id="flagStereo">Estéreo</span>
-        <span class="flag" id="flagLim">Limitador</span>
-        <span class="flag warn" id="flagClip">Saturación</span>
-        <span class="flag-spacer"></span>
-        <span class="flag" id="flagSleep" hidden></span>
+      <div class="vfd" id="vfd">
+        <canvas class="vfd-time" id="vfdTime" role="img" aria-label="Tiempo, toca para ver lo que falta"></canvas>
+        <canvas class="viz" id="viz" aria-label="Espectro, toca para cambiar"></canvas>
+        <div class="vfd-specs"><span id="spKbps"></span><span id="spSrc"></span></div>
+      </div>
+      <div class="seek" id="npSeek"><div id="seek"></div><div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div></div>
+      <div class="transport">
+        <button class="tbtn small" id="btnShuffle" data-icon="shuffle" aria-label="Aleatorio" aria-pressed="false"></button>
+        <button class="tbtn" id="btnPrev" data-icon="prev" aria-label="Anterior"></button>
+        <button class="tbtn play" id="btnPlay" aria-label="Reproducir"></button>
+        <button class="tbtn" id="btnNext" data-icon="next" aria-label="Siguiente"></button>
+        <button class="tbtn small" id="btnRepeat" aria-label="Repetir" aria-pressed="false"></button>
+      </div>
+      <div class="deckkeys">
+        <button id="btnSound" aria-pressed="false"><span data-icon="sliders"></span>Sonido<small id="soundSub"></small></button>
+        <button id="btnLyrics" aria-pressed="false"><span data-icon="lyrics"></span>Letra</button>
+        <button id="btnViz" aria-pressed="false"><span data-icon="voice"></span>Espectro</button>
+        <button id="btnTimer" aria-pressed="false"><span data-icon="timer"></span>Apagar<small id="sleepSub"></small></button>
+        <button id="btnSpeed" aria-pressed="false"><span data-icon="speed"></span>Velocidad<small id="speedSub"></small></button>
+        <button id="btnQueue"><span data-icon="queue"></span>Cola</button>
       </div>
     </div>
-
-    <div class="yt-embed" id="ytEmbedWrap" hidden><div id="ytEmbed"></div></div>
-
-    <div class="seek" id="seekWrap">
-      <span class="t" id="tCur">0:00</span>
-      <div id="seek" class="seekbar"></div>
-      <span class="t" id="tDur">0:00</span>
-    </div>
-
-    <div class="transport">
-      <button class="tbtn small" id="btnShuffle" data-icon="shuffle" aria-label="Aleatorio" aria-pressed="false"></button>
-      <button class="tbtn" id="btnPrev" data-icon="prev" aria-label="Anterior"></button>
-      <button class="tbtn play" id="btnPlay" aria-label="Reproducir"><span class="ic-play"></span></button>
-      <button class="tbtn" id="btnNext" data-icon="next" aria-label="Siguiente"></button>
-      <button class="tbtn small" id="btnRepeat" aria-label="Repetir" aria-pressed="false"><span class="ic-rep"></span></button>
-    </div>
-
-    <div class="quick">
-      <button class="chip" id="btnSound"><span data-icon="sliders"></span><span class="chip-txt"><b>Sonido</b><small id="soundSub">Normal</small></span></button>
-      <button class="chip" id="btnVolume"><span id="volIcon"></span><span class="chip-txt"><b>Volumen</b><small id="volSub">80 %</small></span></button>
-      <button class="chip" id="btnTimer"><span data-icon="timer"></span><span class="chip-txt"><b>Apagado</b><small id="timerSub">No</small></span></button>
-    </div>
-
     <div class="lockveil" id="lockVeil" hidden>
       <button class="unlock" id="btnUnlock"><span data-icon="unlock"></span><span>Mantén presionado para desbloquear</span><i class="unlock-bar"></i></button>
-    </div>
-  </section>
-
-  <section class="lib" id="lib" aria-label="Música">
-    <div class="lib-grab" id="libGrab" role="slider" aria-label="Arrastra hacia arriba para agrandar la lista" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></div>
-    <nav class="tabs" role="tablist">
-      <button role="tab" class="tab" data-tab="lib" aria-selected="true">Biblioteca</button>
-      <button role="tab" class="tab" data-tab="lists" aria-selected="false">Listas</button>
-      <button role="tab" class="tab" data-tab="radio" aria-selected="false">Radio</button>
-      <button role="tab" class="tab" data-tab="yt" aria-selected="false">YouTube</button>
-      <button role="tab" class="tab" data-tab="vid" aria-selected="false">Videos</button>
-      <span class="tab-ink" id="tabInk"></span>
-    </nav>
-
-    <!-- Biblioteca y listas comparten la vista de pistas -->
-    <div class="pane" id="paneTracks">
-      <div class="pane-head" id="listHead" hidden>
-        <button class="ibtn" id="btnListBack" data-icon="back" aria-label="Volver a listas"></button>
-        <h2 id="listTitle">Lista</h2>
-        <button class="ibtn" id="btnListMenu" data-icon="more" aria-label="Opciones de la lista"></button>
-      </div>
-      <div class="seg lib-seg" id="libSeg" role="tablist" hidden>
-        <button type="button" class="seg-btn" data-lib="music" aria-selected="true">Mi música <small></small></button>
-        <button type="button" class="seg-btn" data-lib="yt" aria-selected="false">YouTube <small></small></button>
-        <button type="button" class="seg-btn" data-lib="radios" aria-selected="false">Radios <small></small></button>
-      </div>
-      <div class="toolbar">
-        <label class="field search">
-          <span data-icon="search"></span>
-          <input type="search" id="filter" placeholder="Buscar en tu música" aria-label="Buscar en tu música" autocomplete="off">
-        </label>
-        <button class="ibtn" id="btnSort" data-icon="sort" aria-label="Ordenar"></button>
-        <button class="ibtn native-only" id="btnScan" data-icon="scan" aria-label="Escanear música del teléfono"></button>
-        <button class="ibtn accent" id="btnAdd" data-icon="plus" aria-label="Agregar archivos"></button>
-      </div>
-      <div class="count" id="count"></div>
-      <ul class="tracks" id="tracks"></ul>
-    </div>
-
-    <div class="pane" id="paneLists" hidden>
-      <div class="toolbar">
-        <button class="btn" id="btnNewList"><span data-icon="plus"></span>Nueva lista</button>
-      </div>
-      <ul class="lists" id="lists"></ul>
-    </div>
-
-    <div class="pane" id="paneRadio" hidden>
-      <form class="toolbar" id="radioForm">
-        <label class="field search">
-          <span data-icon="radio"></span>
-          <input type="search" id="radioQuery" placeholder="Busca una radio, por ejemplo Ritmo" aria-label="Buscar radio" enterkeyhint="search" autocomplete="off">
-        </label>
-        <button class="ibtn" type="button" id="btnRadioReload" data-icon="refresh" aria-label="Actualizar la lista de radios"></button>
-      </form>
-      <div class="radio-head">
-        <div class="seg" role="tablist">
-          <button type="button" class="seg-btn" data-rfilter="all" aria-selected="true">Perú</button>
-          <button type="button" class="seg-btn" data-rfilter="fav" aria-selected="false">Favoritas</button>
-        </div>
-        <span class="count" id="radioStatus"></span>
-      </div>
-      <ul class="radios" id="radios"></ul>
-    </div>
-
-    <div class="pane" id="paneYt" hidden>
-      <form class="toolbar" id="ytForm">
-        <label class="field search">
-          <span data-icon="yt"></span>
-          <input type="search" id="ytQuery" placeholder="Busca o pega un enlace de YouTube" aria-label="Buscar en YouTube" enterkeyhint="search" autocomplete="off">
-        </label>
-        <button class="btn accent" type="submit">Buscar</button>
-      </form>
-      <div class="yt-home" id="ytHome">
-        <div class="yt-chips" id="ytChips" role="tablist" aria-label="Temas"></div>
-        <div class="count" id="ytHomeStatus"></div>
-        <ul class="yt yt-feed" id="ytFeed"></ul>
-      </div>
-      <div class="yt-search" id="ytSearchView" hidden>
-        <div class="count yt-back"><button class="btn ghost sm" type="button" id="ytBackHome"><span data-icon="back"></span>Inicio</button><span id="ytStatus"></span></div>
-        <ul class="yt" id="ytResults"></ul>
-      </div>
-    </div>
-
-    <div class="pane" id="paneVid" hidden>
-      <div class="count" id="vidStatus"></div>
-      <ul class="yt vids" id="vidList"></ul>
     </div>
   </section>
 </div>
@@ -194,26 +194,34 @@
       <p class="hint">Arrastra cada banda hacia arriba o abajo. Doble toque la deja en 0.</p>
     </div>
     <div class="sheet-body" id="soundFx" hidden>
+      <div class="fx" id="volSliders"></div>
       <div class="fx" id="fxSliders"></div>
       <div class="fx-switches">
-        <label class="switch"><input type="checkbox" id="fxLoud"><i></i>Loudness <small>realza graves y agudos a volumen bajo</small></label>
-        <label class="switch"><input type="checkbox" id="fxLim"><i></i>Limitador <small>evita la distorsión al subir graves</small></label>
-        <label class="switch"><input type="checkbox" id="fxPure"><i></i>Modo puro <small>salida directa, sin procesar</small></label>
+        <label class="switch"><input type="checkbox" id="fxLevel"><i></i><span>Volumen parejo<small>iguala el nivel entre canciones fuertes y suaves</small></span></label>
+        <label class="switch"><input type="checkbox" id="fxLoud"><i></i><span>Loudness<small>realza graves y agudos a volumen bajo</small></span></label>
+        <label class="switch"><input type="checkbox" id="fxLim"><i></i><span>Limitador<small>evita la distorsión al subir graves</small></span></label>
+        <label class="switch"><input type="checkbox" id="fxPure"><i></i><span>Modo puro<small>salida directa, sin ecualizador ni efectos</small></span></label>
       </div>
       <button class="btn ghost" id="fxReset">Restablecer efectos</button>
     </div>
   </div>
 </div>
 
-<!-- Hoja: Volumen -->
-<div class="sheet" id="sheetVolume" hidden>
-  <div class="panel">
+<!-- Hoja: Cola -->
+<div class="sheet" id="sheetQueue" hidden>
+  <div class="panel tall">
     <div class="grab" aria-hidden="true"></div>
-    <div class="sheet-head"><h3>Volumen y balance</h3><button class="ibtn" data-close data-icon="close" aria-label="Cerrar"></button></div>
-    <div class="sheet-body">
-      <div class="fx" id="volSliders"></div>
-      <p class="hint">Los botones de volumen del teléfono controlan la salida general.</p>
-    </div>
+    <div class="sheet-head"><h3>Cola</h3><span class="sp"></span><button class="btn sm" id="qSave">Guardar como lista</button><button class="btn sm" id="qClearAll">Vaciar</button><button class="ibtn" data-close data-icon="close" aria-label="Cerrar"></button></div>
+    <div class="sheet-body"><div id="qNow"></div><p class="count" id="qInfo"></p><ul class="rows" id="qRows"></ul></div>
+  </div>
+</div>
+
+<!-- Hoja: Ordenar una lista -->
+<div class="sheet" id="sheetOrder" hidden>
+  <div class="panel tall">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><h3 id="orderTitle"></h3><button class="ibtn" data-close data-icon="close" aria-label="Cerrar"></button></div>
+    <div class="sheet-body"><ul class="rows" id="orderRows"></ul></div>
   </div>
 </div>
 
@@ -221,7 +229,7 @@
 <div class="sheet" id="sheetMenu" hidden>
   <div class="panel">
     <div class="grab" aria-hidden="true"></div>
-    <div class="sheet-head"><h3 id="menuTitle">Opciones</h3><button class="ibtn" data-close data-icon="close" aria-label="Cerrar"></button></div>
+    <div class="sheet-head"><h3 id="menuTitle">Opciones</h3><div id="menuHead" hidden></div><button class="ibtn" data-close data-icon="close" aria-label="Cerrar"></button></div>
     <div class="sheet-body menu" id="menuBody"></div>
   </div>
 </div>
@@ -235,16 +243,24 @@
       <section>
         <h4>Fondo</h4>
         <div class="themes" id="themeRow">
-          <button class="theme-opt" data-theme-set="dark"><i class="sw sw-dark"></i>Grafito</button>
-          <button class="theme-opt" data-theme-set="light"><i class="sw sw-light"></i>Blanco</button>
-          <button class="theme-opt" data-theme-set="neon"><i class="sw sw-neon"></i>Verde neón</button>
+          <button class="theme-opt" type="button" data-theme-set="dark"><i class="sw sw-dark"></i>Grafito</button>
+          <button class="theme-opt" type="button" data-theme-set="light"><i class="sw sw-light"></i>Blanco</button>
+          <button class="theme-opt" type="button" data-theme-set="neon"><i class="sw sw-neon"></i>Verde neón</button>
         </div>
       </section>
 
       <section>
-        <h4>General</h4>
-        <label class="switch row"><input type="checkbox" id="sHaptics"><i></i>Vibración al tocar</label>
-        <label class="switch row"><input type="checkbox" id="sResume"><i></i>Retomar la última pista al abrir</label>
+        <h4>Música</h4>
+        <label class="field-block">Paso entre canciones
+          <select id="sXfade" class="input"><option value="0">Seguido, sin silencio</option><option value="2">Fundido de 2 segundos</option><option value="4">Fundido de 4 segundos</option><option value="6">Fundido de 6 segundos</option><option value="10">Fundido de 10 segundos</option></select>
+        </label>
+        <label class="switch row"><input type="checkbox" id="sOnline"><i></i><span>Buscar letras y carátulas en internet<small>envía el título y el artista de la canción que suena a LRCLIB y MusicBrainz</small></span></label>
+        <label class="switch row"><input type="checkbox" id="sResume"><i></i><span>Seguir donde quedaste al abrir</span></label>
+        <label class="switch row"><input type="checkbox" id="sHaptics"><i></i><span>Vibración al tocar</span></label>
+        <div class="row-actions native-only">
+          <button class="btn" id="sRescan">Volver a leer el teléfono</button>
+          <button class="btn" id="sHidden" hidden></button>
+        </div>
       </section>
 
       <section>
@@ -262,7 +278,7 @@
           <div class="row-actions">
             <button class="btn" id="sYtdlpUpdate">Actualizar motor yt-dlp</button>
           </div>
-          <label class="switch row"><input type="checkbox" id="sYtdlpNightly"><i></i>Canal nightly <small>la versión más reciente; úsala si YouTube vuelve a fallar</small></label>
+          <label class="switch row"><input type="checkbox" id="sYtdlpNightly"><i></i><span>Canal nightly<small>la versión más reciente; úsala si YouTube vuelve a fallar</small></span></label>
           <div class="row-actions">
             <button class="btn" id="sTestNative">Probar YouTube directo</button>
             <button class="btn ghost" id="sUpdateClients">Actualizar clientes</button>
@@ -278,7 +294,7 @@
           <button class="btn" id="sServerTest">Probar servidor</button>
           <span class="hint" id="sServerState"></span>
         </div>
-        <label class="switch row"><input type="checkbox" id="sYtPreload"><i></i>Preparar la canción completa antes de sonar <small>evita cortes con internet lento; tarda unos segundos al empezar</small></label>
+        <label class="switch row"><input type="checkbox" id="sYtPreload"><i></i><span>Preparar la canción completa antes de sonar<small>evita cortes con internet lento; tarda unos segundos al empezar</small></span></label>
         <label class="field-block">Formato preferido
           <select id="sFormat" class="input"><option value="opus">Opus (mejor calidad)</option><option value="m4a">AAC (más compatible)</option></select>
         </label>
@@ -286,7 +302,7 @@
           <summary>Instancias públicas Piped e Invidious</summary>
           <label class="field-block">Piped (una por línea)<textarea id="sPiped" rows="4" class="input"></textarea></label>
           <label class="field-block">Invidious (una por línea)<textarea id="sInv" rows="4" class="input"></textarea></label>
-          <label class="switch row"><input type="checkbox" id="sUsePublic"><i></i>Usar instancias públicas</label>
+          <label class="switch row"><input type="checkbox" id="sUsePublic"><i></i><span>Usar instancias públicas</span></label>
           <div class="row-actions">
             <button class="btn ghost" id="sDiscover">Buscar instancias activas</button>
           </div>
@@ -303,8 +319,8 @@
         <label class="field-block">Subtítulos
           <select id="sSubs" class="input"><option value="auto">En español cuando el video está en otro idioma</option><option value="es">Siempre en español</option><option value="orig">En el idioma original</option><option value="off">Desactivados</option></select>
         </label>
-        <label class="switch row"><input type="checkbox" id="sDubAuto"><i></i>Doblar al español los videos en otro idioma <small>usa los subtítulos traducidos y la voz del teléfono</small></label>
-        <label class="switch row"><input type="checkbox" id="sDubYt"><i></i>Preferir el doblaje oficial de YouTube <small>cuando el video ya trae audio en español</small></label>
+        <label class="switch row"><input type="checkbox" id="sDubAuto"><i></i><span>Doblar al español los videos en otro idioma<small>usa los subtítulos traducidos y la voz del teléfono</small></span></label>
+        <label class="switch row"><input type="checkbox" id="sDubYt"><i></i><span>Preferir el doblaje oficial de YouTube<small>cuando el video ya trae audio en español</small></span></label>
         <label class="field-block">Voz del doblaje
           <select id="sDubVoice" class="input"><option value="">Automática (español latino)</option></select>
         </label>
@@ -335,14 +351,14 @@
         </div>
       </section>
 
-      <p class="about">JcMUsiC <span id="verLbl"></span>. Procesamiento en coma flotante de 32 bits. Atajos: espacio reproduce o pausa, flechas adelantan y cambian el volumen.</p>
+      <p class="about">JcMUsiC <span id="verLbl"></span>. Procesamiento en coma flotante de 32 bits. Letras de LRCLIB, carátulas de MusicBrainz y Cover Art Archive, radios de Radio Browser. Atajos de teclado: espacio, flechas, N, P y /.</p>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.RETROAMP_VERSION = '2.3.0';</script>
+<script>window.JC_VERSION = '3.0.0';</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

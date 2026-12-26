@@ -1,4 +1,4 @@
-// RetroAmp · Fuentes de YouTube (híbrido: servidor propio yt-dlp + Piped + Invidious)
+// JcMUsiC · Fuentes de YouTube (híbrido: servidor propio yt-dlp + Piped + Invidious)
 export const DEFAULT_PIPED = [
   'https://pipedapi.kavin.rocks',
   'https://api.piped.private.coffee',

@@ -9,6 +9,9 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RetroNativePlugin.class);
         super.onCreate(savedInstanceState);
+        // Barras del sistema con el color del último fondo usado, para que no destellen en blanco al abrir
+        android.content.SharedPreferences sp = getSharedPreferences("jcmusic", MODE_PRIVATE);
+        RetroNativePlugin.paintBars(this, sp.getString("bar", "#0e0f13"), sp.getBoolean("barLight", false));
         // Proxy de YouTube (/_ytproxy), videos descargados (/_media) y radios (/_radio) desde el mismo origen de la app
         if (this.bridge != null) {
             this.bridge.setWebViewClient(new RetroWebViewClient(this.bridge));
