@@ -13,7 +13,7 @@ const initials = s => { const w = (s || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').tr
 // Marca de carátula: la etiqueta de disco se ve al instante y la imagen se agrega cuando llega
 export function cover(t, big = false, cls = '') {
   const i = info(t), name = i.artist || i.title;
-  return `<span class="cv ${cls}" style="--h:${hueOf(norm(primary(name)))}" data-cv="${esc(t.id)}"${big ? ' data-big' : ''}><b>${esc(initials(t.kind === 'radio' ? t.title : primary(name)))}</b></span>`;
+  return `<span class="cv ${cls}${t.kind === 'radio' ? ' logo' : ''}" style="--h:${hueOf(norm(primary(name)))}" data-cv="${esc(t.id)}"${big ? ' data-big' : ''}><b>${esc(initials(t.kind === 'radio' ? t.title : primary(name)))}</b></span>`;
 }
 export function coverFor(name, id, cls = '') {
   return `<span class="cv ${cls}" style="--h:${hueOf(norm(name))}"${id ? ` data-cv="${esc(id)}"` : ''}><b>${esc(initials(name))}</b></span>`;
