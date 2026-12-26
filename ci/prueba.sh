@@ -10,7 +10,7 @@ for f in ci/media/*.mp3; do adb push "$f" /sdcard/Music/; done
 adb shell ls -la /sdcard/Music | tee $OUT/musica.txt
 adb shell content call --uri content://media --method scan_volume --arg external_primary
 curl -sL -o vieja.apk https://github.com/juancnr25/retroamp-apk/releases/download/v2.3.0/JcMUsiC.apk; ls -la vieja.apk
-adb install -g vieja.apk 2>&1 | tee $OUT/install.txt
+adb install -r -g JcMUsiC.apk 2>&1 | tee $OUT/install.txt
 adb logcat -c
 adb shell am start -W -n $A/.MainActivity | tee $OUT/start.txt
 sleep 20
