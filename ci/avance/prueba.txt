@@ -70,3 +70,21 @@ errores ['warn carátula Error: HTTP 503', 'warn carátula Error: HTTP 503', 'wa
       7.9 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
       11.0 {'ruta': 'simple', 't': 0.4, 'raw': [False, 0.4, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
 OK    safari radio Romántica 11.8 s, simple
+      0.1 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando Radio Moda 97.3 (1 de 4)…', 'carga': True}
+      2.5 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      4.0 {'ruta': 'ecualizador', 't': 0.5, 'raw': [True, 0, 0, None], 'deck': [False, 0.5, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.7 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      10.9 {'ruta': 'simple', 't': 0.4, 'raw': [False, 0.4, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio Moda 11.6 s, simple
+      0.2 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando Radio Planeta (1 de 4)…', 'carga': True}
+      1.8 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      4.0 {'ruta': 'ecualizador', 't': 0.8, 'raw': [True, 0, 0, None], 'deck': [False, 0.8, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.8 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      10.0 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+      10.8 {'ruta': 'simple', 't': 0.8, 'raw': [False, 0.8, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio Planeta 10.8 s, simple
+      0.3 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando RPP Noticias (1 de 3)…', 'carga': True}
+      1.9 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      3.4 {'ruta': 'ecualizador', 't': 0.1, 'raw': [True, 0, 0, None], 'deck': [False, 0.1, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.2 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      11.8 {'ruta': 'simple', 't': 0.4, 'raw': [False, 0.4, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
