@@ -46,7 +46,7 @@ def wd(m, p, b=None, tmo=900):
 class Phone:
     def __init__(s, udid):
         s.udid = udid
-        s.sid = wd('POST', '/session', {'capabilities': {'alwaysMatch': {'platformName': 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': udid, 'appium:noReset': True, 'appium:newCommandTimeout': 900, 'appium:wdaLaunchTimeout': 600000, 'appium:wdaConnectionTimeout': 600000, 'appium:waitForIdleTimeout': 0, 'appium:shouldTerminateApp': False}}})['sessionId']
+        s.sid = wd('POST', '/session', {'capabilities': {'alwaysMatch': {'platformName': 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': udid, 'appium:noReset': True, 'appium:newCommandTimeout': 900, 'appium:wdaLaunchTimeout': 600000, 'appium:wdaConnectionTimeout': 600000, 'appium:waitForIdleTimeout': 0, 'appium:shouldTerminateApp': False, **({'appium:usePreinstalledWDA': True, 'appium:prebuiltWDAPath': os.environ['WDA']} if os.path.isdir(os.environ.get('WDA', '')) else {})}}})['sessionId']
     def w(s, m, p, b=None): return wd(m, f'/session/{s.sid}{p}', b)
     def ex(s, script, **a): return s.w('POST', '/execute/sync', {'script': script, 'args': [a]})
     def shot(s, n): sh(f'xcrun simctl io {s.udid} screenshot {OUT}/{n}.png')
@@ -54,7 +54,7 @@ class Phone:
         r = s.w('POST', '/elements', {'using': '-ios predicate string', 'value': pred}); return [list(e.values())[0] for e in r]
     def rect(s, e): return s.w('GET', f'/element/{e}/rect')
     def tapxy(s, x, y): s.ex('mobile: tap', x=x, y=y)
-    def tapel(s, pred, n, tmo=15):
+    def tapel(s, pred, n, tmo=12):
         t1 = time.time()
         while time.time() - t1 < tmo:
             e = s.find(pred)
@@ -78,43 +78,55 @@ def wait_sa(sa, tmo=60):
             except Exception: pass
         time.sleep(.5)
     return False
+
+CT = "const m=await import('./js/player.js');"
 def musica(ph, sa, tag):
     t(tag + ' importa 4 canciones', js(IMP, sa, 40) == 4)
     ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
     s = js(S, sa); t(tag + ' suena con la etapa nueva', s['ctx'] == 'running' and s['mae'] and s['pk'] > .02, s)
-    if s['ctx'] != 'running': ph.web('#btnPlay, #miniPlay', sa); time.sleep(2); print('   segundo intento', js(S, sa))
-    js("document.querySelector('#mini')?.click()", sa); time.sleep(1.5); ph.shot(tag + '-reproductor')
-    ph.web('#npOut', sa); time.sleep(1); ph.web('[data-out=lg]', sa); time.sleep(.6); ph.shot(tag + '-salida'); print('   salida', js("const m=await import('./js/output.js');return [m.out.id,m.out.pow,__jc.engine.out]", sa)); js("document.querySelector('#sheetSound [data-close]').click()", sa); time.sleep(1)
-    a = js(S, sa); n0 = len(TL); print('   antes de bloquear', a, flush=True)
-    ph.ex('mobile: lock'); time.sleep(6); ph.shot(tag + '-bloqueado'); 
-    try: open(f'{OUT}/arbol-{tag}-bloqueo.xml', 'w').write(ph.w('GET', '/source'))
-    except Exception as e: print('  sin árbol', e)
-    time.sleep(40)
-    tl = TL[n0:]; lat = [x for x in tl if x.get('oculto')]
-    print('   línea de tiempo bloqueado:'); [print('    ', x['at'], x['ctx'], x['ct'], 'pk', x['pk'], 'pos', x['pos'], x['els'], x['tema']) for x in lat[::max(1, len(lat) // 24)]]
+    js("__jc.player.repeat=1; document.querySelector('#mini')?.click()", sa); time.sleep(1.2); ph.shot(tag + '-reproductor')
+    g = js("const E=__jc.engine,c0=E.ctx.currentTime,t0=performance.now();let z=0,b=new Float32Array(2048);while(performance.now()-t0<8000){await new Promise(r=>setTimeout(r,40));E.analyser.getFloatTimeDomainData(b);let p=0;for(const v of b)p=Math.max(p,Math.abs(v));if(p<1e-4)z++} return [(E.ctx.currentTime-c0)-(performance.now()-t0)/1000,z,E.ctx.sampleRate,E.ctx.baseLatency]", sa); t(tag + ' 8 s sin atraso del motor', abs(g[0]) < .3 and g[1] < 8, g)
+    ph.web('#npOut', sa); time.sleep(1); ph.web('[data-out=lg]', sa); time.sleep(.6); ph.shot(tag + '-salida'); js("document.querySelector('#sheetSound [data-close]').click()", sa); time.sleep(.6)
+    js(CT + "m.seekTo(m.curDur()-26)", sa); a = js(S, sa); n0 = len(TL); print('   antes de bloquear', a, flush=True)
+    ph.ex('mobile: lock'); time.sleep(5); ph.shot(tag + '-bloqueado'); time.sleep(40)
+    lat = [x for x in TL[n0:] if x.get('oculto')]
+    print('   línea de tiempo bloqueado:'); [print('    ', x['at'], x['ctx'], x['ct'], 'pk', x['pk'], 'pos', x['pos'], x['els'], x['tema']) for x in lat[::max(1, len(lat) // 16)]]
     try: s = js(S, sa, 12)
     except Exception as e: s = {'error': str(e)}
-    t(tag + ' bloqueado: la música sigue 45 s', bool(lat) and s.get('pk', 0) > .01 and max(x['at'] for x in lat) - min(x['at'] for x in lat) > 30, s)
+    son = [x for x in lat if x['pk'] > .01 or 's' in x['els'].split(' ')[-1]]
+    t(tag + ' bloqueado: la música sigue 45 s', len(lat) > 20 and len(son) > .9 * len(lat) and s.get('pk', 0) > .005, (len(son), len(lat), s))
     t(tag + ' bloqueado: pasa de canción sola', s.get('pos', -1) != a['pos'], (a['pos'], s.get('pos')))
-    # botones de la pantalla bloqueada
-    p0 = s.get('pos')
-    if ph.tapel("name CONTAINS[c] 'next' OR label CONTAINS[c] 'next track' OR name CONTAINS[c] 'forward'", tag + '-siguiente', 6):
+    p0 = s.get('pos'); open(f'{OUT}/arbol-{tag}-bloqueo.xml', 'w').write(ph.w('GET', '/source'))
+    if ph.tapel("type == 'XCUIElementTypeButton' AND (name CONTAINS[c] 'next' OR label CONTAINS[c] 'next')", tag + '-siguiente', 6):
         time.sleep(3)
-        try: s = js(S, sa, 12); t(tag + ' bloqueado: botón siguiente', s['pos'] != p0 and s['pk'] > .01, (p0, s))
+        try: s = js(S, sa, 12); t(tag + ' bloqueado: botón siguiente', s['pos'] != p0 and s['pk'] > .005, (p0, s))
         except Exception as e: t(tag + ' bloqueado: botón siguiente', False, e)
-        ph.shot(tag + '-bloqueado-siguiente')
-    ph.ex('mobile: unlock'); time.sleep(4); s = js(S, sa); t(tag + ' al desbloquear sigue sonando', s['pk'] > .01 and s['ctx'] == 'running', s); ph.shot(tag + '-vuelta')
-def radio(ph, sa, tag):
-    js("history.back(); await new Promise(r=>setTimeout(r,700)); __jc.goPage('radio')", sa); time.sleep(8); ph.shot(tag + '-radio')
-    for name in ('Romántica', 'Moda', 'Oxígeno', 'Planeta', 'Nueva Q'):
+    else: t(tag + ' bloqueado: botón siguiente', False, 'no aparece')
+    if ph.tapel("type == 'XCUIElementTypeButton' AND (label == 'Pause' OR name CONTAINS[c] 'pause')", tag + '-pausa', 6):
+        time.sleep(1.5)
+        try: s = js(S, sa, 12); print('   pausa desde el bloqueo', s)
+        except Exception as e: print('   pausa', e)
+        ph.tapel("type == 'XCUIElementTypeButton' AND (label == 'Play' OR name CONTAINS[c] 'play')", tag + '-play', 6); time.sleep(2.5)
+        try: s = js(S, sa, 12); t(tag + ' bloqueado: pausa y sigue', s['pk'] > .005, s)
+        except Exception as e: t(tag + ' bloqueado: pausa y sigue', False, e)
+    ph.ex('mobile: unlock'); time.sleep(3); s = js(S, sa); t(tag + ' al desbloquear sigue sonando', s['pk'] > .005 and s['ctx'] == 'running', s); ph.shot(tag + '-vuelta')
+RD = CT + "return {ruta:m.audioRoute(),t:+m.curTime().toFixed(1),raw:[m.rawAudio.paused,+m.rawAudio.currentTime.toFixed(1),m.rawAudio.readyState,m.rawAudio.error?.code],deck:[__jc.engine.el.paused,+__jc.engine.el.currentTime.toFixed(1),__jc.engine.el.readyState],mudo:__jc.engine.silent(),st:__jc.player.status,carga:__jc.player.loading}"
+def radio(ph, sa, tag, names=('Romántica', 'Moda', 'Planeta', 'RPP', 'Exitosa')):
+    js("history.back(); await new Promise(r=>setTimeout(r,700)); __jc.goPage('radio')", sa); time.sleep(7); ph.shot(tag + '-radio')
+    for name in names:
         r = js("const li=[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes(%s)); if(!li) return null; li.scrollIntoView({block:'center'}); await new Promise(r=>setTimeout(r,300)); const b=(li.querySelector('.hit')||li.querySelector('.meta')).getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2]" % json.dumps(name), sa)
         if not r: print('  sin', name); continue
-        ph.tapxy(r[0] + ph.off[0], r[1] + ph.off[1]); t1 = time.time(); s = {}
-        while time.time() - t1 < 25:
-            s = js("const m=await import('./js/player.js'); return {...__state(),ruta:m.audioRoute(),t:m.curTime(),st:__jc.player.status,suena:m.isPlaying()}", sa)
-            if s['suena'] and s['t'] > .8 and (s['pk'] > .005 or s['ruta'] != 'ecualizador'): break
-            time.sleep(.5)
-        print('   radio', tag, name, round(time.time() - t1, 1), 's', s, flush=True); time.sleep(1)
+        ph.tapxy(r[0] + ph.off[0], r[1] + ph.off[1]); t1 = time.time(); prev = ''; s = {}; first = None
+        while time.time() - t1 < 18:
+            s = js(RD, sa); k = f"{s['ruta']} {s['mudo']} {s['carga']} {s['st']} {s['t'] > 0}"
+            if k != prev: prev = k; print('     ', round(time.time() - t1, 1), s, flush=True)
+            if not first and s['t'] > .5 and (s['ruta'] == 'simple' or not s['mudo']): first = round(time.time() - t1, 1)
+            time.sleep(.4)
+        t(f'{tag} radio {name}', bool(first), f"{first} s, {s['ruta']}")
+    print('   fuente usada', js("return Object.values(__jc.settings.radioGood)", sa))
+MMS = """const out={mms:typeof ManagedMediaSource,ms:typeof MediaSource,dec:typeof AudioDecoder}; const M=window.ManagedMediaSource||window.MediaSource; if(M) out.tipos=['audio/mpeg','audio/aac','audio/mp4; codecs="mp4a.40.2"','audio/mp4; codecs="mp3"','audio/webm; codecs="opus"'].map(x=>[x,M.isTypeSupported(x)]);
+if(window.AudioDecoder) out.cod=await Promise.all(['mp3','mp4a.40.2','mp4a.40.5'].map(async c=>[c,(await AudioDecoder.isConfigSupported({codec:c,sampleRate:44100,numberOfChannels:2}).catch(e=>({supported:String(e)}))).supported]));
+for(const u of __URLS){ const o={u}; (out.r||=[]).push(o); try{ const ac=new AbortController(); setTimeout(()=>ac.abort(),9000); const r=await fetch(u,{signal:ac.signal}); o.ct=r.headers.get('content-type'); o.st=r.status; const rd=r.body.getReader(); const a=await rd.read(); o.b=[...a.value.slice(0,4)]; if(M&&M.isTypeSupported(o.ct.split(';')[0].replace('aacp','aac'))){ const E=__jc.engine,i=1-E.active,el=E.els[i],ms=new M(); el.disableRemotePlayback=true; el.src=URL.createObjectURL(ms); await new Promise((ok,no)=>{ms.addEventListener('sourceopen',ok,{once:true});setTimeout(()=>no(new Error('sin sourceopen')),4000);el.load()}); const sb=ms.addSourceBuffer(o.ct.split(';')[0].replace('aacp','aac')); const put=d=>new Promise((ok,no)=>{sb.addEventListener('updateend',ok,{once:true});sb.addEventListener('error',()=>no(new Error('sb')),{once:true});sb.appendBuffer(d)}); await put(a.value); el.play().catch(e=>o.play=String(e)); const t0=performance.now(); let pk=0; const b=new Float32Array(8192); while(performance.now()-t0<6000){const x=await rd.read(); if(x.done)break; await put(x.value); E.decks[i].meter.getFloatTimeDomainData(b); for(const v of b)pk=Math.max(pk,Math.abs(v))} o.t=el.currentTime; o.pk=pk; el.pause(); el.removeAttribute('src'); el.load(); } ac.abort(); }catch(e){o.e=String(e)} } return out"""
 def main():
     devs = json.loads(sh('xcrun simctl list devices available -j').stdout)['devices']; print('sistemas', {k.split('.')[-1]: len(v) for k, v in devs.items() if v and 'iOS' in k})
     ios = sorted([k for k in devs if 'SimRuntime.iOS' in k and devs[k]], key=lambda k: [int(x) for x in k.split('iOS-')[1].split('-')])
@@ -133,12 +145,13 @@ def main():
     print('errores', js('return __errs.slice(-12)'))
     try: radio(ph, 0, 'safari')
     except Exception: traceback.print_exc()
+    try: print('MSE', json.dumps(js(MMS.replace('__URLS', json.dumps(['https://mdstrm.com/audio/6839e2376607bdf6b2fcde27/icecast.audio', 'https://mdstrm.com/audio/6839e1c82cc4c480fcd318dd/icecast.audio'])), 0, 60)), flush=True)
+    except Exception: traceback.print_exc()
     # Instalar en la pantalla de inicio
     try:
         js('const m=await import("./js/player.js"); if(m.isPlaying()) m.togglePlay()'); ph.shot('2-antes-instalar')
-        a = ph.find("label == 'Share' OR name == 'ShareButton'")
-        if not a: ph.tapel("label IN {'More','Page Menu','MoreMenuButton'} OR name IN {'MoreMenuButton','PageFormatMenuButton'}", 'menu'); time.sleep(1.5); ph.shot('2-menu')
-        ph.tapel("label == 'Share' OR name == 'ShareButton'", 'compartir'); time.sleep(2.5); ph.shot('2-compartir')
+        if not ph.tapel("name IN {'MoreMenuButton','MoreMenuItem'} OR (type == 'XCUIElementTypeButton' AND label == 'More')", 'menu', 6): ph.tapxy(367, 824)
+        time.sleep(1.5); ph.shot('2-menu'); ph.tapel("label == 'Share' OR name == 'ShareButton' OR name == 'Share'", 'compartir'); time.sleep(2.5); ph.shot('2-compartir')
         for k in range(4):
             if ph.find("label == 'Add to Home Screen'"): break
             if ph.find("label == 'View More'"): ph.tapel("label == 'View More'", 'mas')

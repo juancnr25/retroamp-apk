@@ -129,9 +129,19 @@ jobs:
           npm i -g appium@latest 2>&1 | tail -1
           appium driver install xcuitest 2>&1 | tail -3
           mkdir -p ci/salida-ios
+          appium driver run xcuitest download-wda-sim -- --outdir=/tmp/wda --platform=ios 2>&1 | tail -5; ls /tmp/wda
           (appium --log ci/salida-ios/appium.log --log-level info --relaxed-security > /dev/null 2>&1 &)
           sleep 8; curl -s http://127.0.0.1:4723/status
+      - name: Avance (sube lo que haya cada 75 s)
+        run: |
+          cat > /tmp/avance.sh <<'EOS'
+          git clone -q --depth 1 -b prueba-salida https://x-access-token:$TK@github.com/juancnr25/retroamp-apk /tmp/av && cd /tmp/av && git config user.name prueba && git config user.email prueba@users.noreply.github.com
+          while true; do sleep 75; mkdir -p ci/avance && cp $W/ci/salida-ios/* ci/avance/ && rm -f ci/avance/appium.log && git add -f ci/avance && git commit -qm avance && (git push -q origin HEAD:prueba-salida || (git pull -q --rebase && git push -q origin HEAD:prueba-salida)); done
+          EOS
+          TK=${{ github.token }} W=$PWD nohup bash /tmp/avance.sh > /tmp/avance.log 2>&1 &
       - name: Prueba
+        env:
+          WDA: /tmp/wda/WebDriverAgentRunner-Runner.app
         run: python3 -u ci/ios.py 2>&1 | tee ci/salida-ios/prueba.txt; tail -c 60000 ci/salida-ios/appium.log > ci/salida-ios/appium-fin.log; rm -f ci/salida-ios/appium.log
       - name: Guardar resultados en la rama de prueba
         if: always()
