@@ -1,0 +1,8 @@
+total 4340
+drwxrws--- 2 u0_a191 media_rw   4096 2026-12-26 14:42 .thumbnails
+-rw-rw---- 1 u0_a191 media_rw 721117 2026-12-26 14:40 cancion1.mp3
+-rw-rw---- 1 u0_a191 media_rw 745366 2026-12-26 14:40 cancion2.mp3
+-rw-rw---- 1 u0_a191 media_rw 721119 2026-12-26 14:40 cancion3.mp3
+-rw-rw---- 1 u0_a191 media_rw 745366 2026-12-26 14:40 cancion4.mp3
+-rw-rw---- 1 u0_a191 media_rw 721121 2026-12-26 14:40 cancion5.mp3
+-rw-rw---- 1 u0_a191 media_rw 745365 2026-12-26 14:40 cancion6.mp3

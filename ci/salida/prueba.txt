@@ -1,0 +1,33 @@
+OK    arranca 
+OK    lee la música 
+título Romántica ["","","Lima · baladas pop"]  >  ["Gian Marco - Dos historias","","Lima · baladas pop"]
+título Moda 97 ["","","Lima · latin, reggae"]  >  ["Tego Calderon - Punto y aparte","","Lima · latin, reggae"]  >  ["Tego Calderon - Punto y aparte","Tego Calderon - Punto y aparte","Tego Calderon - Punto y aparte"]
+título Radiomar ["","","Lima · salsa"]  >  ["Samir Bazzi - Tu eres la unica","","Lima · salsa"]  >  ["Samir Bazzi - Tu eres la unica","Samir Bazzi - Tu eres la unica","Samir Bazzi - Tu eres la unica"]
+título Nueva Q ["","","Lima · cumbia"]  >  ["Corazon Serrano - Te voy a extranar","","Lima · cumbia"]  >  ["Corazon Serrano - Te voy a extranar","Corazon Serrano - Te voy a extranar","Corazon Serrano - Te voy a extranar"]
+título Radio Oxígeno ["","","Lima · pop, rock"]
+título Radio Corazón ["","","Lima · baladas en español, musica romantica"]
+señal directa 6839e2376607bdf6b2fcde27 content-type: text/plain; charset=utf-8
+content-type: audio/aac
+icy-description: CRP-Ritmo Rom
+icy-pub: 1
+icy-audio-info: bitrate=128
+icy-url: https://mdstrm.com/audio/6839e2376607bdf6b2fcde27/icecast.audio
+icy-name: 6839e2376607bdf6b2fcde27
+icy-metaint: 1024
+icy-genre: various
+icy-br: 128
+StreamTitle='';StreamUrl='';adswizzContext='fGpzb246eyJhd18wX3JlcS5pc0FwcCI6ImZhbHNlIiwiY2NpZCI6IjA4ZjA3MGQxLTAxM2ItMTFmMi04ZWQ4LTAyZmZjNTE3NWNiZiJ9XnxoOjcyI2w6MjI0XnxoOjEjbDoxXnxwOjIyNDUwOSN1OjI1Njc4OQ==';adw_ad='true';durationMilliseconds='30046';adId='666000';insertionType='preroll';
+
+señal directa 6839e1c82cc4c480fcd318dd content-type: text/plain; charset=utf-8
+content-type: audio/aac
+icy-description: CRP-Moda
+icy-pub: 1
+icy-audio-info: bitrate=128
+icy-url: https://mdstrm.com/audio/6839e1c82cc4c480fcd318dd/icecast.audio
+icy-name: 6839e1c82cc4c480fcd318dd
+icy-metaint: 1024
+icy-genre: various
+icy-br: 128
+StreamTitle='';StreamUrl='';adswizzContext='fGpzb246eyJhd18wX3JlcS5pc0FwcCI6ImZhbHNlIiwiY2NpZCI6IjEwNWQxM2EwLTAxM2ItMTFmMi04ZGI5LTAyZmZmYjYwOWNlZCJ9XnxoOjcyI2w6MjI0XnxoOjEjbDoxXnxwOjIyNTI2NCN1OjI1NzU5Mw==';adw_ad='true';durationMilliseconds='30069';adId='663892';insertionType='preroll';
+
+2 bien 0 mal

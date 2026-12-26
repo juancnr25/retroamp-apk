@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.jc.retroamp/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.jc.retroamp/.MainActivity
+TotalTime: 3886
+WaitTime: 3923
+Complete
