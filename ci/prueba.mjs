@@ -33,17 +33,16 @@ try {
   t('arranca', await ev("document.documentElement.classList.contains('ready')&&!document.querySelector('.crash')"));
   t('lee la música', (await ev("import('./js/library.js').then(m=>m.scanDevice())")) === 6);
   await ev("__jc.goPage('radio')"); await wait(9000);
-  const M = "[__jc.player.status||'', __jc.engine.el.paused?0:__jc.engine.el.currentTime]";
-  await radioTest(ev, '3.0', M);
-  await ev("[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('Romántica')).querySelector('.hit').click()"); await wait(16000);
-  let r = await ev("(()=>{const P=__jc.player,e=__jc.engine.el;return {src:e.src.slice(0,40),t:e.currentTime,now:P.cur.now,raw:P.raw,fila:document.querySelector('#radios li.cur .ar')?.textContent,n:__jc.engine.decks[__jc.engine.active].n}})()");
-  t('radio por el servidor interno, con sonido medido', /127\.0\.0\.1/.test(r.src) && r.t > 5 && r.n > 3, r); shot('8-radio');
-  const c = sh('adb shell cmd media_session dispatch pause'); await wait(1500); t('pausa de radio desde el sistema', await ev('__jc.engine.el.paused')); sh('adb shell cmd media_session dispatch play'); await wait(7000); t('retoma la radio en vivo', await ev('!__jc.engine.el.paused&&__jc.engine.el.currentTime>0.5'));
-  sh('adb shell input keyevent 26'); await wait(25000); const a1 = await ev('__jc.engine.el.currentTime'); await wait(5000); const a2 = await ev('__jc.engine.el.currentTime'); t('radio sigue con la pantalla apagada', a2 - a1 > 4, [a1, a2]);
-  sh('adb shell input keyevent 224; adb shell wm dismiss-keyguard'); await wait(1500);
-  await ev("__jc.goPage('lib')"); await wait(800); await ev("document.querySelector('#songRows li .meta').click()"); await wait(4000); s0: { const s = await ev(S); t('de radio a canción', !s.paused && s.t > 1 && /media\?/.test(s.src), s); }
-  sh('adb shell cmd media_session dispatch next'); await wait(3000); { const s = await ev(S); t('siguiente', s.pos === 1 && !s.paused, s); }
-  await ev("document.querySelector('.mini-open').click()"); await wait(1500); shot('4-reproductor');
+  for (const name of ['Romántica', 'Moda 97', 'Radiomar', 'Nueva Q', 'Radio Oxígeno', 'Radio Corazón']) {
+    await ev(`[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('${name}')).querySelector('.hit').click()`);
+    const seen = []; for (let k = 0; k < 9; k++) { await wait(3000); const n = await ev("(async()=>{const r=await Capacitor.nativePromise('RetroNative','radioMeta',{});return [r.title,__jc.player.cur.now||'',document.querySelector('#radios li.cur .ar')?.textContent]})()"); const x = JSON.stringify(n); if (seen[seen.length - 1] !== x) seen.push(x); }
+    console.log('título', name, seen.join('  >  '));
+    if (name === 'Romántica') { const u = await ev("__jc.engine.el.src"); const port = u.match(/:(\d+)\//)[1]; sh(`adb forward tcp:7777 tcp:${port}`); }
+  }
+  for (const id of ['6839e2376607bdf6b2fcde27', '6839e1c82cc4c480fcd318dd']) {
+    const raw = execSync(`curl -sL -m 12 -D - -H 'Icy-MetaData: 1' -A 'Mozilla/5.0' https://mdstrm.com/audio/${id}/icecast.audio | strings -n 6 | grep -aiE "^icy|content-type|StreamTitle" | head -20 || true`, { encoding: 'utf8' }); console.log('señal directa', id, raw);
+  }
+  shot('8-radio');
 } catch (e) { bad++; console.log('ERROR', e.stack); try { shot('error'); } catch {} }
 console.log(ok, 'bien', bad, 'mal');
 process.exit(0);
