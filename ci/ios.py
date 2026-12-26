@@ -54,7 +54,9 @@ class Phone:
             try: s.ex('mobile: lock'); break
             except Exception as e: print('  bloqueo', k, str(e)[:120])
         time.sleep(3)
-    def shot(s, n): sh(f'xcrun simctl io {s.udid} screenshot {OUT}/{n}.png')
+    def shot(s, n): 
+        try: sh(f'xcrun simctl io {s.udid} screenshot {OUT}/{n}.png', 25)
+        except Exception: print('  sin captura', n, flush=True)
     def find(s, pred): 
         r = s.w('POST', '/elements', {'using': '-ios predicate string', 'value': pred}); return [list(e.values())[0] for e in r]
     def rect(s, e): return s.w('GET', f'/element/{e}/rect')
@@ -204,9 +206,7 @@ def main():
         ph.shot('2-antes-instalar')
         # coordenadas fijas del iPhone de 402x874 (leer la hoja de compartir tarda minutos)
         for n, x, y, w in (('menu', 344, 816, 4), ('compartir', 215, 541, 15)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
-        for k in range(4):
-            if ph.find("label == 'Add to Home Screen'"): break
-            ph.tapxy(334, 776); time.sleep(4); ph.shot(f'2-mas{k}')
+        ph.tapxy(334, 776); time.sleep(6); ph.shot('2-mas')
         for n, x, y, w in (('agregar', 200, 640, 10), ('confirmar', 353, 110, 8)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
         ph.shot('3-icono'); ph.tapxy(340, 222); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
         ph.off = (0, 0); js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})", 1); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp', 1); print('toque llega a', tp); 
