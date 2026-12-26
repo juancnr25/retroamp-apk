@@ -953,6 +953,8 @@ async function doPublish() {
   if (!artwork[0].type) delete artwork[0].type;
   navigator.mediaSession.metadata = new MediaMetadata({ title: title || 'JcMUsiC', artist, album: i.album || 'JcMUsiC', artwork });
   navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  // iOS olvida los botones puestos antes de sonar y muestra ±10 segundos: se ponen de nuevo con la música en marcha
+  if (IOS_WEB && playing) lockButtons();
   if (!live && navigator.mediaSession.setPositionState && isFinite(d) && d > 0) { try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(c, d), playbackRate: settings.speed || 1 }); } catch {} }
 }
 on('favs', id => { if (player.cur?.id === id) publish(); });
@@ -967,9 +969,11 @@ export let onRemote = () => false;            // el reproductor de video atiende
 export const setRemoteHook = f => { onRemote = f; };
 export function initSystemControls() {
   if (Native) { Native.on('media', ev => { if (!onRemote(ev.action) && REMOTE[ev.action]) REMOTE[ev.action](+ev.value || 0); }); return; }
-  if (!('mediaSession' in navigator)) return;
-  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
-  h('play', REMOTE.play); h('pause', REMOTE.pause); h('stop', REMOTE.stop);
+  if ('mediaSession' in navigator) lockButtons();
+}
+function lockButtons() {
+  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, d => f(d)); } catch {} };
+  h('play', REMOTE.play); h('pause', REMOTE.pause); if (!IOS_WEB) h('stop', REMOTE.stop);
   h('previoustrack', REMOTE.prev); h('nexttrack', REMOTE.next);
   // En iPhone estos dos reemplazarían a anterior y siguiente en la pantalla de bloqueo
   if (!IOS_WEB) {
