@@ -31,3 +31,4 @@ toque 200,420 llega a [200, 358]
 OK    safari importa 4 canciones 
 OK    safari suena con la etapa nueva {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 4.7, 'mae': True, 'pk': 0.364, 'pos': 0, 'act': 0, 'els': 's4.1 p0.0', 'tema': 'Tema 4'}
 OK    safari 8 s sin atraso del motor [-0.0016666666666633745, 0, 48000, 0.0026666666666666666]
+   antes de bloquear {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 168, 'mae': True, 'pk': 0, 'pos': 2, 'act': 0, 'els': 's34.1 p0.0', 'tema': 'Tema 2'}
