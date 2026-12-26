@@ -1,0 +1,111 @@
+2026-12-26 20:15:08:855 [Appium] Welcome to Appium v4.1.0
+2026-12-26 20:15:08:856 [Appium] Non-default server args:
+2026-12-26 20:15:08:856 [Appium] { relaxedSecurityEnabled: true }
+2026-12-26 20:15:08:856 [Appium] Enabling relaxed security. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 20:15:08:857 [Appium] Attempting to load driver xcuitest...
+2026-12-26 20:15:09:079 [HTTP] Appium REST http interface listener started on http://0.0.0.0:4723
+2026-12-26 20:15:09:080 [HTTP] You can provide the following URLs in your client code to connect to this server:
+	http://127.0.0.1:4723/ (only accessible from the same host)
+	http://192.168.64.6:4723/
+2026-12-26 20:15:09:080 [Appium] You have enabled CORS requests from any host. Be careful not to visit sites which could maliciously try to start Appium sessions on your machine
+2026-12-26 20:15:09:080 [Appium] Available drivers:
+2026-12-26 20:15:09:080 [Appium]   - xcuitest@13.15.0 (automationName 'XCUITest')
+2026-12-26 20:15:09:080 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
+2026-12-26 20:15:16:583 [HTTP] --> GET /status 
+2026-12-26 20:15:16:591 [HTTP] <-- GET /status 200 7 ms - 110
+2026-12-26 20:17:05:643 [HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"platformName":"iOS","appium:automationName":"XCUITest","appium:udid":"364BE462-64FB-4DF8-8207-68405537E436","appium:noReset":true,"appium:newCommandTimeout":900,"appium:wdaLaunchTimeout":600000,"appium:wdaConnectionTimeout":600000,"appium:waitForIdleTimeout":0,"appium:shouldTerminateApp":false,"appium:usePreinstalledWDA":true,"appium:prebuiltWDAPath":"/tmp/wda/WebDriverAgentRunner-Runner.app"}}}
+2026-12-26 20:17:05:675 [Appium] Attempting to find matching driver for automationName 'XCUITest' and platformName 'iOS'
+2026-12-26 20:17:05:676 [Appium] The 'xcuitest' driver was installed and matched caps.
+2026-12-26 20:17:05:676 [Appium] Will require it at /Users/runner/.appium/node_modules/appium-xcuitest-driver
+2026-12-26 20:17:05:703 [AppiumDriver@8299] Appium v4.1.0 creating new XCUITestDriver (v13.15.0) session
+2026-12-26 20:17:05:703 [AppiumDriver@8299] Checking BaseDriver versions for Appium and XCUITestDriver
+2026-12-26 20:17:05:704 [AppiumDriver@8299] Appium's BaseDriver version is 11.0.3
+2026-12-26 20:17:05:704 [AppiumDriver@8299] XCUITestDriver's BaseDriver version is 11.0.3
+2026-12-26 20:17:05:706 [AppiumDriver@8299] Enabling relaxed security for this session as per the server configuration. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 20:17:07:369 [XCUITestDriver@015b] The desired capabilities include neither an app nor a bundleId. WebDriverAgent will be started without the default app
+2026-12-26 20:17:07:370 [XCUITestDriver@015b] 'platformVersion' capability ('undefined') is not a valid version number. Consider fixing it or be ready to experience an inconsistent driver behavior.
+2026-12-26 20:17:07:371 [aec82722][XCUITestDriver@015b] Session created with session id: aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d
+2026-12-26 20:17:31:753 [aec82722][XCUITestDriver@015b] Constructing iOS simulator for Xcode version 16.4 with udid '364BE462-64FB-4DF8-8207-68405537E436'
+2026-12-26 20:17:35:285 [aec82722][XCUITestDriver@015b] No platformVersion specified. Using device version: '26.2'
+2026-12-26 20:17:35:287 [aec82722][XCUITestDriver@015b] Determining device to run tests on: udid: '364BE462-64FB-4DF8-8207-68405537E436', real device: false
+2026-12-26 20:17:35:736 [aec82722][BaseDriver] Subscribing 015b8ff7-499e-4a80-9ea6-ddb63cd6ad34 to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:17:35:773 [aec82722][BaseDriver] Subscribing 015b8ff7-499e-4a80-9ea6-ddb63cd6ad34 to topic 'xcuitest:sessionUdidContended'
+2026-12-26 20:17:35:774 [aec82722][BaseDriver] Subscribing 015b8ff7-499e-4a80-9ea6-ddb63cd6ad34 to topic 'xcuitest:sessionUdidReleased'
+2026-12-26 20:17:35:984 [aec82722][BaseDriver] Unsubscribing 015b8ff7-499e-4a80-9ea6-ddb63cd6ad34 from topic 'xcuitest:sessionUdidContended'
+2026-12-26 20:17:35:996 [aec82722][BaseDriver] Unsubscribing 015b8ff7-499e-4a80-9ea6-ddb63cd6ad34 from topic 'xcuitest:sessionUdidReleased'
+2026-12-26 20:17:36:011 [aec82722][XCUITestDriver@015b] Using WDA path: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent'
+2026-12-26 20:17:36:015 [aec82722][XCUITestDriver@015b] Using WDA agent: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj'
+2026-12-26 20:17:42:196 [aec82722][XCUITestDriver@015b] Setting up simulator
+2026-12-26 20:17:58:856 [aec82722][XCUITestDriver@015b] Both Simulator with UDID '364BE462-64FB-4DF8-8207-68405537E436' and the UI client are currently running
+2026-12-26 20:18:01:661 [aec82722][XCUITestDriver@015b] Requesting connection for device 364BE462-64FB-4DF8-8207-68405537E436 on local port 8100
+2026-12-26 20:18:01:662 [aec82722][XCUITestDriver@015b] Successfully requested the connection for 364BE462-64FB-4DF8-8207-68405537E436:8100
+2026-12-26 20:18:02:470 [aec82722][XCUITestDriver@015b] Installing prebuilt WDA at '/tmp/wda/WebDriverAgentRunner-Runner.app'. Bundle identifier: com.facebook.WebDriverAgentRunner.xctrunner.
+2026-12-26 20:18:21:710 [aec82722][XCUITestDriver@015b] The app has been successfully installed in 11412ms
+2026-12-26 20:18:21:957 [aec82722][XCUITestDriver@015b] Selected 'simulator' WebDriverAgent startup strategy
+2026-12-26 20:18:22:125 [aec82722][XCUITestDriver@015b] Launching WebDriverAgent on the device without xcodebuild
+2026-12-26 20:18:25:061 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:25:559 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:25:882 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:26:279 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:26:664 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:27:117 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:27:481 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:27:889 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:28:579 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:29:075 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:29:385 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:29:712 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:30:032 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:30:333 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:30:649 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:31:014 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:31:356 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:31:680 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:32:026 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:32:899 [aec82722][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:18:33:336 [aec82722][XCUITestDriver@015b] WDA session startup took 108ms
+2026-12-26 20:18:33:337 [aec82722][XCUITestDriver@015b] WebDriverAgent version: '17.7.1'
+2026-12-26 20:18:33:338 [aec82722][XCUITestDriver@015b] Requesting connection for device 364BE462-64FB-4DF8-8207-68405537E436 on local port 9100, device port 9100
+2026-12-26 20:18:33:338 [aec82722][XCUITestDriver@015b] Successfully requested the connection for 364BE462-64FB-4DF8-8207-68405537E436:9100
+2026-12-26 20:18:33:339 [aec82722][BaseDriver] Unsubscribing 015b8ff7-499e-4a80-9ea6-ddb63cd6ad34 from topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:18:33:339 [aec82722][BaseDriver] Subscribing 015b8ff7-499e-4a80-9ea6-ddb63cd6ad34 to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:18:33:339 [aec82722][AppiumDriver@8299] New XCUITestDriver session created successfully, session aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d added to master session list
+2026-12-26 20:18:33:350 [HTTP] <-- POST /session 200 87666 ms - 627
+2026-12-26 20:19:21:559 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeWebView'"}
+2026-12-26 20:19:23:118 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/elements 200 1563 ms - 395
+2026-12-26 20:19:23:127 [aec82722][HTTP] --> GET /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/element/48000000-0000-0000-CE15-000000000000/rect 
+2026-12-26 20:19:23:130 [aec82722][XCUITestDriver@015b] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 20:19:23:257 [HTTP] <-- GET /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/element/48000000-0000-0000-CE15-000000000000/rect 200 128 ms - 48
+2026-12-26 20:19:23:519 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
+2026-12-26 20:19:23:721 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/elements 200 201 ms - 139
+2026-12-26 20:19:23:722 [aec82722][HTTP] --> GET /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/element/29000000-0000-0000-CE15-000000000000/rect 
+2026-12-26 20:19:23:725 [aec82722][XCUITestDriver@015b] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 20:19:23:824 [HTTP] <-- GET /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/element/29000000-0000-0000-CE15-000000000000/rect 200 100 ms - 50
+2026-12-26 20:19:23:841 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":364.5,"y":620}]}
+2026-12-26 20:19:23:848 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:19:24:626 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 771 ms - 14
+2026-12-26 20:19:25:966 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
+2026-12-26 20:19:26:096 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/elements 200 130 ms - 12
+2026-12-26 20:19:26:099 [aec82722][HTTP] --> GET /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/source 
+2026-12-26 20:19:27:126 [HTTP] <-- GET /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/source 200 1026 ms - 27349
+2026-12-26 20:19:41:350 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":420}]}
+2026-12-26 20:19:41:357 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:19:42:311 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 963 ms - 14
+2026-12-26 20:19:56:254 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":344,"y":816}]}
+2026-12-26 20:19:56:262 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:19:57:246 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 983 ms - 14
+2026-12-26 20:20:06:183 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":215,"y":541}]}
+2026-12-26 20:20:06:203 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:20:06:919 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 743 ms - 14
+2026-12-26 20:20:18:094 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":334,"y":778}]}
+2026-12-26 20:20:18:099 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:20:18:695 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 604 ms - 14
+2026-12-26 20:20:26:326 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":640}]}
+2026-12-26 20:20:26:327 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:20:27:158 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 832 ms - 14
+2026-12-26 20:20:38:799 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":353,"y":110}]}
+2026-12-26 20:20:38:829 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:20:40:140 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 1346 ms - 14
+2026-12-26 20:20:51:719 [aec82722][HTTP] --> POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync {"script":"mobile: tap","args":[{"x":340,"y":222}]}
+2026-12-26 20:20:51:755 [aec82722][XCUITestDriver@015b] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:20:52:481 [HTTP] <-- POST /session/aec82722-8eea-4bf5-b20d-ffb5aa3d4d2d/execute/sync 200 770 ms - 14
