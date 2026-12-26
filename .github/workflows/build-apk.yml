@@ -112,12 +112,13 @@ jobs:
           done
 
   ios:
-    runs-on: macos-26
-    timeout-minutes: 45
+    runs-on: ${{ matrix.so }}
+    timeout-minutes: 70
     strategy:
       fail-fast: false
       matrix:
         modo: [media, app]
+        so: [macos-26, macos-15-intel, macos-15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -133,27 +134,28 @@ jobs:
         run: |
           npm i -g appium@latest 2>&1 | tail -1
           appium driver install xcuitest 2>&1 | tail -3
-          mkdir -p ci/salida-ios-${{ matrix.modo }}
+          mkdir -p ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }}
           appium driver run xcuitest download-wda-sim -- --outdir=/tmp/wda --platform=ios 2>&1 | tail -5; ls /tmp/wda
-          (appium --log ci/salida-ios-${{ matrix.modo }}/appium.log --log-level info --relaxed-security > /dev/null 2>&1 &)
+          (appium --log ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }}/appium.log --log-level info --relaxed-security > /dev/null 2>&1 &)
           sleep 8; curl -s http://127.0.0.1:4723/status
       - name: Avance (sube lo que haya cada 75 s)
         run: |
           cat > /tmp/avance.sh <<'EOS'
           git clone -q --depth 1 -b prueba-salida https://x-access-token:$TK@github.com/juancnr25/retroamp-apk /tmp/av && cd /tmp/av && git config user.name prueba && git config user.email prueba@users.noreply.github.com
-          while true; do sleep 75; mkdir -p ci/avance-${{ matrix.modo }} && cp $W/ci/salida-ios-${{ matrix.modo }}/* ci/avance-${{ matrix.modo }}/ && rm -f ci/avance-${{ matrix.modo }}/appium.log && git add -f ci/avance-${{ matrix.modo }} && git commit -qm avance && (git push -q origin HEAD:prueba-salida || (git pull -q --rebase && git push -q origin HEAD:prueba-salida)); done
+          while true; do sleep 75; mkdir -p ci/avance-${{ matrix.modo }}-${{ matrix.so }} && cp $W/ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }}/* ci/avance-${{ matrix.modo }}-${{ matrix.so }}/ && rm -f ci/avance-${{ matrix.modo }}-${{ matrix.so }}/appium.log && git add -f ci/avance-${{ matrix.modo }}-${{ matrix.so }} && git commit -qm avance && (git push -q origin HEAD:prueba-salida || (git pull -q --rebase && git push -q origin HEAD:prueba-salida)); done
           EOS
           TK=${{ github.token }} W=$PWD nohup bash /tmp/avance.sh > /tmp/avance.log 2>&1 &
       - name: Prueba
         env:
           MODO: ${{ matrix.modo }}
+          SUF: ${{ matrix.so }}
           WDA: /tmp/wda/WebDriverAgentRunner-Runner.app
-        run: python3 -u ci/ios.py 2>&1 | tee ci/salida-ios-${{ matrix.modo }}/prueba.txt; tail -c 60000 ci/salida-ios-${{ matrix.modo }}/appium.log > ci/salida-ios-${{ matrix.modo }}/appium-fin.log; rm -f ci/salida-ios-${{ matrix.modo }}/appium.log
+        run: python3 -u ci/ios.py 2>&1 | tee ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }}/prueba.txt; tail -c 60000 ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }}/appium.log > ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }}/appium-fin.log; rm -f ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }}/appium.log
       - name: Guardar resultados en la rama de prueba
         if: always()
         run: |
           git config user.name prueba && git config user.email prueba@users.noreply.github.com
-          rm -rf /tmp/sal && cp -r ci/salida-ios-${{ matrix.modo }} /tmp/sal || mkdir -p /tmp/sal
+          rm -rf /tmp/sal && cp -r ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }} /tmp/sal || mkdir -p /tmp/sal
           for k in 1 2 3 4 5; do
-            git fetch -q origin prueba-salida && git checkout -q -f -B salida FETCH_HEAD && mkdir -p ci && rm -rf ci/salida-ios-${{ matrix.modo }} && cp -r /tmp/sal ci/salida-ios-${{ matrix.modo }} && git add -f ci/salida-ios-${{ matrix.modo }} && git commit -qm "Resultados salida-ios-${{ matrix.modo }} ${{ github.run_id }}" && git push -q origin HEAD:prueba-salida && break; sleep 5
+            git fetch -q origin prueba-salida && git checkout -q -f -B salida FETCH_HEAD && mkdir -p ci && rm -rf ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }} && cp -r /tmp/sal ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }} && git add -f ci/salida-ios-${{ matrix.modo }}-${{ matrix.so }} && git commit -qm "Resultados salida-ios-${{ matrix.modo }}-${{ matrix.so }} ${{ github.run_id }}" && git push -q origin HEAD:prueba-salida && break; sleep 5
           done

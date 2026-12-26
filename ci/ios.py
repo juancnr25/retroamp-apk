@@ -1,7 +1,7 @@
 # Prueba temporal en el simulador de Apple. No se fusiona.
 import base64, json, os, queue, subprocess, sys, threading, time, traceback, urllib.request, mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-ROOT = 'www'; MODO = os.environ.get('MODO', 'app'); OUT = 'ci/salida-ios-' + MODO; os.makedirs(OUT, exist_ok=True); T0 = time.time()
+ROOT = 'www'; MODO = os.environ.get('MODO', 'app'); OUT = 'ci/salida-ios-' + MODO + '-' + os.environ.get('SUF', 'x'); os.makedirs(OUT, exist_ok=True); T0 = time.time()
 TL = []; CMD = {0: queue.Queue(), 1: queue.Queue()}; RES = {}; SEEN = {0: 0, 1: 0}; ncmd = [0]
 class H(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
