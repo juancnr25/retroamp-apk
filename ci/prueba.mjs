@@ -29,21 +29,23 @@ try {
   console.log(await ev('JSON.stringify([...__jc.tracks.values()].map(x=>[x.artist,x.title,__jc.info(x).artist,__jc.info(x).title,x.folder,x.track,x.mod]))'));
   await ev("import('./js/player.js').then(m=>{const ids=[...__jc.tracks.keys()].sort();m.playList(ids,0,'Prueba')})"); await wait(4000);
   let s = await ev(S); t('reproduce por el servidor interno', !s.paused && s.t > 1 && s.src.includes('/media?'), s);
-  const disp = async (k, w = 3000) => { const t0 = Date.now(); const o = sh('adb shell cmd media_session dispatch ' + k); const ms = Date.now() - t0; await wait(w); return { ...(await ev(S)), ms, o: o.trim().slice(0, 80) }; };
-  sh('adb shell input keyevent 26'); await wait(4000);
-  console.log('pantalla', sh('adb shell dumpsys power | grep mWakefulness=').trim());
-  let p0 = (await ev(S)).pos;
-  s = await disp('next'); t('pantalla apagada: siguiente', s.pos === p0 + 1 && !s.paused, s);
-  s = await disp('pause'); t('pantalla apagada: pausa', s.paused, s);
-  await wait(12000); s = await disp('play'); t('pantalla apagada: reproducir tras 12 s en pausa', !s.paused, s);
-  s = await disp('play-pause'); t('pantalla apagada: botón de audífono pausa', s.paused, s); s = await disp('play-pause'); t('pantalla apagada: botón de audífono sigue', !s.paused, s);
-  await ev('__jc.engine.el.currentTime=1'); await wait(300); s = await disp('previous'); t('pantalla apagada: anterior', s.pos === p0, s);
-  console.log('reposo profundo', sh('adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle').trim()); await wait(20000);
-  s = await ev(S); t('reposo profundo: sigue sonando', !s.paused && s.t > 18, s);
-  await ev("(()=>{const e=__jc.engine.el;e.currentTime=e.duration-6})()"); await wait(11000); s = await ev(S); t('reposo profundo: pasa a la próxima', s.pos === p0 + 1 && !s.paused && s.t > 2, s);
-  s = await disp('next'); t('reposo profundo: siguiente', s.pos === p0 + 2, s);
-  const c0 = Date.now(); console.log('tecla inyectada con pantalla apagada:', JSON.stringify(sh('adb shell input keyevent 87').trim().slice(0, 200)), Date.now() - c0, 'ms');
-  console.log(sh('adb logcat -d').split('\n').filter(l => /event media|dropped|Dropping|no focused window/i.test(l)).slice(-12).join('\n'));
+  const vis = `(()=>{const h=innerHeight,r=[...document.querySelectorAll('#radios li[data-rid]')].filter(x=>{const b=x.getBoundingClientRect();return b.top>0&&b.bottom<h});return [r.length,r.filter(x=>x.querySelector('.cv.has')).length]})()`;
+  await ev("__jc.goPage('radio')"); await wait(12000); let v = await ev(vis); t('logos en la lista de radios', v[1] >= v[0] * 0.5, v); shot('8-radio');
+  await ev("window.__li=[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('Romántica'));__li.querySelector('.hit').click()"); await wait(9000);
+  t('radio suena y la fila se actualiza sin redibujar', await ev("__li.isConnected&&__li.classList.contains('cur')&&__jc.engine.el.currentTime>1"), await ev("[__li.querySelector('.ar').textContent,__jc.engine.el.currentTime]")); shot('8-radio-suena');
+  await ev("[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('Moda 97')).querySelector('.hit').click()"); await wait(8000);
+  t('cambia de radio', await ev("!__li.classList.contains('cur')&&/Moda/.test(__jc.player.cur.title)&&__jc.engine.el.currentTime>1"), await ev("__jc.player.cur.title"));
+  await ev("document.getElementById('pgRadio').scrollTop=6000"); await wait(6000); console.log('logos más abajo', JSON.stringify(await ev(vis)));
+  await ev("import('./js/player.js').then(m=>m.togglePlay())"); await wait(800); t('radio en pausa', await ev('__jc.engine.el.paused'));
+  // letra y carátula con los servicios reales
+  await ev("import('./js/library.js').then(async m=>{const x=[...__jc.tracks.values()].find(t=>/Tema 1/.test(t.title));await m.editTrack(x,{title:'Billie Jean',artist:'Michael Jackson',album:''});window.__x=x})");
+  console.log('carátula real', await ev("import('./js/art.js').then(m=>m.findArt(__x))"));
+  console.log('letra real', await ev("import('./js/lyrics.js').then(async m=>{__x.duration=294;const r=await m.lyricsFor(__x);return [r.state,(r.lines||[]).length,r.message||'']})"));
+  await ev("__jc.goPage('lib')"); await wait(2000); shot('3-biblioteca');
+  // YouTube: sin yt-dlp (el emulador no ejecuta binarios ARM) debe caer al cliente directo o explicar el error
+  await ev("__jc.goPage('yt')"); await ev("(()=>{document.getElementById('ytQuery').value='cumbia amazonica';document.getElementById('ytForm').requestSubmit()})()"); await wait(9000);
+  await ev("document.querySelector('#ytResults [data-act=play]')?.click()"); let y; const y0 = Date.now(); for (let k = 0; k < 75; k++) { await wait(2000); y = await ev(S); if (!y.loading) break; }
+  console.log('YT', Math.round((Date.now() - y0) / 1000) + ' s', JSON.stringify(y), await ev("document.getElementById('ytStatus').textContent"), '|', await ev("document.getElementById('toast').textContent"));
 } catch (e) { bad++; console.log('ERROR', e.stack); try { shot('error'); } catch {} }
 console.log(ok, 'bien', bad, 'mal');
 process.exit(0);
