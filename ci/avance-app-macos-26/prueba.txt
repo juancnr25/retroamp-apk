@@ -143,3 +143,6 @@ Traceback (most recent call last):
            ~~~~~~~~~~~~~~~~~~~~^^^
 ConnectionResetError: [Errno 54] Connection reset by peer
 ----------------------------------------
+  sin agregar
+  sin confirmar
+  no encontré icono
