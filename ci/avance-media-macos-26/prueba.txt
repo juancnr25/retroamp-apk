@@ -1,2 +1,4 @@
 sistemas {'iOS-26-4': 11, 'iOS-26-5': 11, 'iOS-26-2': 11}
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-5
+Appium listo 287 s
+OK    abre en Safari 
