@@ -1,9 +1,38 @@
-# JcMUsiC 3.0 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
+# JcMUsiC 3.1 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
 
 Reproductor de música con ecualizador, radios del Perú y videos de YouTube sin anuncios, con subtítulos, doblaje al español latino y descargas.
 
 **Descarga directa de la última APK:** https://github.com/juancnr25/retroamp-apk/releases/latest/download/JcMUsiC.apk
 **PWA:** https://juancnr25.github.io/retroamp-apk/
+
+## Novedades de la 3.1
+
+### Salida: torres LG XBOOM, Sony, JBL y audífonos
+
+En el reproductor, toca el nombre del parlante (arriba, bajo el título) o entra a **Sonido, Salida**.
+
+- **Perfiles:** Torre LG XBOOM, Torre Sony, JBL PartyBox, Parlante portátil, Audífonos, Parlante del celular y Sin perfil. Cada uno quita las frecuencias que ese parlante no reproduce, junta los graves en mono en las torres y agrega armónicos de graves en los portátiles.
+- **Android reconoce el equipo** por su nombre Bluetooth, sin pedir permisos nuevos, y recuerda el ajuste de cada uno. Si no lo conoce, pregunta una vez.
+- **iPhone** no informa a una página qué parlante está conectado: se elige a mano y queda guardado.
+- **Potencia:** Natural, Fiesta o Máxima (compresión en 3 bandas).
+- **Protección siempre activa:** el limitador nuevo (`maestro.js`, AudioWorklet) mide el pico real según ITU-R BS.1770 y no deja pasar de -1 dBTP. Reemplaza al interruptor Limitador de la 3.0, que en canciones fuertes dejaba picos de hasta +0,5 dBTP con el volumen de la app al 100 %.
+- Avisa cuando los graves de la app y el refuerzo del equipo (Sound Boost, ULT, MEGA BASS, Bass Boost) se pueden sumar.
+
+| Perfil | Corte | Graves en mono | Armónicos | Potencia inicial |
+|---|---|---|---|---|
+| Torre LG XBOOM | 35 Hz | sí | no | Fiesta |
+| Torre Sony | 32 Hz | sí | no | Fiesta |
+| JBL PartyBox | 38 Hz | sí | no | Fiesta |
+| Parlante portátil | 55 Hz | sí | sí | Fiesta |
+| Audífonos | 18 Hz | no | no | Natural |
+| Parlante del celular | 90 Hz | no | sí | Fiesta |
+
+### iPhone y iPad
+
+- Abre la página en Safari, toca Compartir y **Agregar a inicio**. Desde ese ícono la app usa toda la pantalla.
+- La música sigue con la pantalla bloqueada y pasa sola a la siguiente, con controles en la pantalla de bloqueo. En iOS 17.4 o anterior el sistema calla el ecualizador al bloquear: la app sigue por un reproductor simple y vuelve al ecualizador cuando la abres.
+- El interruptor de silencio ya no calla la música.
+- El volumen se maneja con los botones del equipo: iOS no deja que una página lo cambie.
 
 ## Novedades de la 3.0
 

@@ -832,7 +832,7 @@ export function isPlaying() {
 export function curTime() {
   if (player.cold) return player.resumeAt;
   if (player.embed) { try { return ytp.getCurrentTime() || 0; } catch { return 0; } }
-  return player.loading ? 0 : A().currentTime || 0;
+  return player.loading ? 0 : (rawActive() ? rawAudio : A()).currentTime || 0;
 }
 export function curDur() {
   if (player.embed) { try { return ytp.getDuration() || NaN; } catch { return NaN; } }

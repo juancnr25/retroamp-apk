@@ -37,7 +37,7 @@ const COLLECTIONS = {
 const shelf = (title, act, body) => `<section class="shelf"><h2>${act ? `<button data-open="${act}">${esc(title)}${icon('back', 'fw')}</button>` : esc(title)}</h2>${body}</section>`;
 const cardOf = (id, src) => { const t = tracks.get(id), n = info(t); return `<button class="card" data-play="${esc(id)}" data-src="${src}">${cover(t, false)}<b>${esc(n.title)}</b><small>${esc(n.artist)}</small></button>`; };
 // iPhone: instalada en la pantalla de inicio conserva la música y ocupa toda la pantalla
-const installCard = () => IOS_WEB && !STANDALONE && !settings.installSeen ? `<div class="install">${icon('download')}<p><b>Instala JcMUsiC en tu ${/iPad|Mac/.test(navigator.userAgent) ? 'iPad' : 'iPhone'}</b>En Safari toca Compartir y elige "Agregar a inicio". Importa tu música después, desde el ícono: Safari guarda aparte lo que agregues aquí.</p><button class="ibtn" data-do="noinstall" aria-label="Ocultar este aviso">${icon('close')}</button></div>` : '';
+const installCard = () => IOS_WEB && !STANDALONE && !settings.installSeen ? `<div class="install">${icon('download')}<p><b>Instala JcMUsiC en tu ${/iPhone|iPod/.test(navigator.userAgent) ? 'iPhone' : 'iPad'}</b>En Safari toca Compartir y elige "Agregar a inicio". Importa tu música después, desde el ícono: Safari guarda aparte lo que agregues aquí.</p><button class="ibtn" data-do="noinstall" aria-label="Ocultar este aviso">${icon('close')}</button></div>` : '';
 const IOS_FILES = 'Elige canciones desde Archivos, iCloud Drive o una memoria USB. JcMUsiC guarda una copia y suena sin internet. iOS no deja abrir los temas de Apple Music.';
 export function renderHome() {
   if (nav.page !== 'home') return;
