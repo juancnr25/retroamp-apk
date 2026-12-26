@@ -655,12 +655,9 @@ async function playRadio(t, token) {
   let srcs = radioSources(t);
   const good = (settings.radioGood || {})[t.uuid];
   if (good) srcs = [...srcs.filter(s => s.url === good.url && s.type === good.type), ...srcs.filter(s => !(s.url === good.url && s.type === good.type))];
-  if (IOS_WEB && settings.radioPlain?.[t.uuid]) {
-    const s = srcs.find(x => x.type === 'stream' && x.url.startsWith('https://'));
-    if (s) { release(ix()); player.raw = true; try { await rawPlay(s.url); if (token !== player.token) { stopRaw(); return; } return radioOk(t, s); } catch { stopRaw(); if (token !== player.token) return; } }
-  }
   const plan = [];
-  for (const s of srcs) for (const r of radioRoutes(s.url)) if (s.type !== 'hls' || !r.streamOnly) plan.push({ s, r });
+  // WebKit no le pasa el sonido de una señal en vivo al ecualizador (sale mudo): en iPhone la radio va directa al parlante
+  if (!IOS_WEB) for (const s of srcs) for (const r of radioRoutes(s.url)) if (s.type !== 'hls' || !r.streamOnly) plan.push({ s, r });
   const tried = [];
   for (let i = 0; i < plan.length; i++) {
     const { s, r } = plan[i];
@@ -671,7 +668,6 @@ async function playRadio(t, token) {
       if (s.type === 'hls') { const w = r.hlsWrap(); await loadHls(w ? w(s.url) : s.url, w, 15000); }
       else { destroyHls(); await loadSrc(target, 10000); }
       if (token !== player.token) return;
-      if (IOS_WEB && s.type === 'stream') watchSilence(t, s, token);
       return radioOk(t, s, r.meta && s.type !== 'hls');
     } catch (e) {
       destroyHls();
@@ -681,15 +677,16 @@ async function playRadio(t, token) {
     }
   }
   // Último recurso sin ecualizador: el teléfono abre la emisora por su cuenta
-  for (const s of srcs.filter(x => x.type === 'stream' && (NATIVE || x.url.startsWith('https://')))) {
+  for (const s of srcs.filter(x => (IOS_WEB || x.type === 'stream') && (NATIVE || x.url.startsWith('https://')))) {
     if (token !== player.token) return;
-    status(`Sintonizando ${t.title} (modo simple)…`);
+    status(IOS_WEB ? `Sintonizando ${t.title}…` : `Sintonizando ${t.title} (modo simple)…`);
     try {
       release(ix());
       player.raw = true;
       await rawPlay(s.url);
       if (token !== player.token) { stopRaw(); return; }
-      toast('Esta emisora suena sin ecualizador ni efectos (modo simple).', 4000);
+      if (!IOS_WEB) toast('Esta emisora suena sin ecualizador ni efectos (modo simple).', 4000);
+      else if (!settings.radioNote) { settings.radioNote = true; toast('En iPhone las radios suenan sin ecualizador: Safari no le entrega ese sonido a la app.', 5000); }
       return radioOk(t, s);
     } catch (e) { stopRaw(); tried.push(`${host(s.url)} simple: ${e.message || e}`); }
   }
@@ -697,25 +694,6 @@ async function playRadio(t, token) {
   emit('radioerror', 'Detalle: ' + tried.slice(0, 3).join(' | '));
   if (settings.radioGood?.[t.uuid]) { delete settings.radioGood[t.uuid]; saveSettings(); }
   throw new Error(`${t.title} no responde en este momento. En la pestaña Radio ves el detalle del error.`);
-}
-// En iPhone algunas emisoras llegan mudas al ecualizador: esas pasan al modo simple y la app lo recuerda
-function watchSilence(t, s, token) {
-  let quiet = 0;
-  const iv = setInterval(async () => {
-    if (token !== player.token || bg.on || player.raw) { clearInterval(iv); return; }
-    if (A().paused || document.hidden || engine.ctx?.state !== 'running' || !A().currentTime) return;
-    if (!engine.silent()) { clearInterval(iv); return; }
-    if (++quiet < 8) return;
-    clearInterval(iv);
-    player.loading = true; release(ix()); player.raw = true;
-    try {
-      await rawPlay(s.url);
-      if (token !== player.token) { stopRaw(); return; }
-      settings.radioPlain = { ...(settings.radioPlain || {}), [t.uuid]: 1 }; saveSettings();
-      toast('En iPhone esta emisora suena sin ecualizador.', 3500);
-    } catch { stopRaw(); }
-    player.loading = false; changedState();
-  }, 500);
 }
 function radioOk(t, s, meta = false) {
   player.kbps = t.bitrate || 0;

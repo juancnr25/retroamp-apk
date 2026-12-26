@@ -46,6 +46,15 @@ if '.PlaybackService' not in s:
     svc = ('        <service android:name=".PlaybackService" android:exported="false" '
            'android:foregroundServiceType="mediaPlayback" />\n    </application>')
     s = s.replace('</application>', svc, 1)
+# La app no usa los emojis descargables de Google: con ese enlace activo, Android cerraba la app
+# cuando Servicios de Google Play se reiniciaba o se actualizaba
+if 'EmojiCompatInitializer' not in s:
+    if 'xmlns:tools' not in s:
+        s = s.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+    s = s.replace('</application>', '''        <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" tools:node="remove" />
+        </provider>
+    </application>''', 1)
 open(p, 'w', encoding='utf-8').write(s)
 print('AndroidManifest.xml listo')
 PY
