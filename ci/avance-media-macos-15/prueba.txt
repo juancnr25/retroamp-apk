@@ -19,3 +19,6 @@ OK    sola: sigue al encender la pantalla {'listo': 1, 'sa': False, 'oculto': Tr
 FALLA sola: toque en siguiente (2, {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 96.8, 'mae': True, 'pk': 0.259, 'pos': 2, 'act': 0, 'els': 's32.3 p0.0', 'tema': 'Tema 2'})
    toque en pausa s42.2 p0.0 0.497
 FALLA sola: pausa y sigue ('s42.2 p0.0', 's46.4 p0.0', 0.167)
+   página simple {'listo': 1, 't': 0, 'paused': True}
+## página simple, una etiqueta audio sin motor: [] {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 158.8, 'mae': True, 'pk': 0.351, 'pos': 3, 'act': 1, 'els': 'p0.0 s33.8', 'tema': 'Tema 1'}
+4 bien 6 mal ['primera: anterior y siguiente', 'primera: toque en siguiente', 'primera: pausa y sigue', 'sola: anterior y siguiente', 'sola: toque en siguiente', 'sola: pausa y sigue']

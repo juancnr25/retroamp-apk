@@ -1,182 +1,147 @@
-2026-12-26 19:56:00:447 [Appium] Welcome to Appium v4.1.0
-2026-12-26 19:56:00:448 [Appium] Non-default server args:
-2026-12-26 19:56:00:448 [Appium] { relaxedSecurityEnabled: true }
-2026-12-26 19:56:00:448 [Appium] Enabling relaxed security. All insecure features will be enabled unless explicitly disabled by --deny-insecure
-2026-12-26 19:56:00:449 [Appium] Attempting to load driver xcuitest...
-2026-12-26 19:56:00:683 [HTTP] Appium REST http interface listener started on http://0.0.0.0:4723
-2026-12-26 19:56:00:683 [HTTP] You can provide the following URLs in your client code to connect to this server:
+2026-12-26 20:15:15:499 [Appium] Welcome to Appium v4.1.0
+2026-12-26 20:15:15:502 [Appium] Non-default server args:
+2026-12-26 20:15:15:503 [Appium] { relaxedSecurityEnabled: true }
+2026-12-26 20:15:15:504 [Appium] Enabling relaxed security. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 20:15:15:506 [Appium] Attempting to load driver xcuitest...
+2026-12-26 20:15:15:831 [HTTP] Appium REST http interface listener started on http://0.0.0.0:4723
+2026-12-26 20:15:15:832 [HTTP] You can provide the following URLs in your client code to connect to this server:
 	http://127.0.0.1:4723/ (only accessible from the same host)
-	http://192.168.64.3:4723/
-2026-12-26 19:56:00:683 [Appium] You have enabled CORS requests from any host. Be careful not to visit sites which could maliciously try to start Appium sessions on your machine
-2026-12-26 19:56:00:684 [Appium] Available drivers:
-2026-12-26 19:56:00:684 [Appium]   - xcuitest@13.15.0 (automationName 'XCUITest')
-2026-12-26 19:56:00:684 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
-2026-12-26 19:56:08:130 [HTTP] --> GET /status 
-2026-12-26 19:56:08:135 [HTTP] <-- GET /status 200 4 ms - 110
-2026-12-26 19:57:52:754 [HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"platformName":"iOS","appium:automationName":"XCUITest","appium:udid":"364BE462-64FB-4DF8-8207-68405537E436","appium:noReset":true,"appium:newCommandTimeout":900,"appium:wdaLaunchTimeout":600000,"appium:wdaConnectionTimeout":600000,"appium:waitForIdleTimeout":0,"appium:shouldTerminateApp":false,"appium:usePreinstalledWDA":true,"appium:prebuiltWDAPath":"/tmp/wda/WebDriverAgentRunner-Runner.app"}}}
-2026-12-26 19:57:55:028 [Appium] Attempting to find matching driver for automationName 'XCUITest' and platformName 'iOS'
-2026-12-26 19:57:55:031 [Appium] The 'xcuitest' driver was installed and matched caps.
-2026-12-26 19:57:55:031 [Appium] Will require it at /Users/runner/.appium/node_modules/appium-xcuitest-driver
-2026-12-26 19:57:58:328 [AppiumDriver@df15] Appium v4.1.0 creating new XCUITestDriver (v13.15.0) session
-2026-12-26 19:57:58:328 [AppiumDriver@df15] Checking BaseDriver versions for Appium and XCUITestDriver
-2026-12-26 19:57:58:328 [AppiumDriver@df15] Appium's BaseDriver version is 11.0.3
-2026-12-26 19:57:58:328 [AppiumDriver@df15] XCUITestDriver's BaseDriver version is 11.0.3
-2026-12-26 19:57:59:878 [AppiumDriver@df15] Enabling relaxed security for this session as per the server configuration. All insecure features will be enabled unless explicitly disabled by --deny-insecure
-2026-12-26 19:58:05:429 [XCUITestDriver@f6d6] The desired capabilities include neither an app nor a bundleId. WebDriverAgent will be started without the default app
-2026-12-26 19:58:05:441 [XCUITestDriver@f6d6] 'platformVersion' capability ('undefined') is not a valid version number. Consider fixing it or be ready to experience an inconsistent driver behavior.
-2026-12-26 19:58:05:442 [e5ac4e66][XCUITestDriver@f6d6] Session created with session id: e5ac4e66-4b6f-47b4-bb72-588a3d055115
-2026-12-26 19:58:41:121 [e5ac4e66][XCUITestDriver@f6d6] Constructing iOS simulator for Xcode version 16.4 with udid '364BE462-64FB-4DF8-8207-68405537E436'
-2026-12-26 19:58:41:305 [e5ac4e66][XCUITestDriver@f6d6] No platformVersion specified. Using device version: '26.2'
-2026-12-26 19:58:41:307 [e5ac4e66][XCUITestDriver@f6d6] Determining device to run tests on: udid: '364BE462-64FB-4DF8-8207-68405537E436', real device: false
-2026-12-26 19:58:41:309 [e5ac4e66][BaseDriver] Subscribing f6d6b33f-a4d6-45a6-8bbc-6ed688b171a1 to topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 19:58:41:309 [e5ac4e66][BaseDriver] Subscribing f6d6b33f-a4d6-45a6-8bbc-6ed688b171a1 to topic 'xcuitest:sessionUdidContended'
-2026-12-26 19:58:41:309 [e5ac4e66][BaseDriver] Subscribing f6d6b33f-a4d6-45a6-8bbc-6ed688b171a1 to topic 'xcuitest:sessionUdidReleased'
-2026-12-26 19:58:41:328 [e5ac4e66][BaseDriver] Unsubscribing f6d6b33f-a4d6-45a6-8bbc-6ed688b171a1 from topic 'xcuitest:sessionUdidContended'
-2026-12-26 19:58:41:328 [e5ac4e66][BaseDriver] Unsubscribing f6d6b33f-a4d6-45a6-8bbc-6ed688b171a1 from topic 'xcuitest:sessionUdidReleased'
-2026-12-26 19:58:41:331 [e5ac4e66][XCUITestDriver@f6d6] Using WDA path: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent'
-2026-12-26 19:58:41:331 [e5ac4e66][XCUITestDriver@f6d6] Using WDA agent: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj'
-2026-12-26 19:58:43:278 [e5ac4e66][XCUITestDriver@f6d6] Setting up simulator
-2026-12-26 19:58:45:362 [e5ac4e66][XCUITestDriver@f6d6] Both Simulator with UDID '364BE462-64FB-4DF8-8207-68405537E436' and the UI client are currently running
-2026-12-26 19:58:45:534 [e5ac4e66][XCUITestDriver@f6d6] Requesting connection for device 364BE462-64FB-4DF8-8207-68405537E436 on local port 8100
-2026-12-26 19:58:45:534 [e5ac4e66][XCUITestDriver@f6d6] Successfully requested the connection for 364BE462-64FB-4DF8-8207-68405537E436:8100
-2026-12-26 19:58:45:610 [e5ac4e66][XCUITestDriver@f6d6] Installing prebuilt WDA at '/tmp/wda/WebDriverAgentRunner-Runner.app'. Bundle identifier: com.facebook.WebDriverAgentRunner.xctrunner.
-2026-12-26 19:59:04:243 [e5ac4e66][XCUITestDriver@f6d6] The app has been successfully installed in 14407ms
-2026-12-26 19:59:04:572 [e5ac4e66][XCUITestDriver@f6d6] Selected 'simulator' WebDriverAgent startup strategy
-2026-12-26 19:59:04:651 [e5ac4e66][XCUITestDriver@f6d6] Launching WebDriverAgent on the device without xcodebuild
-2026-12-26 19:59:08:183 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:08:509 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:08:849 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:09:189 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:10:172 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:11:194 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:11:528 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:12:456 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:12:991 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:13:296 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:13:608 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:14:030 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:14:334 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:14:639 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:14:942 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:15:280 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:15:585 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:15:888 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:16:213 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:16:592 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:17:491 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:17:874 [e5ac4e66][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
-2026-12-26 19:59:18:402 [e5ac4e66][XCUITestDriver@f6d6] WDA session startup took 164ms
-2026-12-26 19:59:18:404 [e5ac4e66][XCUITestDriver@f6d6] WebDriverAgent version: '17.7.1'
-2026-12-26 19:59:18:408 [e5ac4e66][XCUITestDriver@f6d6] Requesting connection for device 364BE462-64FB-4DF8-8207-68405537E436 on local port 9100, device port 9100
-2026-12-26 19:59:18:408 [e5ac4e66][XCUITestDriver@f6d6] Successfully requested the connection for 364BE462-64FB-4DF8-8207-68405537E436:9100
-2026-12-26 19:59:18:408 [e5ac4e66][BaseDriver] Unsubscribing f6d6b33f-a4d6-45a6-8bbc-6ed688b171a1 from topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 19:59:18:408 [e5ac4e66][BaseDriver] Subscribing f6d6b33f-a4d6-45a6-8bbc-6ed688b171a1 to topic 'xcuitest:sessionUdidClaimed'
-2026-12-26 19:59:18:409 [e5ac4e66][AppiumDriver@df15] New XCUITestDriver session created successfully, session e5ac4e66-4b6f-47b4-bb72-588a3d055115 added to master session list
-2026-12-26 19:59:18:431 [HTTP] <-- POST /session 200 86696 ms - 627
-2026-12-26 20:00:14:068 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeWebView'"}
-2026-12-26 20:00:15:778 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/elements 200 1790 ms - 395
-2026-12-26 20:00:15:780 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/element/48000000-0000-0000-D814-000000000000/rect 
-2026-12-26 20:00:15:782 [e5ac4e66][XCUITestDriver@f6d6] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 20:00:16:010 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/element/48000000-0000-0000-D814-000000000000/rect 200 229 ms - 48
-2026-12-26 20:00:16:210 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
-2026-12-26 20:00:16:361 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/elements 200 150 ms - 139
-2026-12-26 20:00:16:366 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/element/29000000-0000-0000-D814-000000000000/rect 
-2026-12-26 20:00:16:367 [e5ac4e66][XCUITestDriver@f6d6] Driver proxy active, passing request on via HTTP proxy
-2026-12-26 20:00:16:457 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/element/29000000-0000-0000-D814-000000000000/rect 200 91 ms - 50
-2026-12-26 20:00:16:461 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: tap","args":[{"x":364.5,"y":620}]}
-2026-12-26 20:00:16:469 [e5ac4e66][XCUITestDriver@f6d6] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:00:17:220 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 758 ms - 14
-2026-12-26 20:00:18:575 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
-2026-12-26 20:00:18:674 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/elements 200 100 ms - 12
-2026-12-26 20:00:18:679 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:00:19:339 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 659 ms - 27349
-2026-12-26 20:00:32:049 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":420}]}
-2026-12-26 20:00:32:053 [e5ac4e66][XCUITestDriver@f6d6] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:00:32:910 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 860 ms - 14
-2026-12-26 20:00:35:389 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: tap","args":[{"x":150.75,"y":748}]}
-2026-12-26 20:00:35:394 [e5ac4e66][XCUITestDriver@f6d6] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:00:36:045 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 655 ms - 14
-2026-12-26 20:00:37:668 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: tap","args":[{"x":186.5625,"y":288}]}
-2026-12-26 20:00:37:670 [e5ac4e66][XCUITestDriver@f6d6] Proxying to WDA with an unknown route: POST /wda/tap
-2026-12-26 20:00:38:554 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 729 ms - 14
-2026-12-26 20:00:49:514 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:00:59:778 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 10258 ms - 14
-2026-12-26 20:01:08:535 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:01:13:315 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 4747 ms - 54422
-2026-12-26 20:01:13:553 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: pressButton","args":[{"name":"home"}]}
-2026-12-26 20:01:14:041 [e5ac4e66][XCUITestDriver@f6d6] Proxying to WDA with an unknown route: POST /wda/pressButton
-2026-12-26 20:01:14:871 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 1317 ms - 14
-2026-12-26 20:05:42:110 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:05:49:086 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 6996 ms - 14
-2026-12-26 20:05:55:446 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:06:01:534 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 6066 ms - 14
-2026-12-26 20:06:09:177 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:06:15:528 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 6352 ms - 54014
-2026-12-26 20:06:15:845 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:06:20:013 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 4112 ms - 14
-2026-12-26 20:06:31:674 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:06:34:481 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 2796 ms - 14
-2026-12-26 20:06:41:279 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:06:47:518 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 6307 ms - 54014
-2026-12-26 20:06:47:978 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:06:52:822 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 4809 ms - 14
-2026-12-26 20:06:56:754 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:06:59:976 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3221 ms - 14
-2026-12-26 20:07:11:685 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:07:17:649 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 5967 ms - 54012
-2026-12-26 20:07:17:835 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: pressButton","args":[{"name":"home"}]}
-2026-12-26 20:07:17:852 [e5ac4e66][XCUITestDriver@f6d6] Proxying to WDA with an unknown route: POST /wda/pressButton
-2026-12-26 20:07:19:335 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 1480 ms - 14
-2026-12-26 20:08:38:134 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:08:41:818 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3684 ms - 14
-2026-12-26 20:08:45:660 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:08:48:847 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3114 ms - 14
-2026-12-26 20:08:54:682 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:08:59:633 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 4951 ms - 54014
-2026-12-26 20:09:00:184 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:09:03:553 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3372 ms - 14
-2026-12-26 20:09:07:319 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:09:09:872 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 2384 ms - 14
-2026-12-26 20:09:20:994 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:09:25:581 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 4586 ms - 53982
-2026-12-26 20:09:26:081 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:09:30:245 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 4120 ms - 14
-2026-12-26 20:09:33:922 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:09:36:233 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 2306 ms - 14
-2026-12-26 20:09:40:925 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:09:45:367 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 4442 ms - 53982
-2026-12-26 20:09:45:788 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:09:49:187 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3394 ms - 14
-2026-12-26 20:09:52:952 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:09:55:280 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 2325 ms - 14
-2026-12-26 20:10:00:820 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:10:04:761 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 3943 ms - 53982
-2026-12-26 20:10:05:261 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:10:09:212 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3644 ms - 14
-2026-12-26 20:10:12:758 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:10:15:036 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 2273 ms - 14
-2026-12-26 20:10:19:490 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:10:23:216 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 3726 ms - 53982
-2026-12-26 20:10:23:681 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:10:27:987 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 4302 ms - 14
-2026-12-26 20:10:32:093 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:10:34:478 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 2383 ms - 14
-2026-12-26 20:10:38:768 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:10:43:984 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 5216 ms - 53982
-2026-12-26 20:10:44:245 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: pressButton","args":[{"name":"home"}]}
-2026-12-26 20:10:44:250 [e5ac4e66][XCUITestDriver@f6d6] Proxying to WDA with an unknown route: POST /wda/pressButton
-2026-12-26 20:10:45:768 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 1521 ms - 14
-2026-12-26 20:11:18:277 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:11:21:446 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3171 ms - 14
-2026-12-26 20:11:25:434 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:11:28:502 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3039 ms - 14
-2026-12-26 20:11:34:325 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:11:38:742 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 4418 ms - 53980
-2026-12-26 20:11:39:116 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:11:42:803 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3675 ms - 14
-2026-12-26 20:11:46:453 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: lock","args":[{}]}
-2026-12-26 20:11:48:651 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 2192 ms - 14
-2026-12-26 20:11:53:084 [e5ac4e66][HTTP] --> GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 
-2026-12-26 20:11:57:880 [HTTP] <-- GET /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/source 200 4797 ms - 53988
-2026-12-26 20:11:58:359 [e5ac4e66][HTTP] --> POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync {"script":"mobile: unlock","args":[{}]}
-2026-12-26 20:12:02:262 [HTTP] <-- POST /session/e5ac4e66-4b6f-47b4-bb72-588a3d055115/execute/sync 200 3879 ms - 14
+	http://192.168.64.13:4723/
+2026-12-26 20:15:15:832 [Appium] You have enabled CORS requests from any host. Be careful not to visit sites which could maliciously try to start Appium sessions on your machine
+2026-12-26 20:15:15:832 [Appium] Available drivers:
+2026-12-26 20:15:15:832 [Appium]   - xcuitest@13.15.0 (automationName 'XCUITest')
+2026-12-26 20:15:15:832 [Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
+2026-12-26 20:15:23:033 [HTTP] --> GET /status 
+2026-12-26 20:15:23:042 [HTTP] <-- GET /status 200 8 ms - 110
+2026-12-26 20:17:37:377 [HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"platformName":"iOS","appium:automationName":"XCUITest","appium:udid":"364BE462-64FB-4DF8-8207-68405537E436","appium:noReset":true,"appium:newCommandTimeout":900,"appium:wdaLaunchTimeout":600000,"appium:wdaConnectionTimeout":600000,"appium:waitForIdleTimeout":0,"appium:shouldTerminateApp":false,"appium:usePreinstalledWDA":true,"appium:prebuiltWDAPath":"/tmp/wda/WebDriverAgentRunner-Runner.app"}}}
+2026-12-26 20:17:37:478 [Appium] Attempting to find matching driver for automationName 'XCUITest' and platformName 'iOS'
+2026-12-26 20:17:37:479 [Appium] The 'xcuitest' driver was installed and matched caps.
+2026-12-26 20:17:37:479 [Appium] Will require it at /Users/runner/.appium/node_modules/appium-xcuitest-driver
+2026-12-26 20:17:37:578 [AppiumDriver@7775] Appium v4.1.0 creating new XCUITestDriver (v13.15.0) session
+2026-12-26 20:17:37:578 [AppiumDriver@7775] Checking BaseDriver versions for Appium and XCUITestDriver
+2026-12-26 20:17:37:578 [AppiumDriver@7775] Appium's BaseDriver version is 11.0.3
+2026-12-26 20:17:37:578 [AppiumDriver@7775] XCUITestDriver's BaseDriver version is 11.0.3
+2026-12-26 20:17:37:595 [AppiumDriver@7775] Enabling relaxed security for this session as per the server configuration. All insecure features will be enabled unless explicitly disabled by --deny-insecure
+2026-12-26 20:17:38:918 [XCUITestDriver@9943] The desired capabilities include neither an app nor a bundleId. WebDriverAgent will be started without the default app
+2026-12-26 20:17:38:948 [XCUITestDriver@9943] 'platformVersion' capability ('undefined') is not a valid version number. Consider fixing it or be ready to experience an inconsistent driver behavior.
+2026-12-26 20:17:38:949 [c00c2af5][XCUITestDriver@9943] Session created with session id: c00c2af5-b568-4447-9b10-b4928fa3553b
+2026-12-26 20:17:51:008 [c00c2af5][XCUITestDriver@9943] Constructing iOS simulator for Xcode version 16.4 with udid '364BE462-64FB-4DF8-8207-68405537E436'
+2026-12-26 20:17:57:685 [c00c2af5][XCUITestDriver@9943] No platformVersion specified. Using device version: '26.2'
+2026-12-26 20:17:58:530 [c00c2af5][XCUITestDriver@9943] Determining device to run tests on: udid: '364BE462-64FB-4DF8-8207-68405537E436', real device: false
+2026-12-26 20:18:00:548 [c00c2af5][BaseDriver] Subscribing 99439946-582d-4d4f-91c8-1de880ac7b02 to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:18:00:802 [c00c2af5][BaseDriver] Subscribing 99439946-582d-4d4f-91c8-1de880ac7b02 to topic 'xcuitest:sessionUdidContended'
+2026-12-26 20:18:01:054 [c00c2af5][BaseDriver] Subscribing 99439946-582d-4d4f-91c8-1de880ac7b02 to topic 'xcuitest:sessionUdidReleased'
+2026-12-26 20:18:01:383 [c00c2af5][BaseDriver] Unsubscribing 99439946-582d-4d4f-91c8-1de880ac7b02 from topic 'xcuitest:sessionUdidContended'
+2026-12-26 20:18:01:384 [c00c2af5][BaseDriver] Unsubscribing 99439946-582d-4d4f-91c8-1de880ac7b02 from topic 'xcuitest:sessionUdidReleased'
+2026-12-26 20:18:01:873 [c00c2af5][XCUITestDriver@9943] Using WDA path: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent'
+2026-12-26 20:18:01:873 [c00c2af5][XCUITestDriver@9943] Using WDA agent: '/Users/runner/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj'
+2026-12-26 20:18:14:175 [c00c2af5][XCUITestDriver@9943] Setting up simulator
+2026-12-26 20:19:10:201 [c00c2af5][XCUITestDriver@9943] Both Simulator with UDID '364BE462-64FB-4DF8-8207-68405537E436' and the UI client are currently running
+2026-12-26 20:19:16:315 [c00c2af5][XCUITestDriver@9943] Requesting connection for device 364BE462-64FB-4DF8-8207-68405537E436 on local port 8100
+2026-12-26 20:19:16:317 [c00c2af5][XCUITestDriver@9943] Successfully requested the connection for 364BE462-64FB-4DF8-8207-68405537E436:8100
+2026-12-26 20:19:18:595 [c00c2af5][XCUITestDriver@9943] Installing prebuilt WDA at '/tmp/wda/WebDriverAgentRunner-Runner.app'. Bundle identifier: com.facebook.WebDriverAgentRunner.xctrunner.
+2026-12-26 20:19:47:438 [c00c2af5][XCUITestDriver@9943] The app has been successfully installed in 20335ms
+2026-12-26 20:19:47:620 [c00c2af5][XCUITestDriver@9943] Selected 'simulator' WebDriverAgent startup strategy
+2026-12-26 20:19:47:621 [c00c2af5][XCUITestDriver@9943] Launching WebDriverAgent on the device without xcodebuild
+2026-12-26 20:19:49:652 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:51:178 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:51:758 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:52:663 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:53:855 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:54:797 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:55:138 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:55:496 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:55:903 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:56:242 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:56:637 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:57:038 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:57:867 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:58:299 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:19:59:991 [c00c2af5][WD Proxy] connect ECONNREFUSED 127.0.0.1:8100
+2026-12-26 20:20:00:821 [c00c2af5][XCUITestDriver@9943] WDA session startup took 199ms
+2026-12-26 20:20:00:822 [c00c2af5][XCUITestDriver@9943] WebDriverAgent version: '17.7.1'
+2026-12-26 20:20:00:825 [c00c2af5][XCUITestDriver@9943] Requesting connection for device 364BE462-64FB-4DF8-8207-68405537E436 on local port 9100, device port 9100
+2026-12-26 20:20:00:825 [c00c2af5][XCUITestDriver@9943] Successfully requested the connection for 364BE462-64FB-4DF8-8207-68405537E436:9100
+2026-12-26 20:20:00:826 [c00c2af5][BaseDriver] Unsubscribing 99439946-582d-4d4f-91c8-1de880ac7b02 from topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:20:00:826 [c00c2af5][BaseDriver] Subscribing 99439946-582d-4d4f-91c8-1de880ac7b02 to topic 'xcuitest:sessionUdidClaimed'
+2026-12-26 20:20:00:826 [c00c2af5][AppiumDriver@7775] New XCUITestDriver session created successfully, session c00c2af5-b568-4447-9b10-b4928fa3553b added to master session list
+2026-12-26 20:20:00:844 [HTTP] <-- POST /session 200 143425 ms - 627
+2026-12-26 20:21:06:962 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeWebView'"}
+2026-12-26 20:21:08:793 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements 200 1840 ms - 395
+2026-12-26 20:21:08:800 [c00c2af5][HTTP] --> GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/element/48000000-0000-0000-6C14-000000000000/rect 
+2026-12-26 20:21:08:803 [c00c2af5][XCUITestDriver@9943] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 20:21:08:970 [HTTP] <-- GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/element/48000000-0000-0000-6C14-000000000000/rect 200 169 ms - 48
+2026-12-26 20:21:09:221 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
+2026-12-26 20:21:09:450 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements 200 227 ms - 139
+2026-12-26 20:21:09:454 [c00c2af5][HTTP] --> GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/element/29000000-0000-0000-6C14-000000000000/rect 
+2026-12-26 20:21:09:455 [c00c2af5][XCUITestDriver@9943] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 20:21:09:562 [HTTP] <-- GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/element/29000000-0000-0000-6C14-000000000000/rect 200 108 ms - 50
+2026-12-26 20:21:09:565 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":364.5,"y":620}]}
+2026-12-26 20:21:09:574 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:21:10:329 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 763 ms - 14
+2026-12-26 20:21:11:632 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
+2026-12-26 20:21:11:803 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements 200 170 ms - 139
+2026-12-26 20:21:11:806 [c00c2af5][HTTP] --> GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/element/29000000-0000-0000-6C14-000000000000/rect 
+2026-12-26 20:21:11:808 [c00c2af5][XCUITestDriver@9943] Driver proxy active, passing request on via HTTP proxy
+2026-12-26 20:21:11:899 [HTTP] <-- GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/element/29000000-0000-0000-6C14-000000000000/rect 200 92 ms - 50
+2026-12-26 20:21:11:900 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":364.5,"y":620}]}
+2026-12-26 20:21:11:901 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:21:12:723 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 816 ms - 14
+2026-12-26 20:21:14:109 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements {"using":"-ios predicate string","value":"type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}"}
+2026-12-26 20:21:14:404 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/elements 200 297 ms - 12
+2026-12-26 20:21:14:418 [c00c2af5][HTTP] --> GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 
+2026-12-26 20:21:15:327 [HTTP] <-- GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 200 908 ms - 27349
+2026-12-26 20:21:31:111 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":420}]}
+2026-12-26 20:21:31:121 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:21:32:062 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 952 ms - 14
+2026-12-26 20:21:35:059 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":150.75,"y":748}]}
+2026-12-26 20:21:35:070 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:21:35:956 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 899 ms - 14
+2026-12-26 20:21:37:626 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":186.5625,"y":288}]}
+2026-12-26 20:21:37:627 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:21:39:421 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 1784 ms - 14
+2026-12-26 20:21:42:792 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: lock","args":[{}]}
+2026-12-26 20:21:48:259 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 5384 ms - 14
+2026-12-26 20:21:56:129 [c00c2af5][HTTP] --> GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 
+2026-12-26 20:22:01:896 [HTTP] <-- GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 200 5768 ms - 38073
+2026-12-26 20:22:02:133 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: pressButton","args":[{"name":"home"}]}
+2026-12-26 20:22:02:187 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/pressButton
+2026-12-26 20:22:03:177 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 1044 ms - 14
+2026-12-26 20:22:13:856 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":281,"y":620}]}
+2026-12-26 20:22:13:865 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:22:15:169 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 1319 ms - 14
+2026-12-26 20:22:25:116 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":206,"y":620}]}
+2026-12-26 20:22:25:126 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:22:26:007 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 895 ms - 14
+2026-12-26 20:22:28:289 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":206,"y":620}]}
+2026-12-26 20:22:28:290 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:22:29:131 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 844 ms - 14
+2026-12-26 20:22:32:523 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: unlock","args":[{}]}
+2026-12-26 20:22:38:656 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 6126 ms - 14
+2026-12-26 20:22:46:211 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: lock","args":[{}]}
+2026-12-26 20:22:49:598 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 3315 ms - 14
+2026-12-26 20:22:57:420 [c00c2af5][HTTP] --> GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 
+2026-12-26 20:23:01:665 [HTTP] <-- GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 200 4244 ms - 37669
+2026-12-26 20:23:01:917 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: pressButton","args":[{"name":"home"}]}
+2026-12-26 20:23:01:926 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/pressButton
+2026-12-26 20:23:03:852 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 1928 ms - 14
+2026-12-26 20:23:11:083 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":281,"y":620}]}
+2026-12-26 20:23:11:095 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:23:11:811 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 727 ms - 14
+2026-12-26 20:23:22:200 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":206,"y":620}]}
+2026-12-26 20:23:22:204 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:23:23:220 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 985 ms - 14
+2026-12-26 20:23:25:588 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":206,"y":620}]}
+2026-12-26 20:23:25:594 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:23:26:363 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 775 ms - 14
+2026-12-26 20:23:29:923 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: unlock","args":[{}]}
+2026-12-26 20:23:34:974 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 4929 ms - 14
+2026-12-26 20:23:53:848 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: tap","args":[{"x":200,"y":322}]}
+2026-12-26 20:23:53:874 [c00c2af5][XCUITestDriver@9943] Proxying to WDA with an unknown route: POST /wda/tap
+2026-12-26 20:23:55:133 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 1314 ms - 14
+2026-12-26 20:23:57:527 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: lock","args":[{}]}
+2026-12-26 20:24:04:511 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 6584 ms - 14
+2026-12-26 20:24:12:909 [c00c2af5][HTTP] --> GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 
+2026-12-26 20:24:17:672 [HTTP] <-- GET /session/c00c2af5-b568-4447-9b10-b4928fa3553b/source 200 4762 ms - 38267
+2026-12-26 20:24:17:970 [c00c2af5][HTTP] --> POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync {"script":"mobile: unlock","args":[{}]}
+2026-12-26 20:24:20:993 [HTTP] <-- POST /session/c00c2af5-b568-4447-9b10-b4928fa3553b/execute/sync 200 3020 ms - 14
