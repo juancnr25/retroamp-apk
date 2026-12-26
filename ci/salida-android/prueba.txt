@@ -1,24 +1,13 @@
 OK    3.0.0 lista "3.0.0"
 OK    3.0.0 lee la música 
-  3.0.0 {"t":3.09,"paused":false,"pos":0,"q":4,"cur":"Tema 1","ar":"Prueba 1","loading":false,"status":"","src":"http://127.0.0.1:40933/media?k=8fd58f3956f2a90ae89ddb498f1bb","active":0}
+  3.0.0 {"t":3.54,"paused":false,"pos":0,"q":4,"cur":"Tema 1","ar":"Prueba 1","loading":false,"status":"","src":"http://127.0.0.1:41647/media?k=56d9294f95395398bbe47fa288e19","active":0}
 2 bien 0 mal
 Performing Streamed Install
 Success
-OK    3.1.0 instalada encima "3.1.0"
-OK    arranca 
-OK    conserva canciones y ajustes [4,4,0.7,true,1]
-OK    detecta el parlante del celular [{"name":"Parlante del celular","type":2},"celular",1]
-  nativo {"name":"sdk_gphone64_x86_64","type":2}
-OK    suena con la etapa nueva {"ctx":"running","mae":true,"pk":0.705,"pos":0,"t":3.1,"paused":false,"sr":48000,"lat":0.152}
-  perfil [{"hp":35,"mono":1,"enh":0,"power":0.55,"ceiling":-1},{"Parlante del celular":{"p":"lg","w":1}}]
-OK    12 s sin atraso del motor {"reloj":-0.016,"silencios":0}
-  pantalla mWakefulness=Asleep
-OK    pantalla apagada: sigue y pasa de canción [{"ctx":"running","mae":true,"pk":0.505,"pos":0,"t":29.6,"paused":false,"sr":48000,"lat":0.184},{"ctx":"running","mae":true,"pk":0.461,"pos":1,"t":25.1,"paused":false,"sr":48000,"lat":0.16}]
-OK    botón siguiente con pantalla apagada {"ctx":"running","mae":true,"pk":0.728,"pos":2,"t":2.5,"paused":false,"sr":48000,"lat":0.168}
-OK    botón pausa {"ctx":"running","mae":true,"pk":0,"pos":2,"t":2.5,"paused":true,"sr":48000,"lat":0.168}
-OK    botón reproducir {"ctx":"running","mae":true,"pk":0.334,"pos":2,"t":4,"paused":false,"sr":48000,"lat":0.168}
-OK    notificación "android.title=String (Tema 3)\n                android.text=String (Prueba 3)"
-ERROR Error: {"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":119,"scriptId":"49","exception":{"type":"object","subtype":"error","className":"TypeError","description":"TypeError: Cannot read properties of undefined (reading 'querySelector')\n    at <anonymous>:1:120\n    at <anonymous>:1:179","objectId":"-2376899094928597551.1.2"}}
-    at file:///home/runner/work/retroamp-apk/retroamp-apk/ci/prueba.mjs:17:285
-    at async file:///home/runner/work/retroamp-apk/retroamp-apk/ci/prueba.mjs:51:7
-11 bien 1 mal
+ERROR Error: la app no está en marcha
+    at connect (file:///home/runner/work/retroamp-apk/retroamp-apk/ci/prueba.mjs:12:19)
+    at file:///home/runner/work/retroamp-apk/retroamp-apk/ci/prueba.mjs:25:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+0 bien 1 mal
