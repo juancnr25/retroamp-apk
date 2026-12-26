@@ -16,7 +16,7 @@ class H(BaseHTTPRequestHandler):
             except queue.Empty: c = {}
             return self.send(json.dumps(c).encode())
         if p == '/sw.js': return self.send(b'', code=404)
-        f = 'ci/agente.js' if p == '/__agente.js' else 'ci/media' + p[2:] if p.startswith('/m/') else ROOT + (p if p != '/' else '/index.html')
+        f = 'ci/agente.js' if p == '/__agente.js' else 'ci/simple.html' if p == '/simple.html' else 'ci/media' + p[2:] if p.startswith('/m/') else ROOT + (p if p != '/' else '/index.html')
         if not os.path.isfile(f): return self.send(b'', code=404)
         b = open(f, 'rb').read()
         if f.endswith('index.html'): b = b.replace(b'</head>', b'<script src="/__agente.js"></script></head>', 1)
@@ -49,6 +49,11 @@ class Phone:
         s.sid = wd('POST', '/session', {'capabilities': {'alwaysMatch': {'platformName': 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': udid, 'appium:noReset': True, 'appium:newCommandTimeout': 900, 'appium:wdaLaunchTimeout': 600000, 'appium:wdaConnectionTimeout': 600000, 'appium:waitForIdleTimeout': 0, 'appium:shouldTerminateApp': False, **({'appium:usePreinstalledWDA': True, 'appium:prebuiltWDAPath': os.environ['WDA']} if os.path.isdir(os.environ.get('WDA', '')) else {})}}})['sessionId']
     def w(s, m, p, b=None): return wd(m, f'/session/{s.sid}{p}', b)
     def ex(s, script, **a): return s.w('POST', '/execute/sync', {'script': script, 'args': [a]})
+    def bloquear(s, n):
+        for k in range(3):
+            try: s.ex('mobile: lock'); break
+            except Exception as e: print('  bloqueo', k, str(e)[:120])
+        time.sleep(3)
     def shot(s, n): sh(f'xcrun simctl io {s.udid} screenshot {OUT}/{n}.png')
     def find(s, pred): 
         r = s.w('POST', '/elements', {'using': '-ios predicate string', 'value': pred}); return [list(e.values())[0] for e in r]
@@ -81,7 +86,7 @@ def wait_sa(sa, tmo=60):
 
 CT = "const m=await import('./js/player.js');"
 def controles(ph, n):
-    ph.shot(n)
+    ph.shot(n + '-bloqueada')
     import re
     x = ph.w('GET', '/source'); open(f'{OUT}/arbol-{n}.xml', 'w').write(x); r = []
     for m in re.finditer(r'<(XCUIElementType\w+) ([^>]*)', x):
@@ -105,16 +110,24 @@ MEDIA = [
  ('etiqueta simple, motor suspendido, sin seekto', "navigator.mediaSession.setActionHandler('seekto',null);"),
 ]
 def media(ph):
+    CTL = (281, 620); PAU = (206, 620)
     t('importa', js(IMP, 0, 40) == 4); ph.web('[data-nav=lib]'); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta'); time.sleep(3); js('__jc.player.repeat=1')
-    for i, (n, c) in enumerate(MEDIA):
-        try:
-            js("const m=await import('./js/player.js');" + W + " if(!E.el.paused&&E.el.duration-E.el.currentTime<35) m.seekTo(1); " + c, 0, 30); time.sleep(1.5); s = js(S)
-            ph.ex('mobile: lock'); time.sleep(2.5); r = controles(ph, f'm{i}'); d = js(S, 0, 10); print(f'## {n}:', r, '| bloqueado', d['els'], d['ctx'], 'pk', d['pk'], flush=True)
-            if i in (0, 3, 9): ph.ex('mobile: pressButton', name='home'); time.sleep(2.5); ph.shot(f'm{i}b'); d = js(S, 0, 10); print('     tras encender la pantalla', d['els'], d['ctx'], 'pk', d['pk'], flush=True)
-            if d['pk'] < .001: js("const m=await import('./js/player.js'); if(!m.isPlaying()) m.togglePlay()", 0, 10); print('     la reanudé')
-        except Exception as e: print(f'## {n}: ERROR', str(e)[:300], flush=True)
-        try: ph.ex('mobile: unlock'); time.sleep(1.5)
-        except Exception as e: print('unlock', str(e)[:200])
+    def paso(n, f, *x):
+        try: f(*x)
+        except Exception as e: bad.append(n); print('ERROR', n, str(e)[:300], flush=True)
+        try: ph.ex('mobile: unlock'); time.sleep(2)
+        except Exception as e: print('unlock', str(e)[:100])
+    def uno(n, auto):
+        if auto: js("const m=await import('./js/player.js'); m.seekTo(m.curDur()-2)"); time.sleep(5)
+        ph.bloquear(0); r = controles(ph, n); print('##', n, r, flush=True); t(n + ': anterior y siguiente', 'Next Track' in r, '')
+        a = js(S, 0, 12); ph.ex('mobile: pressButton', name='home'); time.sleep(2.5); ph.shot(n + '-encendida'); b = js(S, 0, 12); t(n + ': sigue al encender la pantalla', b['pk'] > .001, b)
+        ph.tapxy(*CTL); time.sleep(3.5); c = js(S, 0, 12); t(n + ': toque en siguiente', c['pos'] != b['pos'] and c['pk'] > .001, (b['pos'], c)); ph.shot(n + '-siguiente')
+        ph.tapxy(*PAU); time.sleep(2); d = js(S, 0, 12); print('   toque en pausa', d['els'], d['pk']); ph.tapxy(*PAU); time.sleep(3); e = js(S, 0, 12); t(n + ': pausa y sigue', d['pk'] < .001 and e['pk'] > .001, (d['els'], e['els'], e['pk']))
+    paso('primera canción', uno, 'primera', False); paso('tras pasar sola', uno, 'sola', True)
+    def simple():
+        sh(f'xcrun simctl openurl {ph.udid} http://127.0.0.1:8200/simple.html'); time.sleep(6); ph.tapxy(200, 260 + ph.off[1]); time.sleep(2); print('   página simple', js('return __state()', 0, 12))
+        ph.bloquear(0); print('## página simple, una etiqueta audio sin motor:', controles(ph, 'simple'), js('return __state()', 0, 12), flush=True)
+    paso('simple', simple)
 def musica(ph, sa, tag):
     t(tag + ' importa 4 canciones', js(IMP, sa, 40) == 4)
     ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
@@ -123,7 +136,7 @@ def musica(ph, sa, tag):
     g = js("const E=__jc.engine,c0=E.ctx.currentTime,t0=performance.now();let z=0,b=new Float32Array(2048);while(performance.now()-t0<8000){await new Promise(r=>setTimeout(r,40));E.analyser.getFloatTimeDomainData(b);let p=0;for(const v of b)p=Math.max(p,Math.abs(v));if(p<1e-4)z++} return [(E.ctx.currentTime-c0)-(performance.now()-t0)/1000,z,E.ctx.sampleRate,E.ctx.baseLatency]", sa); t(tag + ' 8 s sin atraso del motor', abs(g[0]) < .3 and g[1] < 8, g)
     ph.web('#npOut', sa); time.sleep(1); ph.web('[data-out=lg]', sa); time.sleep(.6); ph.shot(tag + '-salida'); js("document.querySelector('#sheetSound [data-close]').click()", sa); time.sleep(.6)
     js(CT + "m.seekTo(m.curDur()-26)", sa); a = js(S, sa); n0 = len(TL); print('   antes de bloquear', a, flush=True)
-    ph.ex('mobile: lock'); time.sleep(5); ph.shot(tag + '-bloqueado'); time.sleep(40)
+    ph.bloquear(0); time.sleep(2); ph.shot(tag + '-bloqueado'); time.sleep(40)
     lat = [x for x in TL[n0:] if x.get('oculto')]
     print('   línea de tiempo bloqueado:'); [print('    ', x['at'], x['ctx'], x['ct'], 'pk', x['pk'], 'pos', x['pos'], x['els'], x['tema']) for x in lat[::max(1, len(lat) // 16)]]
     try: s = js(S, sa, 12)
@@ -185,31 +198,9 @@ def main():
     # Instalar en la pantalla de inicio
     try:
         ph.shot('2-antes-instalar')
-        if not ph.tapel("name IN {'MoreMenuButton','MoreMenuItem'} OR (type == 'XCUIElementTypeButton' AND label == 'More')", 'menu', 6): ph.tapxy(367, 824)
-        time.sleep(1.5); ph.shot('2-menu'); ph.tapxy(215, 541); time.sleep(5); ph.shot('2-compartir'); open(f'{OUT}/arbol-compartir.xml', 'w').write(ph.w('GET', '/source'))
-        for k in range(4):
-            if ph.find("label == 'Add to Home Screen'"): break
-            if ph.find("label == 'View More'"): ph.tapel("label == 'View More'", 'mas')
-            else: ph.ex('mobile: dragFromToForDuration', duration=.3, fromX=200, fromY=760, toX=200, toY=420)
-            time.sleep(1.2); ph.shot('2-hoja')
-        # las coordenadas de la hoja vienen corridas la altura de la barra de estado
-        def hoja(pred, n, corr):
-            e = ph.find(pred)
-            if not e: print('  sin', n); return False
-            q = ph.rect(e[0]); print('  ', n, q, 'corrijo', corr); ph.tapxy(q['x'] + q['width'] / 2, q['y'] + q['height'] / 2 + corr); time.sleep(4); ph.shot('2-' + n); return True
-        hoja("label == 'Add to Home Screen' AND type == 'XCUIElementTypeCell'", 'agregar', 62)
-        open(f'{OUT}/arbol-agregar.xml', 'w').write(ph.w('GET', '/source'))
-        for corr in (0, 62, 30):
-            if not hoja("label == 'Add' AND type == 'XCUIElementTypeButton'", 'confirmar', corr): break
-        ph.shot('2-inicio')
-        ico = "type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'"
-        for k in range(5):
-            e = ph.find(ico)
-            if e:
-                q = ph.rect(e[0]); print('   ícono', q)
-                if 0 <= q['x'] < 390: break
-            ph.ex('mobile: swipe', direction='left' if not e or q['x'] >= 390 else 'right'); time.sleep(1.5)
-        ph.shot('3-icono'); ph.tapel("type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'", 'icono'); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
+        # coordenadas fijas del iPhone de 402x874 (leer la hoja de compartir tarda minutos)
+        for n, x, y, w in (('menu', 344, 816, 3), ('compartir', 215, 541, 7), ('mas', 334, 778, 4), ('agregar', 200, 640, 9), ('confirmar', 353, 110, 7)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
+        ph.shot('3-icono'); ph.tapxy(340, 222); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
         ph.off = (0, 0); js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})", 1); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp', 1); print('toque llega a', tp); 
         if tp: ph.off = (200 - tp[0], 420 - tp[1])
         musica(ph, 1, 'app'); print('errores', js('return __errs.slice(-12)', 1)); radio(ph, 1, 'app')

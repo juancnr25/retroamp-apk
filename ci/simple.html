@@ -1,0 +1,3 @@
+<!doctype html><html class="ready"><head><meta name="viewport" content="width=device-width"><script src="/__agente.js"></script></head><body style="background:#223">
+<button id="b" style="position:fixed;left:100px;top:200px;width:200px;height:120px;font-size:30px">Sonar</button><audio id="a" src="/m/c1.mp3" loop></audio>
+<script>const a=document.getElementById('a');window.__state=()=>({listo:1,t:a.currentTime,paused:a.paused});document.getElementById('b').onclick=async()=>{await a.play();navigator.mediaSession.metadata=new MediaMetadata({title:'Simple',artist:'Control'});navigator.mediaSession.setActionHandler('nexttrack',()=>{window.__n=(window.__n||0)+1});navigator.mediaSession.setActionHandler('previoustrack',()=>{})}</script></body></html>
