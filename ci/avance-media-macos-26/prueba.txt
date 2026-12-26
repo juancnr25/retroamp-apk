@@ -31,3 +31,6 @@ ConnectionResetError: [Errno 54] Connection reset by peer
 ----------------------------------------
 ## primera ['Not Playing, Prueba 3, Tema 3', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination']
 OK    primera: reproductor con anterior y siguiente 
+ERROR primera Command 'xcrun simctl io 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F screenshot ci/salida-ios-media-macos-26/primera-encendida.png' timed out after 300 seconds
+## sola ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Pause', 'Next Track', 'Playback Destination']
+OK    sola: reproductor con anterior y siguiente 
