@@ -303,7 +303,8 @@ function watchEnd() {
   const left = (el.duration - el.currentTime) / (el.playbackRate || 1);
   // En iPhone bloqueado las canciones se pisan medio segundo: si queda un silencio, iOS duerme la app
   const x = settings.xfade || (IOS_WEB && document.hidden ? 0.5 : 0);
-  if (left > (IOS_WEB ? el.duration - 4 : Math.max(20, x + 12))) return;
+  // La próxima se carga al final: en iPhone, una segunda canción cargada confunde a la pantalla de bloqueo
+  if (left > Math.max(20, x + 12)) return;
   const p = peek(1);
   if (p < 0 || p === player.pos || sleep.end) return;
   if (standby.id !== player.queue[p] || standby.qpos !== p) { prepareStandby(p); return; }
@@ -952,6 +953,8 @@ async function doPublish() {
   if (!artwork[0].type) delete artwork[0].type;
   navigator.mediaSession.metadata = new MediaMetadata({ title: title || 'JcMUsiC', artist, album: i.album || 'JcMUsiC', artwork });
   navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  // iOS olvida los botones puestos antes de sonar y muestra ±10 segundos: se ponen de nuevo con la música en marcha
+  if (IOS_WEB && playing) lockButtons();
   if (!live && navigator.mediaSession.setPositionState && isFinite(d) && d > 0) { try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(c, d), playbackRate: settings.speed || 1 }); } catch {} }
 }
 on('favs', id => { if (player.cur?.id === id) publish(); });
@@ -966,9 +969,11 @@ export let onRemote = () => false;            // el reproductor de video atiende
 export const setRemoteHook = f => { onRemote = f; };
 export function initSystemControls() {
   if (Native) { Native.on('media', ev => { if (!onRemote(ev.action) && REMOTE[ev.action]) REMOTE[ev.action](+ev.value || 0); }); return; }
-  if (!('mediaSession' in navigator)) return;
-  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
-  h('play', REMOTE.play); h('pause', REMOTE.pause); h('stop', REMOTE.stop);
+  if ('mediaSession' in navigator) lockButtons();
+}
+function lockButtons() {
+  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, d => f(d)); } catch {} };
+  h('play', REMOTE.play); h('pause', REMOTE.pause); if (!IOS_WEB) h('stop', REMOTE.stop);
   h('previoustrack', REMOTE.prev); h('nexttrack', REMOTE.next);
   // En iPhone estos dos reemplazarían a anterior y siguiente en la pantalla de bloqueo
   if (!IOS_WEB) {
