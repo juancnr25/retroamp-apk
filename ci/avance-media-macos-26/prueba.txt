@@ -25,3 +25,8 @@ OK    importa
      la reanudé
 ## etiqueta simple, motor sin platinas: ['Not Playing, Prueba 1, Tema 1', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p0.0 s14.5 running pk 0.408
      tras encender la pantalla p0.0 s53.9 running pk 0.454
+## etiqueta simple, motor suspendido: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p2.9 p0.0 running pk 0
+     la reanudé
+## etiqueta simple, motor suspendido, sin seekto: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado p2.9 p0.0 running pk 0
+     la reanudé
+2 bien 0 mal []
