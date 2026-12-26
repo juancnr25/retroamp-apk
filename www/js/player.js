@@ -328,10 +328,23 @@ async function unlockAll() {
     return ok;
   }));
   URL.revokeObjectURL(quiet);
+  try { await mate().play(); if (!mateOn) mate().pause(); } catch { return false; }
   return r.every(Boolean);
 }
-function silence() {
-  const n = 800, v = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
+// iOS no muestra en la pantalla de bloqueo un reproductor que pasa por el ecualizador. Una pista en silencio suena
+// a la par: con ella aparecen los botones, y el título y el avance los pone la canción real
+let mateEl = null, mateOn = false;
+function mate() {
+  if (!mateEl) { mateEl = new Audio(URL.createObjectURL(new Blob([silence(80000)], { type: 'audio/wav' }))); mateEl.loop = true; }
+  return mateEl;
+}
+function syncMate(on) {
+  if (!IOS_WEB || (!on && !mateEl)) return;
+  mateOn = on;
+  if (on && mate().paused) mate().play().catch(() => {}); else if (!on && !mate().paused) mate().pause();
+}
+function silence(n = 800) {
+  const v = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
   w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
   v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
   for (let k = 0; k < n; k++) v.setUint8(44 + k, 128);
@@ -924,7 +937,7 @@ function startTick() {
 let pubT = null, art = { id: null, key: '', data: '' };
 function publish() { clearTimeout(pubT); pubT = setTimeout(doPublish, 30); }
 async function doPublish() {
-  const t = player.cur; if (!t) return;
+  const t = player.cur; if (!t) { syncMate(false); return; }
   const live = t.kind === 'radio', i = info(t), playing = isPlaying() || (player.loading && !player.stopped);
   const title = live ? (t.now || i.title) : i.title, artist = live ? (t.now ? i.title : 'En vivo') : i.artist;
   const d = curDur(), c = curTime();
@@ -954,6 +967,7 @@ async function doPublish() {
   navigator.mediaSession.metadata = new MediaMetadata({ title: title || 'JcMUsiC', artist, album: i.album || 'JcMUsiC', artwork });
   navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
   // iOS olvida los botones puestos antes de sonar y muestra ±10 segundos: se ponen de nuevo con la música en marcha
+  syncMate(playing && !bg.on && !player.raw && !player.embed);
   if (IOS_WEB && playing) lockButtons();
   if (!live && navigator.mediaSession.setPositionState && isFinite(d) && d > 0) { try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(c, d), playbackRate: settings.speed || 1 }); } catch {} }
 }
