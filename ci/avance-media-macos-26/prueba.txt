@@ -59,3 +59,5 @@ OK    importa
 ## A vacía, sin seekto: ERROR {"value":{"error":"unknown error","message":"Error Domain=com.facebook.WebDriverAgent Code=1 \"Timed out while waiting until the screen gets locked\" UserInfo={NSLocalizedDescription=Timed out while waiting until the screen gets locked}","stacktrace":"ProxyRequestError: Request failed with status co
 ## A vacía, manejadores puestos de nuevo: ERROR {"value":{"error":"unknown error","message":"Error Domain=com.facebook.WebDriverAgent Code=1 \"Timed out while waiting until the screen gets locked\" UserInfo={NSLocalizedDescription=Timed out while waiting until the screen gets locked}","stacktrace":"ProxyRequestError: Request failed with status co
 ## A vacía, sin stop: [] | estado p0.0 s0.0 running pk 0 ['paused', 'playback', 'running']
+## A vacía, seekbackward y seekforward en null: [] | estado p0.0 s0.0 running pk 0 ['paused', 'playback', 'running']
+## A vacía, sin setPositionState: [] | estado p0.0 s0.0 running pk 0 ['paused', 'playback', 'running']
