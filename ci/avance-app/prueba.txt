@@ -98,3 +98,5 @@ Traceback (most recent call last):
 ConnectionResetError: [Errno 54] Connection reset by peer
 ----------------------------------------
   no encontré confirmar
+  no encontré icono
+FALLA abre como app 
