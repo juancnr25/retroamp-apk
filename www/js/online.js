@@ -11,6 +11,7 @@ import { cover } from './art.js';
 import { pickList } from './views.js';
 import { nav, hydrateSoon } from './pages.js';
 import { player, playList, playNext, enqueue, pauseNow, radios, yt, ytn, ytCandidates, setRemoteHook } from './player.js';
+import { mergePeru } from './radio.js';
 
 /* ================= Radio ================= */
 let radioList = [], radioSearch = null, radioLoading = false;
@@ -20,13 +21,17 @@ export async function loadRadios(force = false) {
   const cached = await kvGet('radiosPE2', null);
   if (!force && cached && Date.now() - cached.at < 24 * 3600e3 && cached.list?.length) { radioList = cached.list; renderRadios(); return; }
   radioLoading = true;
-  $('radioStatus').textContent = 'Cargando radios del Perú…';
+  $('radioStatus').textContent = 'Cargando más radios del Perú…';
+  // El directorio puede tardar: mientras tanto ya se puede poner una radio
+  if (!radioList.length) { radioList = cached?.list?.length ? cached.list : mergePeru([]); renderRadios(true); }
   try {
     radioList = await radios.peru();
-    kvSet('radiosPE2', { at: Date.now(), list: radioList });
+    if (radioList.length > 20) kvSet('radiosPE2', { at: Date.now(), list: radioList });   // la lista corta no se guarda: la próxima vez se intenta de nuevo
     // Las favoritas guardadas toman los enlaces actualizados
     let changed = false;
-    settings.radioFavs = settings.radioFavs.map(f => { const n = radioList.find(x => x.uuid === f.uuid); if (n && (n.url !== f.url || n.md !== f.md)) { changed = true; return { ...f, url: n.url, md: n.md, alt: n.alt }; } return f; });
+    settings.radioFavs = settings.radioFavs.map(f => { const n = radioList.find(x => x.uuid === f.uuid); if (n && (n.url !== f.url || n.md !== f.md)) { changed = true; return { ...f, url: n.url, md: n.md, alt: n.alt }; }
+      // Guardada antes de que llegara el directorio: toma el identificador definitivo
+      const m = !n && f.uuid?.startsWith('pe-') && radioList.find(x => x.title === f.title); if (m) { changed = true; return { ...f, ...m }; } return f; });
     if (changed) saveSettings();
   } catch (e) {
     if (cached?.list?.length) radioList = cached.list;
@@ -43,12 +48,12 @@ function stationsShown() {
   if (!q) return base;
   return base.filter(s => `${s.title} ${s.artist}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q));
 }
-export function renderRadios() {
+export function renderRadios(partial) {
   if (nav.page !== 'radio') return;
   const list = stationsShown();
   list.forEach(st => { if (!tracks.has(st.id)) tracks.set(st.id, st); });
   document.querySelectorAll('[data-rfilter]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.rfilter === settings.radioFilter && !radioSearch)));
-  const curId = player.cur?.id;
+  const cur = player.cur, curId = cur?.kind === 'radio' && !list.some(x => x.id === cur.id) ? list.find(x => x.title === cur.title)?.id : cur?.id;
   $('radios').innerHTML = list.length ? list.map(st => `
     <li class="row g${st.id === curId ? ' cur' : ''}" data-rid="${esc(st.id)}">
       ${cover(st)}
