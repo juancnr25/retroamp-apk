@@ -8,3 +8,4 @@ toque 200,420 llega a [200, 358]
 OK    importa 
 ## platina A, primera canción: ['Not Playing, Prueba 4, Tema 4', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado s45.3 p0.0 running pk 0.542
      tras encender la pantalla p0.0 s5.6 running pk 0.857
+## pasó sola a B (A recién terminada): [] | bloqueado p0.0 s41.9 running pk 0.447
