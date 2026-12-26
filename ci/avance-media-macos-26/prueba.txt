@@ -2,3 +2,15 @@ sistemas {'iOS-26-4': 11, 'iOS-26-5': 11, 'iOS-26-2': 11}
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-5
 Appium listo 252 s
 FALLA abre en Safari 
+Traceback (most recent call last):
+  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 211, in <module>
+    try: main()
+         ~~~~^^
+  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 185, in main
+    e = ph.find("type == 'XCUIElementTypeWebView'"); r = ph.rect(e[0]) if e else {'x': 0, 'y': 0}; print('página en', r, js('return [innerWidth,innerHeight,document.documentElement.className,navigator.userAgent,!!navigator.audioSession,isSecureContext]'))
+                                                                                                                         ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 34, in js
+    if time.time() - t > tmo: raise TimeoutError('la página no respondió: ' + code[:80])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: la página no respondió: return [innerWidth,innerHeight,document.documentElement.className,navigator.user
+0 bien 2 mal ['abre en Safari', 'general']
