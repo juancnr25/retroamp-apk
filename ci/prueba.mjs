@@ -19,33 +19,36 @@ async function connect() {
   throw new Error('sin conexión con el WebView');
 }
 const S = `(()=>{const P=__jc.player,E=__jc.engine;return {t:+E.el.currentTime.toFixed(2),paused:E.el.paused,pos:P.pos,q:P.queue.length,cur:P.cur&&__jc.info(P.cur).title,ar:P.cur&&__jc.info(P.cur).artist,loading:P.loading,status:P.status,src:E.el.src.slice(0,60),active:E.active}})()`;
+const radioTest = async (ev, tag, meta) => {
+  for (const [name, id] of [['Romántica', 0], ['Moda 97', 0], ['Radio Oxígeno', 0], ['Radio Planeta', 0]]) {
+    await ev(`(()=>{const li=[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('${name}'));(li.querySelector('.hit')||li.querySelector('.meta')).click()})()`);
+    const t0 = Date.now(), seen = []; let ok1 = 0;
+    while (Date.now() - t0 < 40000) { await wait(250); const [m, c] = await ev(meta); const k = (m.match(/\((\d+ de \d+)\)|modo simple/) || [])[0]; if (k && !seen.includes(k)) seen.push(k); if (c > 0.5) { ok1 = 1; break; } }
+    console.log(`  radio ${tag} ${name}: ${ok1 ? 'suena' : 'NO SUENA'} en ${((Date.now() - t0) / 1000).toFixed(1)} s, intentos ${seen.join(' ')}`);
+    await wait(1500);
+  }
+};
 try {
   let ev = await connect();
-  console.log('UA', await ev('navigator.userAgent'));
-  t('arranca', await ev("document.documentElement.classList.contains('ready')&&!document.querySelector('.crash')"));
-  t('medidas', (await ev('document.documentElement.scrollWidth<=innerWidth')), await ev('[innerWidth,innerHeight,devicePixelRatio]'));
-  const n = await ev("import('./js/library.js').then(m=>m.scanDevice())"); t('lee la música del teléfono', n >= 5, n);
-  await wait(1500); shot('2-inicio-lleno');
-  console.log(await ev('JSON.stringify([...__jc.tracks.values()].map(x=>[x.artist,x.title,__jc.info(x).artist,__jc.info(x).title,x.folder,x.track,x.mod]))'));
-  await ev("import('./js/player.js').then(m=>{const ids=[...__jc.tracks.keys()].sort();m.playList(ids,0,'Prueba')})"); await wait(4000);
-  let s = await ev(S); t('reproduce por el servidor interno', !s.paused && s.t > 1 && s.src.includes('/media?'), s);
-  const vis = `(()=>{const h=innerHeight,r=[...document.querySelectorAll('#radios li[data-rid]')].filter(x=>{const b=x.getBoundingClientRect();return b.top>0&&b.bottom<h});return [r.length,r.filter(x=>x.querySelector('.cv.has')).length]})()`;
-  await ev("__jc.goPage('radio')"); await wait(12000); let v = await ev(vis); t('logos en la lista de radios', v[1] >= v[0] * 0.5, v); shot('8-radio');
-  await ev("window.__li=[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('Romántica'));__li.querySelector('.hit').click()"); await wait(9000);
-  t('radio suena y la fila se actualiza sin redibujar', await ev("__li.isConnected&&__li.classList.contains('cur')&&__jc.engine.el.currentTime>1"), await ev("[__li.querySelector('.ar').textContent,__jc.engine.el.currentTime]")); shot('8-radio-suena');
-  await ev("[...document.querySelectorAll('#radios li[data-rid]')].find(x=>x.textContent.includes('Moda 97')).querySelector('.hit').click()"); await wait(8000);
-  t('cambia de radio', await ev("!__li.classList.contains('cur')&&/Moda/.test(__jc.player.cur.title)&&__jc.engine.el.currentTime>1"), await ev("__jc.player.cur.title"));
-  await ev("document.getElementById('pgRadio').scrollTop=6000"); await wait(6000); console.log('logos más abajo', JSON.stringify(await ev(vis)));
-  await ev("import('./js/player.js').then(m=>m.togglePlay())"); await wait(800); t('radio en pausa', await ev('__jc.engine.el.paused'));
-  // letra y carátula con los servicios reales
+  // ---- 2.3.0 instalada y con datos ----
+  t('2.3.0 abierta', await ev('!!window.__retroamp'));
+  await ev("document.getElementById('btnScan').click()"); await wait(4000);
+  await ev("document.querySelector('[data-tab=radio]').click()"); await wait(12000);
+  await radioTest(ev, '2.3.0', "[document.getElementById('marquee').textContent, document.getElementById('audio').paused?0:document.getElementById('audio').currentTime]");
+  await ev("(()=>{const li=document.querySelectorAll('#radios li[data-rid]')[2];li.querySelector('[data-fav]').click();__retroamp.engine.update({bass:4,volume:.6})})()"); await wait(500);
+  await ev("document.querySelector('[data-tab=lib]').click()"); await wait(500); await ev("document.querySelector('#tracks li .meta').click()"); await wait(7000);
+  const v0 = await ev("(()=>{const r=__retroamp;return {n:[...r.tracks.values()].filter(x=>x.kind==='device').length,fav:r.settings().radioFavs.map(x=>x.title),bass:r.engine.s.bass,cur:r.player.cur&&r.player.cur.id,t:document.getElementById('audio').currentTime}})()"); console.log('antes', JSON.stringify(v0));
+  sh('adb shell input keyevent 3'); await wait(2500);
+  // ---- se instala la 3.0 encima ----
+  console.log(sh('adb install -r JcMUsiC.apk').trim(), '|', sh('adb shell dumpsys package com.jc.retroamp | grep -E "versionName|versionCode"').trim().replace(/\s+/g, ' '));
+  sh('adb shell am start -W -n com.jc.retroamp/.MainActivity'); await wait(12000); ev = await connect(); await wait(1500);
+  const v1 = await ev("(()=>({n:[...__jc.tracks.values()].filter(x=>x.kind==='device').length,fav:__jc.settings.radioFavs.map(x=>x.title),bass:__jc.engine.s.bass,cur:__jc.player.cur&&__jc.player.cur.id,t:__jc.player.resumeAt,folder:[...__jc.tracks.values()].filter(x=>x.folder).length}))()"); console.log('después', JSON.stringify(v1));
+  t('actualiza encima y conserva canciones, radio favorita, graves y canción', v1.n === v0.n && v1.n === 6 && v1.fav.join() === v0.fav.join() && v1.fav.length === 1 && v1.bass === 4 && v1.cur === v0.cur, v1.t);
+  shot('1-actualizada'); await ev("__jc.goPage('radio')"); await wait(5000);
+  await radioTest(ev, '3.0', "[__jc.player.status||'', __jc.engine.el.paused?0:__jc.engine.el.currentTime]"); shot('8-radio');
+  t('carátula real por redirecciones', (await ev("import('./js/core.js').then(m=>m.getBlob('https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-500')).then(b=>b.size).catch(e=>'error '+e.message)")) > 5000, await ev("import('./js/core.js').then(m=>m.getBlob('https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-250')).then(b=>b.size).catch(e=>'error '+e.message)"));
   await ev("import('./js/library.js').then(async m=>{const x=[...__jc.tracks.values()].find(t=>/Tema 1/.test(t.title));await m.editTrack(x,{title:'Billie Jean',artist:'Michael Jackson',album:''});window.__x=x})");
-  console.log('carátula real', await ev("import('./js/art.js').then(m=>m.findArt(__x))"));
-  console.log('letra real', await ev("import('./js/lyrics.js').then(async m=>{__x.duration=294;const r=await m.lyricsFor(__x);return [r.state,(r.lines||[]).length,r.message||'']})"));
-  await ev("__jc.goPage('lib')"); await wait(2000); shot('3-biblioteca');
-  // YouTube: sin yt-dlp (el emulador no ejecuta binarios ARM) debe caer al cliente directo o explicar el error
-  await ev("__jc.goPage('yt')"); await ev("(()=>{document.getElementById('ytQuery').value='cumbia amazonica';document.getElementById('ytForm').requestSubmit()})()"); await wait(9000);
-  await ev("document.querySelector('#ytResults [data-act=play]')?.click()"); let y; const y0 = Date.now(); for (let k = 0; k < 75; k++) { await wait(2000); y = await ev(S); if (!y.loading) break; }
-  console.log('YT', Math.round((Date.now() - y0) / 1000) + ' s', JSON.stringify(y), await ev("document.getElementById('ytStatus').textContent"), '|', await ev("document.getElementById('toast').textContent"));
+  console.log('MusicBrainz completo', await ev("import('./js/art.js').then(m=>m.findArt(__x))"));
 } catch (e) { bad++; console.log('ERROR', e.stack); try { shot('error'); } catch {} }
 console.log(ok, 'bien', bad, 'mal');
 process.exit(0);

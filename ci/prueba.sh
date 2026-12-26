@@ -9,11 +9,13 @@ for k in $(seq 1 30); do adb shell mkdir -p /sdcard/Music && adb push ci/media/c
 for f in ci/media/*.mp3; do adb push "$f" /sdcard/Music/; done
 adb shell ls -la /sdcard/Music | tee $OUT/musica.txt
 adb shell content call --uri content://media --method scan_volume --arg external_primary
-adb install -r -g JcMUsiC.apk 2>&1 | tee $OUT/install.txt
+curl -sL -o vieja.apk https://github.com/juancnr25/retroamp-apk/releases/download/v2.3.0/JcMUsiC.apk; ls -la vieja.apk
+adb install -g vieja.apk 2>&1 | tee $OUT/install.txt
 adb logcat -c
 adb shell am start -W -n $A/.MainActivity | tee $OUT/start.txt
 sleep 20
 adb exec-out screencap -p > $OUT/1-inicio.png
+adb shell am force-stop com.google.android.apps.nexuslauncher
 node ci/prueba.mjs 2>&1 | tee $OUT/prueba.txt
 adb logcat -d -b crash > $OUT/crash.txt
 adb logcat -d | grep -iE "retroamp|jcmusic|chromium|AndroidRuntime|Capacitor" | tail -300 > $OUT/logcat.txt
