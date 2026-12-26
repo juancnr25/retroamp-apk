@@ -55,3 +55,7 @@ OK    importa
 ## platina A, primera canción: [] | estado s10.6 p0.0 running pk 0.419 ['paused', 'playback', 'running']
 ## pasó sola a B (A recién terminada): [] | estado s1.7 p0.0 running pk 0.17 ['paused', 'playback', 'running']
 ## en B, con A ya cargada con la próxima: [] | estado s7.9 p0.0 running pk 0.819 ['paused', 'playback', 'running']
+## en B, A vacía: [] | estado s2.4 p0.0 running pk 0.451 ['paused', 'playback', 'running']
+## A vacía, sin seekto: ERROR {"value":{"error":"unknown error","message":"Error Domain=com.facebook.WebDriverAgent Code=1 \"Timed out while waiting until the screen gets locked\" UserInfo={NSLocalizedDescription=Timed out while waiting until the screen gets locked}","stacktrace":"ProxyRequestError: Request failed with status co
+## A vacía, manejadores puestos de nuevo: ERROR {"value":{"error":"unknown error","message":"Error Domain=com.facebook.WebDriverAgent Code=1 \"Timed out while waiting until the screen gets locked\" UserInfo={NSLocalizedDescription=Timed out while waiting until the screen gets locked}","stacktrace":"ProxyRequestError: Request failed with status co
+## A vacía, sin stop: [] | estado p0.0 s0.0 running pk 0 ['paused', 'playback', 'running']
