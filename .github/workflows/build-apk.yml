@@ -85,22 +85,59 @@ jobs:
       - name: Renombrar APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk JcMUsiC.apk
 
-      - name: Publicar APK como artefacto
-        uses: actions/upload-artifact@v4
-        with:
-          name: JcMUsiC-APK
-          path: JcMUsiC.apk
-
-      # Release con enlace directo que no vence: releases/latest/download/JcMUsiC.apk
-      - name: Publicar Release
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: ws
+        run: mkdir -p /tmp/ws && cd /tmp/ws && npm init -y >/dev/null && npm i ws --silent
+      - name: KVM
         run: |
-          V=$(node -p "require('./package.json').version")
-          TAG="v$V"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" JcMUsiC.apk --clobber
-          else
-            gh release create "$TAG" JcMUsiC.apk --title "JcMUsiC $V" --notes "APK compilada por GitHub Actions (run ${{ github.run_number }}). Se instala encima de RetroAmp y conserva tu biblioteca." --latest
-          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: false
+          script: bash ci/prueba.sh
+      - name: Guardar resultados en la rama de prueba
+        if: always()
+        run: |
+          git config user.name prueba && git config user.email prueba@users.noreply.github.com
+          rm -rf /tmp/sal && cp -r ci/salida-android /tmp/sal || mkdir -p /tmp/sal
+          for k in 1 2 3 4 5; do
+            git fetch -q origin prueba-salida && git checkout -q -f -B salida FETCH_HEAD && mkdir -p ci && rm -rf ci/salida-android && cp -r /tmp/sal ci/salida-android && git add -f ci/salida-android && git commit -qm "Resultados salida-android ${{ github.run_id }}" && git push -q origin HEAD:prueba-salida && break; sleep 5
+          done
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dispositivo de audio virtual
+        run: |
+          system_profiler SPAudioDataType | head -30
+          brew install blackhole-2ch 2>&1 | tail -3 || true
+          sudo killall coreaudiod || true; sleep 3
+          system_profiler SPAudioDataType | head -30
+      - name: Appium
+        run: |
+          npm i -g appium@latest 2>&1 | tail -1
+          appium driver install xcuitest 2>&1 | tail -3
+          mkdir -p ci/salida-ios
+          (appium --log ci/salida-ios/appium.log --log-level info --relaxed-security > /dev/null 2>&1 &)
+          sleep 8; curl -s http://127.0.0.1:4723/status
+      - name: Prueba
+        run: python3 -u ci/ios.py 2>&1 | tee ci/salida-ios/prueba.txt; tail -c 60000 ci/salida-ios/appium.log > ci/salida-ios/appium-fin.log; rm -f ci/salida-ios/appium.log
+      - name: Guardar resultados en la rama de prueba
+        if: always()
+        run: |
+          git config user.name prueba && git config user.email prueba@users.noreply.github.com
+          rm -rf /tmp/sal && cp -r ci/salida-ios /tmp/sal || mkdir -p /tmp/sal
+          for k in 1 2 3 4 5; do
+            git fetch -q origin prueba-salida && git checkout -q -f -B salida FETCH_HEAD && mkdir -p ci && rm -rf ci/salida-ios && cp -r /tmp/sal ci/salida-ios && git add -f ci/salida-ios && git commit -qm "Resultados salida-ios ${{ github.run_id }}" && git push -q origin HEAD:prueba-salida && break; sleep 5
+          done
