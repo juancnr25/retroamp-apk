@@ -19,3 +19,8 @@ OK    importa
      la reanudé
 ## A vacía, sin stop: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
      la reanudé
+## A vacía, seekbackward y seekforward en null: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
+     la reanudé
+## A vacía, sin setPositionState: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s0.0 p0.0 running pk 0
+     la reanudé
+## etiqueta simple, motor sin platinas: ['Not Playing, Prueba 4, Tema 4', '', 'Previous Track', 'Play', 'Next Track', 'Playback Destination'] | bloqueado s13.5 p0.0 running pk 0.748
