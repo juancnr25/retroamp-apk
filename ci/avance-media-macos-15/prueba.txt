@@ -7,3 +7,4 @@ cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
 toque 200,420 llega a [200, 358]
 OK    importa 
 ## platina A, primera canción: ['Not Playing, Prueba 4, Tema 4', '', 'Rewind 10 seconds', 'Play', 'Fast Forward 10 seconds', 'Playback Destination'] | bloqueado s34.6 p0.0 running pk 0.379
+     tras encender la pantalla p0.0 s1.4 running pk 0.195
