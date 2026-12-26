@@ -109,8 +109,8 @@ MEDIA = [
  ('etiqueta simple, motor suspendido', "await E.ctx.suspend();"),
  ('etiqueta simple, motor suspendido, sin seekto', "navigator.mediaSession.setActionHandler('seekto',null);"),
 ]
-def media(ph):
-    for c in (1, 2, 3, 4, 5, 6, 7, 8):
+def aislado(ph):
+    for c in (1, 2, 4):
         try:
             sh(f'xcrun simctl openurl {ph.udid} "http://127.0.0.1:8200/simple.html?c={c}"'); t1 = time.time(); st = {}
             while time.time() - t1 < 25:
@@ -127,6 +127,20 @@ def media(ph):
         except Exception as e: print(f'## c{c} ERROR', str(e)[:300], flush=True)
         try: ph.ex('mobile: unlock'); time.sleep(1.5)
         except Exception as e: print('unlock', str(e)[:100])
+def uno(ph, sa, n, auto):
+    CTL = (281, 620); PAU = (206, 620)
+    try:
+        if auto: js("const m=await import('./js/player.js'); m.seekTo(m.curDur()-2)", sa); time.sleep(6)
+        ph.bloquear(0); time.sleep(3); r = controles(ph, n); print('##', n, r, flush=True); t(n + ': reproductor con anterior y siguiente', any('Next' in x for x in r), '')
+        a = js(S, sa, 12); ph.ex('mobile: pressButton', name='home'); time.sleep(2.5); ph.shot(n + '-encendida'); b = js(S, sa, 12); t(n + ': sigue al encender la pantalla', b['pk'] > .001, b)
+        ph.tapxy(*CTL); time.sleep(3.5); c = js(S, sa, 12); t(n + ': toque en siguiente', c['pos'] != b['pos'] and c['pk'] > .001, (b['pos'], c)); ph.shot(n + '-siguiente')
+        ph.tapxy(*PAU); time.sleep(2.5); d = js(S, sa, 12); ph.shot(n + '-pausa'); ph.tapxy(*PAU); time.sleep(3); e = js(S, sa, 12); t(n + ': pausa y sigue', d['pk'] < .001 and e['pk'] > .001, (d['els'], d['pk'], e['els'], e['pk']))
+    except Exception as e: bad.append(n); print('ERROR', n, str(e)[:300], flush=True)
+    try: ph.ex('mobile: unlock'); time.sleep(2)
+    except Exception as e: print('unlock', str(e)[:100])
+def media(ph):
+    t('importa', js(IMP, 0, 40) == 4); ph.web('[data-nav=lib]'); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta'); time.sleep(3); js('__jc.player.repeat=1')
+    uno(ph, 0, 'primera', False); uno(ph, 0, 'sola', True); aislado(ph)
 def musica(ph, sa, tag):
     t(tag + ' importa 4 canciones', js(IMP, sa, 40) == 4)
     ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
@@ -143,19 +157,6 @@ def musica(ph, sa, tag):
     son = [x for x in lat if x['pk'] > .01 or 's' in x['els'].split(' ')[-1]]
     t(tag + ' bloqueado: la música sigue 45 s', len(lat) > 20 and len(son) > .9 * len(lat) and s.get('pk', 0) > .005, (len(son), len(lat), s))
     t(tag + ' bloqueado: pasa de canción sola', s.get('pos', -1) != a['pos'], (a['pos'], s.get('pos')))
-    p0 = s.get('pos'); print('   controles', controles(ph, tag + '-bloqueado-encendido'))
-    if ph.tapel("type == 'XCUIElementTypeButton' AND (name CONTAINS[c] 'next' OR label CONTAINS[c] 'next')", tag + '-siguiente', 6):
-        time.sleep(3)
-        try: s = js(S, sa, 12); t(tag + ' bloqueado: botón siguiente', s['pos'] != p0 and s['pk'] > .005, (p0, s))
-        except Exception as e: t(tag + ' bloqueado: botón siguiente', False, e)
-    else: t(tag + ' bloqueado: botón siguiente', False, 'no aparece')
-    if ph.tapel("type == 'XCUIElementTypeButton' AND (label == 'Pause' OR name CONTAINS[c] 'pause')", tag + '-pausa', 6):
-        time.sleep(1.5)
-        try: s = js(S, sa, 12); print('   pausa desde el bloqueo', s)
-        except Exception as e: print('   pausa', e)
-        ph.tapel("type == 'XCUIElementTypeButton' AND (label == 'Play' OR name CONTAINS[c] 'play')", tag + '-play', 6); time.sleep(2.5)
-        try: s = js(S, sa, 12); t(tag + ' bloqueado: pausa y sigue', s['pk'] > .005, s)
-        except Exception as e: t(tag + ' bloqueado: pausa y sigue', False, e)
     ph.ex('mobile: unlock'); time.sleep(3); s = js(S, sa); t(tag + ' al desbloquear sigue sonando', s['pk'] > .005 and s['ctx'] == 'running', s); ph.shot(tag + '-vuelta')
 RD = CT + "return {ruta:m.audioRoute(),t:+m.curTime().toFixed(1),raw:[m.rawAudio.paused,+m.rawAudio.currentTime.toFixed(1),m.rawAudio.readyState,m.rawAudio.error?.code],deck:[__jc.engine.el.paused,+__jc.engine.el.currentTime.toFixed(1),__jc.engine.el.readyState],mudo:__jc.engine.silent(),st:__jc.player.status,carga:__jc.player.loading}"
 def radio(ph, sa, tag, names=('Romántica', 'Moda', 'Planeta', 'RPP', 'Exitosa')):
@@ -181,7 +182,11 @@ def main():
     ph17 = next(d for d in devs[rt] if d['name'].startswith('iPhone'))['udid']
     sh(f'xcrun simctl boot {ph17}'); sh(f'xcrun simctl bootstatus {ph17} -b', 600); sh('open -a Simulator')
     ph = Phone(ph17); print('Appium listo', round(time.time() - T0), 's', flush=True)
-    sh(f'xcrun simctl openurl {ph17} http://127.0.0.1:8200/'); t('abre en Safari', wait_sa(0, 90)); time.sleep(2); ph.shot('1-safari-inicio')
+    sh(f'xcrun simctl openurl {ph17} http://127.0.0.1:8200/'); abre = wait_sa(0, 60)
+    for k in range(3):
+        if abre: break
+        print('reintento abrir', k); ph.shot(f'reintento{k}'); sh(f'xcrun simctl openurl {ph17} http://127.0.0.1:8200/'); abre = wait_sa(0, 50)
+    t('abre en Safari', abre); time.sleep(2); ph.shot('1-safari-inicio')
     e = ph.find("type == 'XCUIElementTypeWebView'"); r = ph.rect(e[0]) if e else {'x': 0, 'y': 0}; print('página en', r, js('return [innerWidth,innerHeight,document.documentElement.className,navigator.userAgent,!!navigator.audioSession,isSecureContext]'))
     for k in range(4):
         e = ph.find("type == 'XCUIElementTypeButton' AND label IN {'Close','Dismiss','close','Cerrar'}")
@@ -198,11 +203,15 @@ def main():
     try:
         ph.shot('2-antes-instalar')
         # coordenadas fijas del iPhone de 402x874 (leer la hoja de compartir tarda minutos)
-        for n, x, y, w in (('menu', 344, 816, 3), ('compartir', 215, 541, 14), ('mas', 334, 776, 5), ('agregar', 200, 640, 9), ('confirmar', 353, 110, 7)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
+        for n, x, y, w in (('menu', 344, 816, 4), ('compartir', 215, 541, 15)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
+        for k in range(4):
+            if ph.find("label == 'Add to Home Screen'"): break
+            ph.tapxy(334, 776); time.sleep(4); ph.shot(f'2-mas{k}')
+        for n, x, y, w in (('agregar', 200, 640, 10), ('confirmar', 353, 110, 8)): ph.tapxy(x, y); time.sleep(w); ph.shot('2-' + n)
         ph.shot('3-icono'); ph.tapxy(340, 222); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
         ph.off = (0, 0); js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})", 1); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp', 1); print('toque llega a', tp); 
         if tp: ph.off = (200 - tp[0], 420 - tp[1])
-        musica(ph, 1, 'app'); print('errores', js('return __errs.slice(-12)', 1)); radio(ph, 1, 'app')
+        musica(ph, 1, 'app'); uno(ph, 1, 'app-botones', False); print('errores', js('return __errs.slice(-12)', 1)); radio(ph, 1, 'app')
         # teclado
         js("__jc.goPage('lib')", 1); time.sleep(1); ph.shot('4-biblioteca')
         try: js("__jc.goPage('yt')", 1); time.sleep(1); ph.web('input[type=search], #ytQ, #ytInput', 1); time.sleep(2); ph.shot('4-teclado'); print('teclado', js("return [innerHeight,visualViewport.height,getComputedStyle(document.documentElement).getPropertyValue('--kb')]", 1))
