@@ -7,9 +7,9 @@ import { $, esc, fmt, host, uid, toast, settings, saveSettings, on, Native, NATI
 import { icon, hydrateIcons } from './ui.js';
 import { menu, askText, confirmBox } from './dialogs.js';
 import { tracks, info, changed, isFavStation, toggleStation } from './library.js';
-import { cover, hydrate } from './art.js';
+import { cover } from './art.js';
 import { pickList } from './views.js';
-import { nav } from './pages.js';
+import { nav, hydrateSoon } from './pages.js';
 import { player, playList, playNext, enqueue, pauseNow, radios, yt, ytn, ytCandidates, setRemoteHook } from './player.js';
 
 /* ================= Radio ================= */
@@ -57,9 +57,20 @@ export function renderRadios() {
       <button class="m${isFav(st.uuid) ? ' on' : ''}" data-fav aria-label="${isFav(st.uuid) ? 'Quitar de favoritas' : 'Agregar a favoritas'}">${icon(isFav(st.uuid) ? 'staron' : 'star')}</button>
     </li>`).join('')
     : `<li class="empty"><b>${settings.radioFilter === 'fav' && !radioSearch ? 'Sin radios favoritas' : 'Sin resultados'}</b>${settings.radioFilter === 'fav' && !radioSearch ? 'Toca la estrella de una radio para tenerla siempre a mano.' : 'Prueba con otro nombre o toca buscar para ampliar la búsqueda fuera del Perú.'}</li>`;
-  hydrate($('radios'));
+  hydrateSoon($('radios'));
   if (!radioLoading && !$('radioStatus').textContent.startsWith('Sin conexión')) {
     $('radioStatus').textContent = radioSearch ? `${list.length} radios encontradas` : settings.radioFilter === 'fav' ? `${list.length} favoritas` : `${list.length} radios del Perú`;
+  }
+}
+// Al cambiar de radio o de tema solo se actualizan las filas: los logos ya cargados se quedan
+function paintStations() {
+  if (nav.page !== 'radio') return;
+  const cur = player.cur;
+  for (const li of $('radios').querySelectorAll('li[data-rid]')) {
+    const st = tracks.get(li.dataset.rid), on = cur?.id === li.dataset.rid;
+    if (!st || (!on && !li.classList.contains('cur'))) continue;
+    li.classList.toggle('cur', on);
+    li.querySelector('.ar').textContent = on && st.now ? st.now : (st.artist || 'Perú');
   }
 }
 export function playStation(id) {
@@ -403,7 +414,7 @@ export function initOnline() {
 
   on('page', p => { if (p === 'radio') loadRadios(); if (p === 'yt' && !$('ytHome').hidden) { renderFeed(); if (!home.feed && !home.loading) loadHome(); } });
   on('libview', v => { if (v === 'videos') renderVideos(); });
-  on('track', renderRadios); on('radios', renderRadios);
+  on('track', paintStations); on('radios', renderRadios);
   on('ytmsg', ytMsg); on('radioerror', m => { $('radioStatus').textContent = m; });
   on('ytsearch', q => { $('ytQuery').value = q; ytSearch(q); });
   on('radiosearch', q => { $('radioQuery').value = q; $('radioForm').requestSubmit(); });

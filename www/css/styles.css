@@ -101,6 +101,8 @@ p.count:empty { display: none; }
 [data-theme="neon"] .cv { --h: 136 !important; box-shadow: inset 0 0 0 1px var(--line2); }
 .cv b { font: 600 38cqw/1 'Barlow SC', sans-serif; }
 .cv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cv.logo.has { background: #fff; }
+.cv.logo img { object-fit: contain; }
 .cv.round, .face .cv { border-radius: 50%; }
 .cv.blank { background: var(--surface2); color: var(--accent); }
 .cv.blank .ic { width: 46%; height: 46%; }

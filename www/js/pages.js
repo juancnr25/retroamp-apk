@@ -115,7 +115,7 @@ function renderGrid(v) {
 }
 // Carátulas de listas cortas: se piden al acercarse a la pantalla
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); hydrate(e.target); } }, { rootMargin: '300px' });
-function hydrateSoon(root) { root.querySelectorAll('li, .card').forEach(x => io.observe(x)); }
+export function hydrateSoon(root) { root.querySelectorAll('li, .card').forEach(x => io.observe(x)); }
 
 // Riel de letras para listas largas ordenadas por nombre
 function rail() {
