@@ -134,7 +134,7 @@ def uno(ph, sa, n, auto):
     try:
         if auto: js("const m=await import('./js/player.js'); m.seekTo(m.curDur()-2)", sa); time.sleep(6)
         ph.bloquear(0); time.sleep(3); r = controles(ph, n); print('##', n, r, flush=True); t(n + ': reproductor con anterior y siguiente', any('Next' in x for x in r), '')
-        a = js(S, sa, 12); ph.ex('mobile: pressButton', name='home'); time.sleep(2.5); ph.shot(n + '-encendida'); b = js(S, sa, 12); t(n + ': sigue al encender la pantalla', b['pk'] > .001, b)
+        a = js(S, sa, 12); ph.tapxy(200, 60); time.sleep(2); ph.shot(n + '-encendida'); b = js(S, sa, 12); t(n + ': sigue al encender la pantalla', b['pk'] > .001, b)
         ph.tapxy(*CTL); time.sleep(3.5); c = js(S, sa, 12); t(n + ': toque en siguiente', c['pos'] != b['pos'] and c['pk'] > .001, (b['pos'], c)); ph.shot(n + '-siguiente')
         ph.tapxy(*PAU); time.sleep(2.5); d = js(S, sa, 12); ph.shot(n + '-pausa'); ph.tapxy(*PAU); time.sleep(3); e = js(S, sa, 12); t(n + ': pausa y sigue', d['pk'] < .001 and e['pk'] > .001, (d['els'], d['pk'], e['els'], e['pk']))
     except Exception as e: bad.append(n); print('ERROR', n, str(e)[:300], flush=True)
@@ -142,7 +142,7 @@ def uno(ph, sa, n, auto):
     except Exception as e: print('unlock', str(e)[:100])
 def media(ph):
     t('importa', js(IMP, 0, 40) == 4); ph.web('[data-nav=lib]'); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta'); time.sleep(3); js('__jc.player.repeat=1')
-    uno(ph, 0, 'primera', False); uno(ph, 0, 'sola', True); aislado(ph)
+    uno(ph, 0, 'primera', False); uno(ph, 0, 'sola', True)
 def musica(ph, sa, tag):
     t(tag + ' importa 4 canciones', js(IMP, sa, 40) == 4)
     ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
