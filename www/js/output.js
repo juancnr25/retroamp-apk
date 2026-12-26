@@ -10,8 +10,8 @@ export const OUTPUTS = {
   sony: { name: 'Torre Sony', ico: 'tower', hp: 32, mono: 1, pow: 1, boost: 'ULT o MEGA BASS' },
   jbl: { name: 'JBL PartyBox', ico: 'tower', hp: 38, mono: 1, pow: 1, boost: 'Bass Boost' },
   audifonos: { name: 'Audífonos', ico: 'phones', hp: 18, pow: 0 },
-  portatil: { name: 'Parlante portátil', small: 'JBL Flip y Charge, Sony XB, LG XBOOM Go', ico: 'portable', hp: 55, mono: 1, enh: 0.45, pow: 1 },
-  celular: { name: 'Parlante del celular', ico: 'phone', hp: 90, enh: 0.3, pow: 1 },
+  portatil: { name: 'Parlante portátil', small: 'JBL Flip y Charge, Sony XB, LG XBOOM Go', ico: 'portable', hp: 55, mono: 1, enh: 0.32, pow: 1 },
+  celular: { name: 'Parlante del celular', ico: 'phone', hp: 90, enh: 0.25, pow: 1 },
   neutro: { name: 'Sin perfil', ico: 'speaker', pow: 0 },
 };
 const POWER = [0, 0.55, 1];

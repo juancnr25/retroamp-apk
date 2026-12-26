@@ -46,7 +46,7 @@ class Maestro extends AudioWorkletProcessor {
     this.box = new Float64Array(this.L).fill(1); this.bi = 0; this.sum = this.L;
     this.fast = 1; this.slow = 1;
     this.kf = 1 - Math.exp(-1 / (sr * 0.09)); this.ks = 1 - Math.exp(-1 / (sr * 0.7)); this.ka = 1 - Math.exp(-1 / (sr * 0.12));
-    const env = (a, r) => ({ e: 1e-9, g: 1, a: 1 - Math.exp(-1 / (sr * a)), r: 1 - Math.exp(-1 / (sr * r)) });
+    const env = (a, r) => ({ e: 1e-9, g: 1, t: 1, y: 0, a: 1 - Math.exp(-1 / (sr * a)), r: 1 - Math.exp(-1 / (sr * r)) });
     this.env = [env(0.025, 0.22), env(0.012, 0.16), env(0.004, 0.09)];
     this.thr = [-21, -23, -30]; this.trim = [0, 0, 0];
     this.mk = 1; this.mg = 1; this.kp = 1 - Math.exp(-1 / (sr * 0.05));
@@ -101,6 +101,7 @@ class Maestro extends AudioWorkletProcessor {
         }
         bl = x.ap.run(bl, 0); br = x.ap.run(br, 1);
         if (p.power > 0) {
+          this.tick = (i & 7) === 0;
           const g0 = this.comp(0, bl, br), g1 = this.comp(1, ml, mr), g2 = this.comp(2, tl, tr);
           l = bl * g0 + ml * g1 + tl * g2 + el; r = br * g0 + mr * g1 + tr * g2 + er;
         } else { l = bl + ml + tl + el; r = br + mr + tr + er; }
@@ -140,12 +141,13 @@ class Maestro extends AudioWorkletProcessor {
   comp(k, l, r) {
     const e = this.env[k], v = (l * l + r * r) * 0.5;
     e.e += (v - e.e) * (v > e.e ? e.a : e.r);
-    if ((this.cnt2 = (this.cnt2 || 0) + 1) % 24 < 3) {           // la ganancia se recalcula cada 8 muestras
+    if (this.tick) {                                             // la ganancia se recalcula cada 8 muestras
       const o = 10 * Math.log10(e.e + 1e-12) - this.thr[k];
-      const y = o <= -4 ? 0 : o >= 4 ? o : (o + 4) * (o + 4) / 16;  // rodilla suave de 8 dB
-      e.t = dB(-y * this.slope);
+      e.y = o <= -4 ? 0 : o >= 4 ? o : (o + 4) * (o + 4) / 16;     // rodilla suave de 8 dB
+      // Las bandas van ligadas al 40 %: controla los golpes sin cambiarle el tono a la canción
+      if (k === 2) { const [a, b, c] = this.env, m = 0.4 * (a.y + b.y + c.y) / 3; for (const x of this.env) x.t = dB(-(x.y * 0.6 + m) * this.slope); }
     }
-    e.g += ((e.t || 1) - e.g) * 0.02;
+    e.g += (e.t - e.g) * 0.02;
     return e.g;
   }
 }

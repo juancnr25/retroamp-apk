@@ -14,7 +14,7 @@ En el reproductor, toca el nombre del parlante (arriba, bajo el título) o entra
 - **Perfiles:** Torre LG XBOOM, Torre Sony, JBL PartyBox, Parlante portátil, Audífonos, Parlante del celular y Sin perfil. Cada uno quita las frecuencias que ese parlante no reproduce, junta los graves en mono en las torres y agrega armónicos de graves en los portátiles.
 - **Android reconoce el equipo** por su nombre Bluetooth, sin pedir permisos nuevos, y recuerda el ajuste de cada uno. Si no lo conoce, pregunta una vez.
 - **iPhone** no informa a una página qué parlante está conectado: se elige a mano y queda guardado.
-- **Potencia:** Natural, Fiesta o Máxima (compresión en 3 bandas).
+- **Potencia:** Natural, Fiesta o Máxima (compresión en 3 bandas ligadas, para no cambiarle el tono a la canción).
 - **Protección siempre activa:** el limitador nuevo (`maestro.js`, AudioWorklet) mide el pico real según ITU-R BS.1770 y no deja pasar de -1 dBTP. Reemplaza al interruptor Limitador de la 3.0, que en canciones fuertes dejaba picos de hasta +0,5 dBTP con el volumen de la app al 100 %.
 - Avisa cuando los graves de la app y el refuerzo del equipo (Sound Boost, ULT, MEGA BASS, Bass Boost) se pueden sumar.
 
