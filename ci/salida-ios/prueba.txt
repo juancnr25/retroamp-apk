@@ -1,141 +1,111 @@
 sistemas {'iOS-26-4': 11, 'iOS-26-5': 11, 'iOS-26-2': 11}
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-5
-Appium listo 243 s
+Appium listo 284 s
 OK    abre en Safari 
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 50438)
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 50441)
-Traceback (most recent call last):
-Traceback (most recent call last):
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 50437)
-Traceback (most recent call last):
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
-    self.finish_request(request, client_address)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
-    self.RequestHandlerClass(request, client_address, self)
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
-    self.handle()
-    ~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
-    self.handle_one_request()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
-    self.raw_requestline = self.rfile.readline(65537)
-                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-ConnectionResetError: [Errno 54] Connection reset by peer
-----------------------------------------
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
-    self.finish_request(request, client_address)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
-    self.RequestHandlerClass(request, client_address, self)
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
-    self.handle()
-    ~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
-    self.handle_one_request()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
-    self.raw_requestline = self.rfile.readline(65537)
-                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-ConnectionResetError: [Errno 54] Connection reset by peer
-----------------------------------------
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
-    self.finish_request(request, client_address)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
-    self.RequestHandlerClass(request, client_address, self)
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
-    self.handle()
-    ~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
-    self.handle_one_request()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
-    self.raw_requestline = self.rfile.readline(65537)
-                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-ConnectionResetError: [Errno 54] Connection reset by peer
-----------------------------------------
 página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios ready', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1', True, True]
+cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49987)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
 toque 200,420 llega a [200, 358]
 OK    safari importa 4 canciones 
+OK    safari suena con la etapa nueva {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 4.7, 'mae': True, 'pk': 0.364, 'pos': 0, 'act': 0, 'els': 's4.1 p0.0', 'tema': 'Tema 4'}
+OK    safari 8 s sin atraso del motor [-0.0016666666666633745, 0, 48000, 0.0026666666666666666]
+   antes de bloquear {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 168, 'mae': True, 'pk': 0, 'pos': 2, 'act': 0, 'els': 's34.1 p0.0', 'tema': 'Tema 2'}
+   línea de tiempo bloqueado:
+     590.8 running 175.9 pk 0.655 pos 2 s41.8 p0.0 Tema 2
+     594.1 running 179.2 pk 0.578 pos 2 s45.1 p0.0 Tema 2
+     597.1 running 182.2 pk 0.695 pos 2 s48.1 p0.0 Tema 2
+     600.1 running 185.2 pk 0.138 pos 2 s51.1 p0.0 Tema 2
+     603.3 running 188.2 pk 0.211 pos 2 s54.1 p0.0 Tema 2
+     606.5 running 191.2 pk 0.36 pos 2 s57.1 p0.0 Tema 2
+     609.1 running 194.2 pk 0.156 pos 3 p60.0 s0.2 Tema 1
+     612.1 running 197.2 pk 0.833 pos 3 p0.0 s3.0 Tema 1
+     615.1 running 200.1 pk 0.655 pos 3 p0.0 s6.0 Tema 1
+     618.1 running 203.1 pk 0.507 pos 3 p0.0 s9.0 Tema 1
+     621.1 running 206.1 pk 0.506 pos 3 p0.0 s12.0 Tema 1
+     624.1 running 209.2 pk 0.381 pos 3 p0.0 s15.0 Tema 1
+     627.1 running 212.1 pk 0.45 pos 3 p0.0 s18.0 Tema 1
+     630.1 running 215.1 pk 0.404 pos 3 p0.0 s21.0 Tema 1
+     633.1 running 218.1 pk 0.317 pos 3 p0.0 s24.0 Tema 1
+     636.1 running 221.1 pk 0.569 pos 3 p0.0 s27.0 Tema 1
+     639.1 running 224.1 pk 0.425 pos 3 p0.0 s30.0 Tema 1
+     642.1 running 227.1 pk 0.6 pos 3 p0.0 s33.0 Tema 1
+     645.1 running 230.1 pk 0.427 pos 3 p0.0 s36.0 Tema 1
+     648.1 running 233.2 pk 0.494 pos 3 p0.0 s39.0 Tema 1
+     651.1 running 236.1 pk 0.516 pos 3 p0.0 s42.0 Tema 1
+OK    safari bloqueado: la música sigue 45 s (63, 63, {'listo': 1, 'sa': False, 'oculto': True, 'ctx': 'running', 'ct': 239.2, 'mae': True, 'pk': 0.381, 'pos': 3, 'act': 1, 'els': 'p0.0 s45.0', 'tema': 'Tema 1'})
+OK    safari bloqueado: pasa de canción sola (2, 3)
+  no encontré safari-siguiente
+FALLA safari bloqueado: botón siguiente no aparece
+  no encontré safari-pausa
+OK    safari al desbloquear sigue sonando {'listo': 1, 'sa': False, 'oculto': False, 'ctx': 'running', 'ct': 318, 'mae': True, 'pk': 0.537, 'pos': 1, 'act': 1, 'els': 'p0.0 s4.5', 'tema': 'Tema 3'}
+errores ['warn carátula Error: HTTP 503', 'warn carátula Error: HTTP 503', 'warn carátula Error: HTTP 503']
+   lista de radios a 1 s ['Cargando más radios del Perú…', 13, 'Radio']
+   a 8 s ['390 radios del Perú', 390, 'Radio']
+      0.2 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': False, 'st': 'Sintonizando Ritmo Romántica 93.1 (1 de 6)…', 'carga': True}
+      1.0 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando Ritmo Romántica 93.1 (1 de 6)…', 'carga': True}
+      1.9 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      4.1 {'ruta': 'ecualizador', 't': 0.2, 'raw': [True, 0, 0, None], 'deck': [False, 0.2, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.9 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      11.0 {'ruta': 'simple', 't': 0.4, 'raw': [False, 0.4, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio Romántica 11.8 s, simple
+      0.1 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando Radio Moda 97.3 (1 de 4)…', 'carga': True}
+      2.5 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      4.0 {'ruta': 'ecualizador', 't': 0.5, 'raw': [True, 0, 0, None], 'deck': [False, 0.5, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.7 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      10.9 {'ruta': 'simple', 't': 0.4, 'raw': [False, 0.4, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio Moda 11.6 s, simple
+      0.2 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando Radio Planeta (1 de 4)…', 'carga': True}
+      1.8 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      4.0 {'ruta': 'ecualizador', 't': 0.8, 'raw': [True, 0, 0, None], 'deck': [False, 0.8, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.8 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      10.0 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+      10.8 {'ruta': 'simple', 't': 0.8, 'raw': [False, 0.8, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio Planeta 10.8 s, simple
+      0.3 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando RPP Noticias (1 de 3)…', 'carga': True}
+      1.9 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [False, 0, 1], 'mudo': True, 'st': '', 'carga': False}
+      3.4 {'ruta': 'ecualizador', 't': 0.1, 'raw': [True, 0, 0, None], 'deck': [False, 0.1, 4], 'mudo': True, 'st': '', 'carga': False}
+      7.2 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': True}
+      11.8 {'ruta': 'simple', 't': 0.4, 'raw': [False, 0.4, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio RPP 12.5 s, simple
+      0.2 {'ruta': 'ecualizador', 't': 0, 'raw': [True, 0, 0, None], 'deck': [True, 0, 0], 'mudo': True, 'st': 'Sintonizando Radio Exitosa (1 de 2)…', 'carga': True}
+      0.9 {'ruta': 'ecualizador', 't': 0.4, 'raw': [True, 0, 0, None], 'deck': [False, 0.4, 4], 'mudo': True, 'st': '', 'carga': False}
+      4.7 {'ruta': 'simple', 't': 0, 'raw': [False, 0, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+      5.5 {'ruta': 'simple', 't': 0.8, 'raw': [False, 0.8, 4, None], 'deck': [True, 0, 0], 'mudo': True, 'st': '', 'carga': False}
+OK    safari radio Exitosa 5.5 s, simple
+   fuente usada [{'url': 'https://mdstrm.com/audio/6839e2376607bdf6b2fcde27/icecast.audio', 'type': 'stream'}, {'url': 'https://mdstrm.com/audio/6839e1c82cc4c480fcd318dd/icecast.audio', 'type': 'stream'}, {'url': 'https://mdstrm.com/audio/6839e274f40e6b9832e37633/icecast.audio', 'type': 'stream'}, {'url': 'https://mdstrm.com/audio/5fab3416b5f9ef165cfab6e9/icecast.audio', 'type': 'stream'}, {'url': 'https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561', 'type': 'stream'}]
+MSE {"mms": "function", "ms": "undefined", "dec": "function", "tipos": [["audio/mpeg", true], ["audio/aac", true], ["audio/mp4; codecs=\"mp4a.40.2\"", true], ["audio/mp4; codecs=\"mp3\"", false], ["audio/webm; codecs=\"opus\"", true]], "cod": [["mp3", true], ["mp4a.40.2", true], ["mp4a.40.5", true]], "r": [{"u": "https://mdstrm.com/audio/6839e2376607bdf6b2fcde27/icecast.audio", "ct": "audio/aac", "st": 200, "b": [255, 249, 80, 128], "t": 6.294388948666693, "pk": 0}, {"u": "https://mdstrm.com/audio/6839e1c82cc4c480fcd318dd/icecast.audio", "ct": "audio/aac", "st": 200, "b": [255, 249, 80, 128], "t": 7.000848687666603, "pk": 0}]}
+  no encontré agregar
+  no encontré confirmar
+  no encontré icono
+FALLA abre como app 
 Traceback (most recent call last):
-  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 143, in main
-    try: musica(ph, 0, 'safari')
-         ~~~~~~^^^^^^^^^^^^^^^^^
-  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 85, in musica
-    ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
-                                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 68, in web
-    if not r: raise RuntimeError('no está ' + sel)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: no está #songRows li:nth-child(1) .meta
-errores []
-  sin Romántica
-  sin Moda
-  sin Planeta
-  sin RPP
-  sin Exitosa
-   fuente usada []
-MSE {"mms": "function", "ms": "undefined", "dec": "function", "tipos": [["audio/mpeg", true], ["audio/aac", true], ["audio/mp4; codecs=\"mp4a.40.2\"", true], ["audio/mp4; codecs=\"mp3\"", false], ["audio/webm; codecs=\"opus\"", true]], "cod": [["mp3", true], ["mp4a.40.2", true], ["mp4a.40.5", true]], "r": [{"u": "https://mdstrm.com/audio/6839e2376607bdf6b2fcde27/icecast.audio", "ct": "audio/aac", "st": 200, "b": [255, 249, 80, 128], "e": "TypeError: undefined is not an object (evaluating 'E.decks[i]')"}, {"u": "https://mdstrm.com/audio/6839e1c82cc4c480fcd318dd/icecast.audio", "ct": "audio/aac", "st": 200, "b": [255, 249, 80, 128], "e": "TypeError: undefined is not an object (evaluating 'E.decks[i]')"}]}
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 51388)
-Traceback (most recent call last):
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
-    self.finish_request(request, client_address)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
-    self.RequestHandlerClass(request, client_address, self)
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
-    self.handle()
-    ~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
-    self.handle_one_request()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
-    self.raw_requestline = self.rfile.readline(65537)
-                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-ConnectionResetError: [Errno 54] Connection reset by peer
-----------------------------------------
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 50290)
-Traceback (most recent call last):
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
-    self.finish_request(request, client_address)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
-    self.RequestHandlerClass(request, client_address, self)
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
-    self.handle()
-    ~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
-    self.handle_one_request()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
-    self.raw_requestline = self.rfile.readline(65537)
-                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-ConnectionResetError: [Errno 54] Connection reset by peer
-----------------------------------------
+  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 171, in main
+    ph.shot('3-icono'); ph.tapel("type == 'XCUIElementTypeIcon' AND label BEGINSWITH 'JcMUsiC'", 'icono'); t('abre como app', wait_sa(1, 40)); time.sleep(2); ph.shot('3-app'); print(js("return [innerWidth,innerHeight,screen.height,document.documentElement.className,getComputedStyle(document.documentElement).getPropertyValue('--st'),__state()]", 1))
+                                                                                                                                                                                      ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/retroamp-apk/retroamp-apk/ci/ios.py", line 34, in js
+    if time.time() - t > tmo: raise TimeoutError('la página no respondió: ' + code[:80])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: la página no respondió: return [innerWidth,innerHeight,screen.height,document.documentElement.className,
+12 bien 3 mal ['safari bloqueado: botón siguiente', 'abre como app', 'app']
