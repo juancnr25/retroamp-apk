@@ -1,3 +1,34 @@
 sistemas {'iOS-18-5': 15, 'iOS-18-6': 15, 'iOS-26-0': 21, 'iOS-26-1': 21, 'iOS-26-2': 21}
 uso com.apple.CoreSimulator.SimRuntime.iOS-26-2
 Appium listo 265 s
+OK    abre en Safari 
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51062)
+Traceback (most recent call last):
+  sin captura 1-safari-inicio
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios ready', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1', True, True]
+cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
+toque 200,420 llega a [200, 358]
+   abierto, sin tocar {'st': -1, 't': 0, 'd': 1344, 'q': 'YouTube Developers Live: Embedded Web Player Customization', 'nota': 'El autor no permite verlo fuera de YouTube. Toca Abrir en YouTube para verlo allí.', 'on': True, 'simple': False}
+   cuadro [201, 161.0625, 402, 226.125]
+FALLA YouTube real: el toque arranca el video {'st': -1, 't': 0, 'd': 1344, 'q': 'YouTube Developers Live: Embedded Web Player Customization', 'nota': 'El autor no permite verlo fuera de YouTube. Toca Abrir en YouTube para verlo allí.', 'on': True, 'simple': False}
