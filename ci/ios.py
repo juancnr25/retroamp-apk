@@ -143,6 +143,15 @@ def uno(ph, sa, n, auto):
 def media(ph):
     t('importa', js(IMP, 0, 40) == 4); ph.web('[data-nav=lib]'); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta'); time.sleep(3); js('__jc.player.repeat=1')
     uno(ph, 0, 'primera', False); uno(ph, 0, 'sola', True)
+def yt(ph):
+    V = "const {vp}=await import('./js/online.js');"
+    E = V + "let q={}; try{q={st:vp.yt?.getPlayerState(),t:vp.yt?.getCurrentTime(),d:vp.yt?.getDuration(),q:vp.yt?.getVideoData?.()?.title}}catch(e){q.e=String(e)} return {...q,nota:document.querySelector('#vpNote').textContent,on:vp.embOn,simple:!vp.yt}"
+    js(V + "vp.openYouTube({id:'M7lc1UVf-VE',title:'YouTube Developers Live: Embedded Web Player Customization',author:'Google',duration:1344})")
+    time.sleep(9); print('   abierto, sin tocar', js(E)); ph.shot('yt1-abierto')
+    r = js("const f=document.querySelector('#vpEmbed iframe').getBoundingClientRect(); return [f.x+f.width/2,f.y+f.height/2,f.width,f.height]"); print('   cuadro', r)
+    ph.tapxy(r[0] + ph.off[0], r[1] + ph.off[1]); time.sleep(8); s = js(E); ph.shot('yt2-tocado'); t('YouTube real: el toque arranca el video', s.get('st') == 1 or (s.get('t') or 0) > .5, s)
+    if s.get('st') != 1: ph.tapxy(r[0] + ph.off[0], r[1] + ph.off[1]); time.sleep(8); print('   segundo toque', js(E)); ph.shot('yt3-segundo-toque')
+    js(V + "vp.close(); await new Promise(r=>setTimeout(r,800)); vp.openYouTube({id:'jNQXAC9IVRw',title:'Me at the zoo',author:'jawed',duration:19})"); time.sleep(8); s = js(E); ph.shot('yt4-otro-video'); t('YouTube real: el siguiente arranca solo', s.get('st') in (0, 1, 3) and (s.get('t') or 0) > .3, s)
 def musica(ph, sa, tag):
     t(tag + ' importa 4 canciones', js(IMP, sa, 40) == 4)
     ph.web('[data-nav=lib]', sa); time.sleep(1); ph.web('#songRows li:nth-child(1) .meta', sa); time.sleep(3)
@@ -200,6 +209,7 @@ def main():
     # calibra el desfase con un toque
     js("window.__tp=null; addEventListener('pointerdown',e=>{window.__tp=[e.clientX,e.clientY]},{once:true,capture:true})"); ph.tapxy(200, 420); time.sleep(.8); tp = js('return window.__tp'); print('toque 200,420 llega a', tp); 
     if tp: ph.off = (200 - tp[0], 420 - tp[1])
+    if MODO == 'yt': return yt(ph)
     if MODO == 'media': return media(ph)
     # Instalar en la pantalla de inicio
     try:

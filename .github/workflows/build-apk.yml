@@ -117,8 +117,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modo: [app, media]
-        so: [macos-26]
+        modo: [yt]
+        so: [macos-26, macos-15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
