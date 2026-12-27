@@ -32,3 +32,6 @@ toque 200,420 llega a [200, 358]
    abierto, sin tocar {'st': -1, 't': 0, 'd': 1344, 'q': 'YouTube Developers Live: Embedded Web Player Customization', 'nota': 'El autor no permite verlo fuera de YouTube. Toca Abrir en YouTube para verlo allí.', 'on': True, 'simple': False}
    cuadro [201, 161.0625, 402, 226.125]
 FALLA YouTube real: el toque arranca el video {'st': -1, 't': 0, 'd': 1344, 'q': 'YouTube Developers Live: Embedded Web Player Customization', 'nota': 'El autor no permite verlo fuera de YouTube. Toca Abrir en YouTube para verlo allí.', 'on': True, 'simple': False}
+   segundo toque {'st': -1, 't': 0, 'd': 1344, 'q': 'YouTube Developers Live: Embedded Web Player Customization', 'nota': 'El autor no permite verlo fuera de YouTube. Toca Abrir en YouTube para verlo allí.', 'on': True, 'simple': False}
+FALLA YouTube real: el siguiente arranca solo {'st': -1, 't': 0, 'd': 0, 'q': '', 'nota': 'El autor no permite verlo fuera de YouTube. Toca Abrir en YouTube para verlo allí.', 'on': True, 'simple': False}
+1 bien 2 mal ['YouTube real: el toque arranca el video', 'YouTube real: el siguiente arranca solo']
