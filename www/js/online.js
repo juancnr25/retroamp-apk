@@ -10,7 +10,7 @@ import { tracks, info, changed, isFavStation, toggleStation } from './library.js
 import { cover } from './art.js';
 import { pickList } from './views.js';
 import { nav, hydrateSoon } from './pages.js';
-import { player, playList, playNext, enqueue, pauseNow, radios, yt, ytn, ytCandidates, setRemoteHook } from './player.js';
+import { player, playList, playNext, enqueue, pauseNow, radios, yt, ytn, ytCandidates, setRemoteHook, loadYtApi } from './player.js';
 import { mergePeru } from './radio.js';
 
 /* ================= Radio ================= */
@@ -288,7 +288,7 @@ function ytMore(x, fromHome) {
     fromHome ? { icon: 'close', label: 'No me interesa', action: () => { home.hide(x); renderFeed(); toast('No verás más ese video', 1600); } } : null,
     { icon: 'playnext', label: 'Reproducir a continuación', action: () => { const t = ytTrack(x); tracks.set(t.id, t); playNext([t.id]); } },
     { icon: 'queue', label: 'Agregar al final de la cola', action: () => { const t = ytTrack(x); tracks.set(t.id, t); enqueue([t.id]); } },
-    { icon: 'film', label: 'Ver video sin anuncios', action: () => vp.openYouTube(x) },
+    { icon: 'film', label: NATIVE ? 'Ver video sin anuncios' : 'Ver video', action: () => vp.openYouTube(x) },
     { icon: 'download', label: NATIVE ? `Descargar video (hasta ${settings.vQuality}p)` : IS_IOS ? `Descargar video con a-Shell (${Math.min(1080, settings.vQuality)}p)` : 'Descargar video (solo en la APK)',
       action: () => (!NATIVE && IS_IOS ? ashellDownload(x, 'video') : vlib.download(x)) },
     { icon: 'note', label: !NATIVE && IS_IOS && !settings.ytServer ? 'Descargar MP3 con a-Shell (sin anuncios y con EQ)' : 'Guardar solo el audio sin conexión', action: () => downloadYouTube(x) },
@@ -353,12 +353,12 @@ function initVideo() {
     onChange: fromProgress => renderVideos(fromProgress),
   });
   vp = new VideoPlayer({
-    native: Native, ytn, settings: () => settings, save: saveSettings, toast, menu, fmt, esc, icon, hydrate: hydrateIcons, lib: vlib, ensureVoice, ashell: IS_IOS && !NATIVE ? ashellDownload : null,
+    native: Native, ytn, settings: () => settings, save: saveSettings, toast, menu, fmt, esc, icon, hydrate: hydrateIcons, lib: vlib, ensureVoice, ytApi: loadYtApi, ashell: IS_IOS && !NATIVE ? ashellDownload : null,
     pauseMusic: () => { try { pauseNow(); } catch {} },
   });
   if (Native) Native.on('tts', ev => vp.dubber?.ttsEvent(ev));
   // Audífonos desconectados o botón de pausa con un video abierto: se pausa el video
-  setRemoteHook(a => { if (!vp.open) return false; if (a === 'pause' || a === 'stop') { if (vp.want) vp.pause(); } else if (a === 'play' && !vp.want) vp.play().catch(() => {}); return true; });
+  setRemoteHook(a => { if (!vp.open) return false; if (a === 'pause' || a === 'stop') { if (vp.want || vp.mode === 'embed') vp.pause(); } else if (a === 'play' && !vp.want) vp.play().catch(() => {}); return true; });
 }
 
 export function initOnline() {

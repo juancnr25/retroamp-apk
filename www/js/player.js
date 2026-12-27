@@ -748,7 +748,7 @@ function radioRecover(reason) {
    YouTube no deja procesar el audio de su reproductor: suena sin ecualizador. */
 export let ytp = null;
 let ytApi = null, embedTick = null;
-function loadYtApi() {
+export function loadYtApi() {
   if (window.YT && window.YT.Player) return Promise.resolve();
   if (ytApi) return ytApi;
   ytApi = new Promise((res, rej) => {
@@ -758,7 +758,7 @@ function loadYtApi() {
     sc.src = 'https://www.youtube.com/iframe_api';
     sc.onerror = () => { ytApi = null; rej(new Error('no se pudo cargar el reproductor de YouTube')); };
     document.head.appendChild(sc);
-    setTimeout(() => rej(new Error('YouTube no respondió')), 15000);
+    setTimeout(() => { if (!window.YT?.Player) ytApi = null; rej(new Error('YouTube no respondió')); }, 15000);
   });
   return ytApi;
 }

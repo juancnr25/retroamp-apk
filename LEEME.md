@@ -1,9 +1,15 @@
-# JcMUsiC 3.1 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
+# JcMUsiC 3.1.1 (antes RetroAmp) · APK con Capacitor compilada en GitHub Actions
 
 Reproductor de música con ecualizador, radios del Perú y videos de YouTube sin anuncios, con subtítulos, doblaje al español latino y descargas.
 
 **Descarga directa de la última APK:** https://github.com/juancnr25/retroamp-apk/releases/latest/download/JcMUsiC.apk
 **PWA:** https://juancnr25.github.io/retroamp-apk/
+
+## Correcciones de la 3.1.1
+
+- **YouTube en iPhone:** los controles de la app tapaban el botón de YouTube y el video no arrancaba. iOS exige un toque dentro del reproductor de YouTube, así que ahora nada va encima del video. El reproductor se conserva entre un video y otro.
+- Botón **Abrir en YouTube** para los videos cuyo autor no permite verlos en otras páginas.
+- **Títulos largos (también en la APK):** corrían los controles del video hacia la derecha y dejaban fuera de la pantalla la duración y el botón de pantalla completa.
 
 ## Novedades de la 3.1
 
