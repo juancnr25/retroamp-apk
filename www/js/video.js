@@ -161,11 +161,12 @@ class Dubber {
 /* ================= Reproductor ================= */
 const PLAYER_HTML = `
 <div class="vp" id="vp" hidden>
+  <div class="vp-bar"><button id="vpBack" type="button"><i data-icon="back"></i>Volver</button></div>
   <div class="vp-stage" id="vpStage">
     <video id="vpVideo" playsinline preload="auto" disablepictureinpicture></video>
     <audio id="vpAudio" preload="auto"></audio>
     <img class="vp-poster" id="vpPoster" alt="" referrerpolicy="no-referrer">
-    <iframe class="vp-embed" id="vpEmbed" allow="autoplay; encrypted-media; fullscreen" hidden></iframe>
+    <div class="vp-embed" id="vpEmbed" hidden></div>
     <div class="vp-subs" id="vpSubs" aria-live="off"></div>
     <div class="vp-spin" id="vpSpin" hidden></div>
     <div class="vp-flash" id="vpFlash"></div>
@@ -196,6 +197,7 @@ const PLAYER_HTML = `
       <button class="chip" id="vpCc"><span class="ic" data-icon="cc"></span><span class="chip-txt"><b>Subtítulos</b><small id="vpCcv">…</small></span></button>
       <button class="chip" id="vpDub"><span class="ic" data-icon="voice"></span><span class="chip-txt"><b>Doblaje</b><small id="vpDubv">…</small></span></button>
       <button class="chip" id="vpOrig"><span class="ic" data-icon="volume"></span><span class="chip-txt"><b>Voz original</b><small id="vpOrigv">…</small></span></button>
+      <a class="chip" id="vpYtb" target="_blank" rel="noopener" hidden><span class="ic" data-icon="play"></span><span class="chip-txt"><b>Abrir en YouTube</b><small>En su app o su página</small></span></a>
       <button class="chip" id="vpDl"><span class="ic" data-icon="download"></span><span class="chip-txt"><b>Descargar</b><small id="vpDlv">MP4</small></span></button>
     </div>
     <p class="hint" id="vpNote"></p>
@@ -253,7 +255,9 @@ export class VideoPlayer {
     e.spin.hidden = true;
     e.v.pause(); e.a.pause();
     e.v.removeAttribute('src'); e.a.removeAttribute('src'); e.v.load(); e.a.load();
-    e.embed.hidden = true; e.embed.src = 'about:blank';
+    e.embed.hidden = true; this.embTk = (this.embTk || 0) + 1; clearTimeout(this.tipT);
+    if (this.yt) { try { this.yt.stopVideo(); } catch {} } else e.embed.innerHTML = '';
+    e.root.classList.remove('is-embed');
     e.v.hidden = false;
     this.item = item;
     this.mode = null; this.fmts = null; this.client = null; this.data = null; this.ytAttempt = 0;
@@ -489,14 +493,59 @@ export class VideoPlayer {
     this.afterSubs(foreign, this.s.vSubs || 'auto');
   }
 
-  openEmbed(x) {
-    this.mode = 'embed';
-    const e = this.el;
-    e.v.hidden = true; e.poster.hidden = true;
-    e.embed.hidden = false;
-    e.embed.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(x.id)}?autoplay=1&playsinline=1&cc_load_policy=1&cc_lang_pref=es&hl=es&rel=0`;
-    e.note.textContent = 'En la versión web YouTube usa su reproductor oficial y puede mostrar anuncios. La APK reproduce sin anuncios, con doblaje y descargas.';
+  /* Versión web: reproductor oficial de YouTube.
+     iOS solo deja arrancar el sonido con un toque dentro del propio reproductor, así que nada de la app va encima del video.
+     El reproductor se conserva entre videos: una vez que lo tocaste, los siguientes pueden empezar solos. */
+  async openEmbed(x) {
+    const e = this.el, tk = this.embTk;
+    this.mode = 'embed'; this.embOn = false;
+    e.root.classList.add('is-embed');
+    e.v.hidden = true;
+    document.getElementById('vpYtb').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(x.id);
     this.renderChips();
+    this.busy(true, 'Cargando YouTube…');
+    try {
+      let to; await Promise.race([this.d.ytApi(), new Promise((_, no) => { to = setTimeout(() => no(new Error('tardó demasiado')), 8000); })]); clearTimeout(to);
+      if (tk !== this.embTk) return;
+      e.embed.hidden = false;
+      if (this.yt) this.yt.loadVideoById(x.id);
+      else await this.makeYt(x.id);
+      if (tk !== this.embTk) return;
+    } catch (err) {
+      if (tk !== this.embTk) return;
+      // Sin la librería de YouTube queda el video incrustado simple: se maneja desde sus propios botones
+      this.yt = null;
+      e.embed.hidden = false;
+      e.embed.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(x.id)}?playsinline=1&cc_lang_pref=es&hl=es&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Video de YouTube"></iframe>`;
+    }
+    e.poster.hidden = true;
+    this.busy(false);
+    this.embNote();
+    this.tipT = setTimeout(() => { if (tk === this.embTk && !this.embOn) this.embNote('Toca el video para empezar.'); }, 1500);
+  }
+  embNote(first = '') {
+    this.el.note.textContent = (first ? first + ' ' : '') + 'YouTube usa aquí su reproductor oficial y puede mostrar anuncios. La calidad y los subtítulos se cambian en el engranaje del video.';
+  }
+  makeYt(id) {
+    const e = this.el;
+    e.embed.innerHTML = '<div></div>';
+    return new Promise((res, rej) => {
+      const to = setTimeout(() => rej(new Error('YouTube no respondió')), 12000);
+      const yt = new window.YT.Player(e.embed.firstElementChild, {
+        host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: id,
+        playerVars: { autoplay: 1, playsinline: 1, cc_load_policy: 1, cc_lang_pref: 'es', hl: 'es', rel: 0, origin: location.origin },
+        events: {
+          onReady: () => { clearTimeout(to); this.yt = yt; res(); },
+          onStateChange: ev => { if (ev.data === 1 && this.mode === 'embed') { this.embOn = true; clearTimeout(this.tipT); this.embNote(); } },
+          onError: ev => {
+            if (this.mode !== 'embed') return;
+            const why = { 2: 'El enlace no es válido', 5: 'Falló el reproductor de YouTube', 100: 'El video ya no existe o es privado', 101: 'El autor no permite verlo fuera de YouTube', 150: 'El autor no permite verlo fuera de YouTube' }[ev.data] || 'YouTube dio el error ' + ev.data;
+            clearTimeout(this.tipT); this.embOn = true;
+            e.note.textContent = why + '. Toca Abrir en YouTube para verlo allí.';
+          },
+        },
+      });
+    });
   }
 
   close() {
@@ -511,6 +560,7 @@ export class VideoPlayer {
 
   /* ---------- Reproducción sincronizada ---------- */
   async play() {
+    if (this.mode === 'embed') { try { this.yt?.playVideo(); } catch {} return; }
     const { v, a } = this.el;
     this.want = true;
     try { await v.play(); } catch (err) { this.want = false; this.setPlayIcon(false); throw err; }
@@ -519,6 +569,7 @@ export class VideoPlayer {
     this.scheduleHide();
   }
   pause() {
+    if (this.mode === 'embed') { try { this.yt?.pauseVideo(); } catch {} return; }
     this.want = false;
     clearTimeout(this.aStallT); this.aWaiting = false;
     this.el.v.pause(); this.el.a.pause();
@@ -610,7 +661,10 @@ export class VideoPlayer {
     const usingYtEs = this.fmts?.spanish && this.audioId === this.fmts.spanish.id;
     e.dub.textContent = embed ? 'Solo en la APK' : usingYtEs ? 'Oficial de YouTube' : this.dubOn ? 'Voz en español' : (s.spoken && !isSpanish(s.spoken) ? 'Desactivado · ' + langName(s.spoken) : 'Desactivado');
     e.orig.textContent = this.dubOn ? (+this.s.dubOrig || 15) + ' %' : '100 %';
-    e.dl.textContent = this.mode === 'local' ? 'Guardado' : this.d.native ? 'MP4 hasta ' + (+this.s.vQuality || 1080) + 'p' : 'Solo en la APK';
+    e.dl.textContent = this.mode === 'local' ? 'Guardado' : this.d.native ? 'MP4 hasta ' + (+this.s.vQuality || 1080) + 'p' : this.d.ashell ? 'Con a-Shell' : 'Solo en la APK';
+    // En la web, calidad, subtítulos y doblaje no dependen de la app: se quitan los botones que no hacen nada
+    for (const id of ['vpQ', 'vpCc', 'vpDub']) document.getElementById(id).hidden = embed;
+    document.getElementById('vpYtb').hidden = !embed;
     document.getElementById('vpOrig').hidden = !this.dubOn;
     document.getElementById('vpCcTop').classList.toggle('on', this.subMode !== 'off');
   }
@@ -707,6 +761,8 @@ export class VideoPlayer {
     e.play.onclick = ev => { ev.stopPropagation(); this.toggle(); };
     e.close = document.getElementById('vpClose');
     e.close.onclick = ev => { ev.stopPropagation(); this.close(); };
+    document.getElementById('vpBack').onclick = () => this.close();
+    document.getElementById('vpYtb').onclick = () => this.pause();
     document.getElementById('vpRew').onclick = ev => { ev.stopPropagation(); this.seekTo(e.v.currentTime - 10); this.flash('−10 s'); this.scheduleHide(); };
     document.getElementById('vpFwd').onclick = ev => { ev.stopPropagation(); this.seekTo(e.v.currentTime + 10); this.flash('+10 s'); this.scheduleHide(); };
     e.fs.onclick = ev => { ev.stopPropagation(); this.setFs(!this.fsOn); };
