@@ -30,3 +30,7 @@ página en {'y': 0, 'x': 0, 'width': 402, 'height': 874} [402, 714, 'is-ios read
 cierro aviso de Safari {'y': 607, 'x': 351, 'width': 27, 'height': 26}
 toque 200,420 llega a None
    abierto, sin tocar {'nota': 'Toca el video para empezar. YouTube usa aquí su reproductor oficial y puede mostrar anuncios. La calidad y los subtítulos se cambian en el engranaje del video.', 'on': False, 'simple': True}
+   cuadro [201, 161.0625, 402, 226.125]
+FALLA YouTube real: el toque arranca el video {'nota': 'Toca el video para empezar. YouTube usa aquí su reproductor oficial y puede mostrar anuncios. La calidad y los subtítulos se cambian en el engranaje del video.', 'on': False, 'simple': True}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50782)
