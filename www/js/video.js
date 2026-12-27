@@ -539,7 +539,7 @@ export class VideoPlayer {
           onStateChange: ev => { if (ev.data === 1 && this.mode === 'embed') { this.embOn = true; clearTimeout(this.tipT); this.embNote(); } },
           onError: ev => {
             if (this.mode !== 'embed') return;
-            const why = { 2: 'El enlace no es válido', 5: 'Falló el reproductor de YouTube', 100: 'El video ya no existe o es privado', 101: 'El autor no permite verlo fuera de YouTube', 150: 'El autor no permite verlo fuera de YouTube' }[ev.data] || 'YouTube dio el error ' + ev.data;
+            const why = { 2: 'El enlace no es válido', 5: 'Falló el reproductor de YouTube', 100: 'El video ya no existe o es privado', 101: 'YouTube no deja verlo aquí: lo bloqueó el autor o te pide iniciar sesión', 150: 'YouTube no deja verlo aquí: lo bloqueó el autor o te pide iniciar sesión' }[ev.data] || 'YouTube dio el error ' + ev.data;
             clearTimeout(this.tipT); this.embOn = true;
             e.note.textContent = why + '. Toca Abrir en YouTube para verlo allí.';
           },
